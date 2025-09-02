@@ -116,19 +116,19 @@ export default function Landing() {
           <div className="sbox s1">
             <figure><img src="/assets/sbox1.png" alt="SHIELD icon" /></figure>
             <h3><span>악성·허위리뷰</span> 알림</h3>
-            <p>네이버 플레이스에<br /> 악성리뷰가 올라오면<br /> 사장님께 알려드립니다.</p>
+            <p>네이버 플레이스에<br />악성리뷰가 올라오면<br />사장님께 알려드립니다.</p>
             <b>영업일 기준 1일 이내 보고</b>
           </div>
           <div className="sbox s2">
             <figure><img src="/assets/sbox2.png" alt="trash can icon" /></figure>
             <h3><span>악성·허위리뷰</span> 제거</h3>
-            <p>네이버 플레이스에 올라온<br /> 악성 리뷰를 '권리침해 신고'를 통해<br /> 삭제처리합니다.</p>
+            <p>네이버 플레이스에 올라온<br />악성 리뷰를 '권리침해 신고'를 통해<br />삭제처리합니다.</p>
             <b>영업일 기준 1일 이내 조치</b>
           </div>
           <div className="sbox s3">
             <figure><img src="/assets/sbox3.png" alt="chat icon" /></figure>
             <h3>리뷰답글대행</h3>
-            <p>네이버 플레이스에 올라온<br /> 모든 리뷰에 정성스럽고 전문적인 답글을<br /> 달아드립니다..</p>
+            <p>네이버 플레이스에 올라온<br />모든 리뷰에 정성스럽고 전문적인<br />답글을 달아드립니다.</p>
             <b>영업일 기준 1일 이내 작성</b>
           </div>
         </div>
