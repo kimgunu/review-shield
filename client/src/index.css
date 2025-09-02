@@ -1,4 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@font-face {
+  font-family: "4";
+  src: url("/assets/Paperlogy-4Regular.ttf");
+}
+
+@font-face {
+  font-family: "8";
+  src: url("/assets/Paperlogy-8ExtraBold.ttf");
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -528,6 +538,254 @@ body.landing-page .area4 .text-b span {
 body.landing-page .area4 .text-b p {
     font-size: clamp(14px, 3.6vw, 24px) !important;
     color: #666 !important;
+}
+
+/* Pricing Package and Plus sections */
+body.landing-page .area4 .package,
+body.landing-page .area4 .plus {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin: 24px auto !important;
+    padding: 0 20px !important;
+}
+
+body.landing-page .area4 .top-t {
+    text-align: center !important;
+    margin: 60px 0 40px !important;
+}
+
+body.landing-page .area4 .top-t h2 {
+    width: 111px !important;
+    margin: auto !important;
+    display: inline-block !important;
+    font-size: 32px !important;
+    color: #333 !important;
+}
+
+body.landing-page .line {
+    width: 170px !important;
+    height: 1px !important;
+    background: #2e2e2e !important;
+    display: inline-block !important;
+    margin: 0 8px 7.5px !important;
+}
+
+/* Pricing cards */
+body.landing-page .area4 .item1,
+body.landing-page .area4 .item2,
+body.landing-page .area4 .item3,
+body.landing-page .area4 .item4,
+body.landing-page .area4 .item5 {
+    width: 100% !important;
+    max-width: 930px !important;
+    overflow: hidden !important;
+    background: #F0F8FF !important;
+    border-radius: 20px !important;
+    border: 1px solid #eee !important;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2) !important;
+    padding: 32px !important;
+    margin: 24px auto 0 !important;
+}
+
+body.landing-page .area4 .item4,
+body.landing-page .area4 .item5 {
+    background: #ececec !important;
+}
+
+body.landing-page .area4 .top::after {
+    content: "" !important;
+    display: table !important;
+    clear: both !important;
+}
+
+body.landing-page .area4 .top .bedge {
+    border-radius: 25px !important;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid #fff !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    width: 200px !important;
+    padding: 8px 16px !important;
+    float: left !important;
+    font-size: 18px !important;
+}
+
+body.landing-page .area4 .item1 .top .bedge {
+    background: linear-gradient(135deg, #66B5FF 0%, #AFD8FF 100%) !important;
+}
+
+body.landing-page .area4 .item2 .top .bedge {
+    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%) !important;
+}
+
+body.landing-page .area4 .item3 .top .bedge {
+    background: linear-gradient(135deg, #D466FF 0%, #6366FF 100%) !important;
+}
+
+body.landing-page .area4 .item4 .top .bedge {
+    background: linear-gradient(135deg, #FF6668 0%, #FFAFB1 100%) !important;
+}
+
+body.landing-page .area4 .item5 .top .bedge {
+    background: linear-gradient(135deg, #B2B2B2 0%, #777 100%) !important;
+}
+
+body.landing-page .area4 .top ul {
+    list-style: disc !important;
+    float: right !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #666 !important;
+    padding-left: 20px !important;
+}
+
+body.landing-page .area4 .middle {
+    width: 100% !important;
+    margin: 24px 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    align-items: end !important;
+    gap: 16px !important;
+    clear: both !important;
+}
+
+body.landing-page .area4 .middle .left h2 {
+    font-size: clamp(18px, 4.6vw, 32px) !important;
+    margin-bottom: 16px !important;
+    color: #333 !important;
+    text-align: left !important;
+}
+
+body.landing-page .area4 .middle .left p {
+    font-size: 16px !important;
+    color: #666 !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+}
+
+body.landing-page .area4 .middle .right {
+    position: relative !important;
+    text-align: right !important;
+    min-height: 120px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+}
+
+body.landing-page .area4 .middle .right h3 {
+    font-size: clamp(14px, 3.6vw, 20px) !important;
+    color: #666 !important;
+}
+
+body.landing-page .area4 .middle .right span {
+    font-size: clamp(28px, 7vw, 52px) !important;
+    font-weight: 800 !important;
+    color: #333 !important;
+}
+
+/* Special price styling for item1 - LITE package event pricing */
+body.landing-page .area4 .item1 .price {
+    text-align: right !important;
+}
+
+body.landing-page .area4 .item1 .price__was {
+    font-size: 18px !important;
+    color: #999 !important;
+    text-decoration: line-through !important;
+    margin-bottom: 8px !important;
+}
+
+body.landing-page .area4 .item1 .price__was .unit {
+    font-size: 14px !important;
+}
+
+body.landing-page .area4 .item1 .price__was .amount {
+    font-size: 24px !important;
+    font-weight: 600 !important;
+}
+
+body.landing-page .area4 .item1 .price__now {
+    font-size: 20px !important;
+    color: #6366FF !important;
+    font-weight: 700 !important;
+}
+
+body.landing-page .area4 .item1 .now-amount {
+    font-size: 48px !important;
+    font-weight: 800 !important;
+    color: #6366FF !important;
+}
+
+/* Event box for LITE package */
+body.landing-page .area4 .item1 .eventbox {
+    background: #6366FF !important;
+    color: #fff !important;
+    padding: 8px 16px !important;
+    border-radius: 15px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    margin-top: 16px !important;
+    text-align: center !important;
+}
+
+body.landing-page .area4 .item1 .eventbox strong {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+}
+
+/* Bottom buttons */
+body.landing-page .area4 .bottom {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 24px !important;
+}
+
+body.landing-page .area4 .bottom .arrow img {
+    width: 40px !important;
+    height: 40px !important;
+}
+
+body.landing-page .area4 .bottom .bedge {
+    width: 180px !important;
+    height: 45px !important;
+    border-radius: 25px !important;
+    text-align: center !important;
+    align-content: center !important;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.landing-page .area4 .item1 .bottom .bedge {
+    background: linear-gradient(135deg, #66B5FF 0%, #AFD8FF 100%) !important;
+}
+
+body.landing-page .area4 .item2 .bottom .bedge {
+    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%) !important;
+}
+
+body.landing-page .area4 .item3 .bottom .bedge {
+    background: linear-gradient(135deg, #D466FF 0%, #6366FF 100%) !important;
+}
+
+body.landing-page .area4 .item4 .bottom .bedge {
+    background: linear-gradient(135deg, #FF6668 0%, #FFAFB1 100%) !important;
+}
+
+body.landing-page .area4 .item5 .bottom .bedge {
+    background: linear-gradient(135deg, #B2B2B2 0%, #777 100%) !important;
+}
+
+body.landing-page .area4 .bottom .bedge a {
+    color: #fff !important;
+    text-decoration: none !important;
 }
 
 /* Area5 - Final CTA */

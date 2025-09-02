@@ -211,17 +211,10 @@ export default function Landing() {
                 <p>최대 2개 업장까지 무료</p>
               </div>
               <div className="right">
-                <div className="price">
-                  {/* 정가(회색, 취소선) */}
-                  <div className="price__was" aria-label="정가 월 5,500원">
-                    <span className="unit">월</span>
-                    <span className="amount">5,500</span>
-                    <span className="unit">원</span>
-                  </div>
-
-                  {/* 이벤트가(굵게/큰 숫자) */}
-                  <div className="price__now">이벤트 가 월 <span className="now-amount">0</span>원</div>
-                </div>
+                <h3>소규모 매장·자영업자에게 적합<br />
+                위기 상황을 빠르게 인지 가능</h3>
+                <h3> 월 <span>5,500</span>원</h3>
+                <div className="eventbox">이벤트 가 월 <strong>0</strong>원</div>
               </div>
             </div>
             <div className="bottom">
