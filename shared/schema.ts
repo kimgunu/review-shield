@@ -23,14 +23,15 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table for Replit Auth
+// User storage table with email/password auth
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  email: varchar("email").unique(),
+  email: varchar("email").notNull().unique(),
+  password: varchar("password").notNull(), // hashed password
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
-  profileImageUrl: varchar("profile_image_url"),
   businessName: varchar("business_name"),
+  role: varchar("role").default("user").notNull(), // 'user' or 'admin'
   stripeCustomerId: varchar("stripe_customer_id"),
   stripeSubscriptionId: varchar("stripe_subscription_id"),
   subscriptionPlan: varchar("subscription_plan"), // 'basic', 'standard', 'premium'
@@ -79,8 +80,24 @@ export const reviewReplies = pgTable("review_replies", {
 });
 
 // Type exports
-export type UpsertUser = typeof users.$inferInsert;
+export type InsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
+
+// Zod schemas for validation
+export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, updatedAt: true });
+export const loginSchema = z.object({
+  email: z.string().email('유효한 이메일을 입력해주세요'),
+  password: z.string().min(6, '비밀번호는 6자 이상이어야 합니다'),
+});
+export const registerSchema = insertUserSchema.extend({
+  email: z.string().email('유효한 이메일을 입력해주세요'),
+  password: z.string().min(6, '비밀번호는 6자 이상이어야 합니다'),
+  firstName: z.string().min(1, '이름을 입력해주세요'),
+  businessName: z.string().min(1, '사업장명을 입력해주세요'),
+}).omit({ role: true, stripeCustomerId: true, stripeSubscriptionId: true, subscriptionPlan: true, subscriptionStatus: true });
+
+export type LoginData = z.infer<typeof loginSchema>;
+export type RegisterData = z.infer<typeof registerSchema>;
 
 export type InsertNaverAccount = typeof naverAccounts.$inferInsert;
 export type NaverAccount = typeof naverAccounts.$inferSelect;

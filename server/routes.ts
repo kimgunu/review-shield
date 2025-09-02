@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth, isAuthenticated, isAdmin } from "./auth";
 import { insertNaverAccountSchema, insertMaliciousReviewSchema, insertReviewReplySchema } from "@shared/schema";
 
 if (!process.env.TOSS_SECRET_KEY) {
@@ -10,24 +10,12 @@ if (!process.env.TOSS_SECRET_KEY) {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
-  await setupAuth(app);
-
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+  setupAuth(app);
 
   // TossPayments 결제 요청 생성
   app.post('/api/create-payment', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { planType, amount } = req.body;
       
       let user = await storage.getUser(userId);
@@ -69,7 +57,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/confirm-payment', isAuthenticated, async (req: any, res) => {
     try {
       const { paymentKey, orderId, amount } = req.body;
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       
       // 토스페이먼츠 API 결제 승인 요청
       const tossResponse = await fetch('https://api.tosspayments.com/v1/payments/confirm', {
@@ -109,7 +97,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Naver account management
   app.post('/api/naver-accounts', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const validatedData = insertNaverAccountSchema.parse({
         ...req.body,
         userId,
@@ -125,7 +113,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/naver-accounts', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const naverAccount = await storage.getNaverAccountByUserId(userId);
       res.json(naverAccount);
     } catch (error: any) {
@@ -137,7 +125,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // User dashboard data
   app.get('/api/malicious-reviews', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const reviews = await storage.getMaliciousReviewsByUserId(userId);
       res.json(reviews);
     } catch (error: any) {
@@ -148,7 +136,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/review-replies', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const replies = await storage.getReviewRepliesByUserId(userId);
       res.json(replies);
     } catch (error: any) {

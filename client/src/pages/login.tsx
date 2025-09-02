@@ -2,13 +2,22 @@ import { useEffect } from 'react';
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Shield, ArrowLeft } from 'lucide-react';
 import { useLocation } from "wouter";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { loginSchema, type LoginData } from "@shared/schema";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import Navbar from "@/components/navbar";
 
 export default function Login() {
   const { isAuthenticated, isLoading } = useAuth();
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
 
   // 이미 로그인된 경우 대시보드로 이동
   useEffect(() => {
@@ -16,6 +25,40 @@ export default function Login() {
       setLocation('/dashboard');
     }
   }, [isAuthenticated, isLoading, setLocation]);
+
+  const form = useForm<LoginData>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+  });
+
+  const loginMutation = useMutation({
+    mutationFn: async (data: LoginData) => {
+      const response = await apiRequest('POST', '/api/login', data);
+      return response.json();
+    },
+    onSuccess: (user) => {
+      queryClient.setQueryData(['/api/user'], user);
+      toast({
+        title: '로그인 성공',
+        description: `환영합니다, ${user.firstName}님!`,
+      });
+      setLocation('/dashboard');
+    },
+    onError: (error) => {
+      toast({
+        title: '로그인 실패',
+        description: '이메일 또는 비밀번호를 확인해주세요.',
+        variant: 'destructive',
+      });
+    },
+  });
+
+  const onSubmit = (data: LoginData) => {
+    loginMutation.mutate(data);
+  };
 
   if (isLoading) {
     return (
@@ -41,17 +84,58 @@ export default function Login() {
               로그인이 필요합니다.
             </p>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <Button
-              onClick={() => window.location.href = '/api/login'}
-              className="w-full gradient-bg text-white hover:opacity-90"
-              size="lg"
-              data-testid="button-replit-login"
-            >
-              Replit으로 로그인
-            </Button>
+          <CardContent>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>이메일</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="email" 
+                          placeholder="이메일을 입력하세요"
+                          data-testid="input-email"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>비밀번호</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="password" 
+                          placeholder="비밀번호를 입력하세요"
+                          data-testid="input-password"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button
+                  type="submit"
+                  disabled={loginMutation.isPending}
+                  className="w-full gradient-bg text-white hover:opacity-90"
+                  size="lg"
+                  data-testid="button-login-submit"
+                >
+                  {loginMutation.isPending ? '로그인 중...' : '로그인'}
+                </Button>
+              </form>
+            </Form>
             
-            <div className="text-center text-sm text-muted-foreground">
+            <div className="text-center text-sm text-muted-foreground mt-4">
               계정이 없으신가요?{' '}
               <Button
                 variant="link"

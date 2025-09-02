@@ -30,29 +30,33 @@ export default function AdminDashboard() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // 인증되지 않은 사용자는 로그인 페이지로 리다이렉트
+  // 관리자 권한 확인
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (!isLoading && (!isAuthenticated || (user && user.role !== 'admin'))) {
       toast({
-        title: '로그인 필요',
-        description: '관리자 페이지 접근을 위해 로그인해주세요.',
+        title: user?.role !== 'admin' ? '접근 권한 없음' : '로그인 필요',
+        description: user?.role !== 'admin' ? 
+          '관리자만 접근할 수 있습니다.' : 
+          '관리자 페이지 접근을 위해 로그인해주세요.',
         variant: 'destructive'
       });
       setTimeout(() => {
-        window.location.href = '/login';
+        window.location.href = !isAuthenticated ? '/login' : '/dashboard';
       }, 1500);
       return;
     }
-  }, [isAuthenticated, isLoading, toast]);
+  }, [isAuthenticated, isLoading, user, toast]);
 
-  // 로딩 중이거나 인증되지 않은 경우
-  if (isLoading || !isAuthenticated) {
+  // 로딩 중이거나 권한이 없는 경우
+  if (isLoading || !isAuthenticated || !user || user.role !== 'admin') {
     return (
       <div className="min-h-screen bg-secondary flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
           <p className="text-gray-600">
-            {isLoading ? '로딩 중...' : '로그인 페이지로 이동 중...'}
+            {isLoading ? '로딩 중...' : 
+             !isAuthenticated ? '로그인 페이지로 이동 중...' :
+             '대시보드로 이동 중...'}
           </p>
         </div>
       </div>

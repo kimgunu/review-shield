@@ -2,13 +2,22 @@ import { useEffect } from 'react';
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Shield, ArrowLeft, CheckCircle } from 'lucide-react';
 import { useLocation } from "wouter";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { registerSchema, type RegisterData } from "@shared/schema";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import Navbar from "@/components/navbar";
 
 export default function Signup() {
   const { isAuthenticated, isLoading } = useAuth();
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
 
   // 이미 로그인된 경우 대시보드로 이동
   useEffect(() => {
@@ -16,6 +25,42 @@ export default function Signup() {
       setLocation('/dashboard');
     }
   }, [isAuthenticated, isLoading, setLocation]);
+
+  const form = useForm<RegisterData>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+      firstName: '',
+      businessName: '',
+    },
+  });
+
+  const registerMutation = useMutation({
+    mutationFn: async (data: RegisterData) => {
+      const response = await apiRequest('POST', '/api/register', data);
+      return response.json();
+    },
+    onSuccess: (user) => {
+      queryClient.setQueryData(['/api/user'], user);
+      toast({
+        title: '회원가입 성공',
+        description: `환영합니다, ${user.firstName}님! 로그인되었습니다.`,
+      });
+      setLocation('/dashboard');
+    },
+    onError: (error) => {
+      toast({
+        title: '회원가입 실패',
+        description: '이미 등록된 이메일이거나 입력 정보를 확인해주세요.',
+        variant: 'destructive',
+      });
+    },
+  });
+
+  const onSubmit = (data: RegisterData) => {
+    registerMutation.mutate(data);
+  };
 
   if (isLoading) {
     return (
@@ -62,14 +107,89 @@ export default function Signup() {
               </div>
             </div>
             
-            <Button
-              onClick={() => window.location.href = '/api/login'}
-              className="w-full gradient-bg text-white hover:opacity-90"
-              size="lg"
-              data-testid="button-replit-signup"
-            >
-              Replit으로 회원가입
-            </Button>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="firstName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>이름</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="이름을 입력하세요"
+                          data-testid="input-firstName"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="businessName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>사업장명</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="사업장명을 입력하세요"
+                          data-testid="input-businessName"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>이메일</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="email" 
+                          placeholder="이메일을 입력하세요"
+                          data-testid="input-email"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>비밀번호</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="password" 
+                          placeholder="6자 이상 입력하세요"
+                          data-testid="input-password"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button
+                  type="submit"
+                  disabled={registerMutation.isPending}
+                  className="w-full gradient-bg text-white hover:opacity-90"
+                  size="lg"
+                  data-testid="button-register-submit"
+                >
+                  {registerMutation.isPending ? '가입 중...' : '회원가입'}
+                </Button>
+              </form>
+            </Form>
             
             <div className="text-center text-sm text-muted-foreground">
               이미 계정이 있으신가요?{' '}
