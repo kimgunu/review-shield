@@ -35,6 +35,7 @@ export function setupAuth(app: Express) {
   const sessionStore = new PostgresSessionStore({
     conString: process.env.DATABASE_URL,
     createTableIfMissing: true,
+    tableName: 'user_sessions', // 다른 이름으로 테이블 생성
   });
 
   const sessionSettings: session.SessionOptions = {
