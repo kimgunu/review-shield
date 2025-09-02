@@ -1,40 +1,11 @@
-import { useAuth } from '@/hooks/useAuth';
-import { Link } from 'wouter';
-import { useEffect, useState } from 'react';
+import { useAuth } from "@/hooks/useAuth";
+import { Link } from "wouter";
 
 export default function Landing() {
-  const { isAuthenticated, user } = useAuth();
-
-  useEffect(() => {
-    // Add landing page class to body
-    document.body.classList.add('landing-page');
-    
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const header = document.querySelector('header');
-      
-      if (scrollPosition > 100) {
-        header?.classList.add('scrolled');
-      } else {
-        header?.classList.remove('scrolled');
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    
-    return () => {
-      document.body.classList.remove('landing-page');
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const { user, loginMutation, logoutMutation } = useAuth();
 
   return (
-    <>
+    <div className="landing-page">
       <div className="video-container">
         <video autoPlay muted loop playsInline id="top-bg">
           <source src="/assets/top_bg.mp4" type="video/mp4" />
@@ -45,27 +16,24 @@ export default function Landing() {
           <div className="inner">
             <h1>
               <figure>
-                <a href="#">
-                  <img src="/assets/logo-white.png" alt="리뷰쉴드 REVIEWSHIELD" />
-                </a>
+                <Link href="/">
+                  <img src="/assets/logo.png" alt="리뷰쉴드 REVIEWSHIELD" />
+                </Link>
               </figure>
             </h1>
 
             <nav>
               <ul>
-                <li><a href="#area2" onClick={(e) => { e.preventDefault(); scrollToSection('area2'); }}>서비스 개요</a></li>
-                <li><a href="#area3" onClick={(e) => { e.preventDefault(); scrollToSection('area3'); }}>핵심 서비스</a></li>
-                <li><a href="#area4" onClick={(e) => { e.preventDefault(); scrollToSection('area4'); }}>서비스 가격</a></li>
-                <li><a href="#area5" onClick={(e) => { e.preventDefault(); scrollToSection('area5'); }}>이벤트</a></li>
-                {isAuthenticated ? (
-                  <>
-                    <li><Link href="/dashboard">대시보드</Link></li>
-                    <li><Link href="/account">{user?.email}</Link></li>
-                  </>
+                <li><a href="#area2">서비스 개요</a></li>
+                <li><a href="#area3">핵심 서비스</a></li>
+                <li><a href="#area4">서비스 가격</a></li>
+                <li><a href="#area5">이벤트</a></li>
+                {user ? (
+                  <li><button onClick={() => logoutMutation.mutate()}>로그아웃</button></li>
                 ) : (
                   <>
-                    <li><Link href="/login">로그인</Link></li>
-                    <li><Link href="/signup">회원가입</Link></li>
+                    <li><Link href="/auth">로그인</Link></li>
+                    <li><Link href="/auth">회원가입</Link></li>
                   </>
                 )}
               </ul>
@@ -78,20 +46,20 @@ export default function Landing() {
           <div className="hero">
             <h4>REVIEW SHIELD</h4>
             <h2>네이버 플레이스 내 가게 평판,<br />
-              리뷰쉴드로 지킵니다.</h2>
+                리뷰쉴드로 지킵니다.</h2>
             <p>누가, 언제, 악성리뷰를 달지 모르는 요즘.
-              <br />단 한건의 악성 리뷰가 가게 평판을 무너뜨릴 수 있는 요즘.
-              <br /> 리뷰쉴드로 평판을 지켜보세요
+                <br />단 한건의 악성 리뷰가 가게 평판을 무너뜨릴 수 있는 요즘.
+                <br /> 리뷰쉴드로 평판을 지켜보세요
             </p>
             <div className="btn">
-              <a href={isAuthenticated ? "/dashboard" : "https://smartstore.naver.com/ddokk/products/12106403261"}>
+              <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>
                 시작하기
-              </a>
+              </Link>
             </div>
           </div>
 
-          <div className="scl_btn" onClick={() => scrollToSection('area2')}>
-            <img src="/assets/scroll-white.png" alt="" />
+          <div className="scl_btn">
+            <img src="/assets/scroll.png" alt="" />
           </div>
         </div>
 
@@ -116,19 +84,19 @@ export default function Landing() {
           <div className="sbox s1">
             <figure><img src="/assets/sbox1.png" alt="SHIELD icon" /></figure>
             <h3><span>악성·허위리뷰</span> 알림</h3>
-            <p>네이버 플레이스에<br />악성리뷰가 올라오면<br />사장님께 알려드립니다.</p>
+            <p>네이버 플레이스에<br /> 악성리뷰가 올라오면<br /> 사장님께 알려드립니다.</p>
             <b>영업일 기준 1일 이내 보고</b>
           </div>
           <div className="sbox s2">
             <figure><img src="/assets/sbox2.png" alt="trash can icon" /></figure>
             <h3><span>악성·허위리뷰</span> 제거</h3>
-            <p>네이버 플레이스에 올라온<br />악성 리뷰를 '권리침해 신고'를 통해<br />삭제처리합니다.</p>
+            <p>네이버 플레이스에 올라온<br /> 악성 리뷰를 '권리침해 신고'를 통해<br /> 삭제처리합니다.</p>
             <b>영업일 기준 1일 이내 조치</b>
           </div>
           <div className="sbox s3">
             <figure><img src="/assets/sbox3.png" alt="chat icon" /></figure>
             <h3>리뷰답글대행</h3>
-            <p>네이버 플레이스에 올라온<br />모든 리뷰에 정성스럽고 전문적인 답글<br />달아드립니다.</p>
+            <p>네이버 플레이스에 올라온<br /> 모든 리뷰에 정성스럽고 전문적인 답글을<br /> 달아드립니다..</p>
             <b>영업일 기준 1일 이내 작성</b>
           </div>
         </div>
@@ -182,7 +150,8 @@ export default function Landing() {
           <h2>한달 커피값으로<br />
             <span>가게평판 지키세요</span>
           </h2>
-          <p>리뷰쉴드 네이버 리뷰 대행 올인원 서비스</p>
+          <p>리뷰쉴드 네이버 리뷰 대행 올인원 서비스
+          </p>
         </div>
 
         <div className="package">
@@ -211,13 +180,24 @@ export default function Landing() {
                 <p>최대 2개 업장까지 무료</p>
               </div>
               <div className="right">
-                <h3> 월 <span>5,500</span>원</h3>
-                <div className="eventbox">이벤트 가 월 <strong>0</strong>원</div>
+                <div className="price">
+                  {/* 정가(회색, 취소선) */}
+                  <div className="price__was" aria-label="정가 월 5,500원">
+                    <span className="unit">월</span>
+                    <span className="amount">5,500</span>
+                    <span className="unit">원</span>
+                  </div>
+
+                  {/* 이벤트가(굵게/큰 숫자) */}
+                  <div className="price__now">이벤트 가 월 <span className="now-amount">0</span>원</div>
+                </div>
               </div>
             </div>
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+              <div className="bedge">
+                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+              </div>
             </div>
           </div>
 
@@ -241,12 +221,15 @@ export default function Landing() {
                 <p>&nbsp;</p>
               </div>
               <div className="right">
+                <h3></h3>
                 <h3> 월 <span>19,800</span>원</h3>
               </div>
             </div>
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+              <div className="bedge">
+                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+              </div>
             </div>
           </div>
 
@@ -270,12 +253,15 @@ export default function Landing() {
                 <p>&nbsp;</p>
               </div>
               <div className="right">
+                <h3></h3>
                 <h3> 월 <span>29,800</span>원</h3>
               </div>
             </div>
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+              <div className="bedge">
+                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+              </div>
             </div>
           </div>
         </div>
@@ -313,7 +299,9 @@ export default function Landing() {
             </div>
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+              <div className="bedge">
+                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+              </div>
             </div>
           </div>
 
@@ -338,12 +326,14 @@ export default function Landing() {
               </div>
               <div className="right">
                 <h3></h3>
-                <h3><span>2,200</span>원</h3>
+                <h3><span>220,000</span>원</h3>
               </div>
             </div>
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+              <div className="bedge">
+                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+              </div>
             </div>
           </div>
         </div>
@@ -357,23 +347,25 @@ export default function Landing() {
         <div className="area5" id="area5">
           <div className="title">
             <h4>SERVICE RUNCHING EVENT</h4>
-            <h2>리뷰쉴드<br />서비스 런칭 이벤트</h2>
+            <h2>리뷰쉴드<br />
+              서비스 런칭 이벤트</h2>
             <h3>2025년 12월 31일 까지</h3>
           </div>
 
           <div className="bbox">
-            <figure>
-              <img src="/assets/bottom-contents.png" alt="LITE 5,500원에서 0원" />
-            </figure>
+            <figure><img src="/assets/bottom-contents.png" alt="LITE 5,500원에서 0원" /></figure>
           </div>
-
           <div className="btn">
-            <a href={isAuthenticated ? "/dashboard" : "https://smartstore.naver.com/ddokk/products/12106403261"}>
-              시작하기
-            </a>
+            <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>시작하기</Link>
           </div>
         </div>
       </div>
-    </>
+      
+      <footer className="footer">
+        <p>상호명 : 똑똑마케팅 &nbsp;&nbsp;|&nbsp;&nbsp; 사업자등록번호 : 118-57-00116</p>
+        <p>주소 : 대구광역시 중구 동덕로 72-2 2층 &nbsp;&nbsp;|&nbsp;&nbsp; 통신판매신고번호 : 제 2023-대구중구-0900 호</p>
+        <p>Copyright © 2017 ~ 2025 <strong>똑똑마케팅</strong>. All rights reserved.</p>
+      </footer>
+    </div>
   );
 }

@@ -30,6 +30,7 @@ function Router() {
     <Switch>
       {/* 공개 페이지 - 인증 상태와 관계없이 접근 가능 */}
       <Route path="/" component={Landing} />
+      <Route path="/auth" component={Login} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
       <Route path="/payment-success" component={PaymentSuccess} />
