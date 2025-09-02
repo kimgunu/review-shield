@@ -154,7 +154,16 @@ export default function AdminDashboard() {
             <h1 className="text-2xl font-bold" data-testid="admin-title">리뷰쉴드 관리자 패널</h1>
             <Button 
               variant="ghost"
-              onClick={() => window.location.href = '/api/logout'}
+              onClick={async () => {
+                try {
+                  await fetch('/api/logout', { method: 'POST' });
+                  // 로그아웃 후 메인 페이지로 이동
+                  window.location.href = '/';
+                } catch (error) {
+                  console.error('Logout error:', error);
+                  window.location.href = '/';
+                }
+              }}
               className="text-white hover:text-gray-300"
               data-testid="button-admin-logout"
             >
