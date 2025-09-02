@@ -412,14 +412,27 @@ body.landing-page .area3 .sbox {
     display: inline-flex !important;
     flex-direction: column !important;
     vertical-align: top !important;
-    width: 300px !important;
-    min-height: 280px !important;
+    width: 320px !important;
+    height: 300px !important;
     margin: 32px 16px !important;
     padding: 32px 24px !important;
     border-radius: 20px !important;
     background: #f8f9fa !important;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
     justify-content: space-between !important;
+}
+
+/* 각 서비스 박스별로 너비 조정 */
+body.landing-page .area3 .sbox:nth-child(1) {
+    width: 300px !important;
+}
+
+body.landing-page .area3 .sbox:nth-child(2) {
+    width: 340px !important;
+}
+
+body.landing-page .area3 .sbox:nth-child(3) {
+    width: 360px !important;
 }
 
 body.landing-page .area3 .sbox figure {
@@ -670,13 +683,14 @@ body.landing-page .area4 .middle .left p {
 body.landing-page .area4 .middle .right {
     position: relative !important;
     text-align: right !important;
-    min-height: 80px !important;
+    min-height: 120px !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-end !important;
+    justify-content: flex-start !important;
     align-items: flex-end !important;
     padding-right: 0 !important;
     margin-right: 0 !important;
+    gap: 8px !important;
 }
 
 body.landing-page .area4 .middle .right h3 {
@@ -735,12 +749,14 @@ body.landing-page .area4 .item1 .eventbox {
     border-radius: 20px !important;
     font-size: 18px !important;
     font-weight: 600 !important;
-    margin-top: 16px !important;
+    margin-top: 24px !important;
     text-align: center !important;
     width: fit-content !important;
     white-space: nowrap !important;
     margin-left: auto !important;
     font-family: "8", sans-serif !important;
+    position: relative !important;
+    z-index: 2 !important;
 }
 
 body.landing-page .area4 .item1 .eventbox strong {
