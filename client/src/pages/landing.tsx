@@ -1,11 +1,17 @@
 import { useAuth } from '@/hooks/useAuth';
 import { Link } from 'wouter';
 import { useEffect, useState } from 'react';
-import '../styles/landing.css';
 
 export default function Landing() {
   const { isAuthenticated, user } = useAuth();
   const [currentSection, setCurrentSection] = useState('area1');
+
+  useEffect(() => {
+    document.body.classList.add('landing-page');
+    return () => {
+      document.body.classList.remove('landing-page');
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {

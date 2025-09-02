@@ -89,9 +89,13 @@
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
+  }
+  
+  /* Only reset for non-landing page elements */
+  body:not(.landing-page) * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
   }
   
   html, body {
