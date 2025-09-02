@@ -1,0 +1,759 @@
+/* Landing Page Specific Styles */
+
+/* Custom Fonts */
+@font-face {
+    font-family: "Paperlogy-Regular";
+    src: url("/assets/Paperlogy-4Regular.ttf");
+}
+
+@font-face {
+    font-family: "Paperlogy-SemiBold";
+    src: url("/assets/Paperlogy-6SemiBold.ttf");
+}
+
+@font-face {
+    font-family: "Paperlogy-Bold";
+    src: url("/assets/Paperlogy-7Bold.ttf");
+}
+
+@font-face {
+    font-family: "Paperlogy-ExtraBold";
+    src: url("/assets/Paperlogy-8ExtraBold.ttf");
+}
+
+@font-face {
+    font-family: "GowunBatang-Bold";
+    src: url("/assets/GowunBatang-Bold.ttf");
+}
+
+/* Reset for landing page */
+.video-container *,
+.video-container_b *,
+.area1 *,
+.area2 *,
+.area3 *,
+.area4 *,
+.area5 * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Video containers */
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 210vh;
+    overflow: hidden;
+}
+
+.video-container_b {
+    position: relative;
+    width: 100%;
+    height: 150vh;
+    overflow: hidden;
+}
+
+.top-bg-video,
+.bottom-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    background: #000;
+    z-index: -1;
+}
+
+/* Sections */
+.area1 {
+    width: 100%;
+    height: 100vh;
+}
+
+/* Hero Section */
+.hero {
+    width: min(1200px, 92vw);
+    margin: auto;
+    color: #fff;
+    text-align: center;
+    padding-top: clamp(200px, 30vh, 560px);
+}
+
+.hero h4 {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-size: clamp(14px, 2.4vw, 20px);
+    font-weight: 300;
+    color: rgba(255, 255, 255, .5);
+}
+
+.hero h2 {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+    font-size: clamp(28px, 6vw, 64px);
+    font-weight: 800;
+    margin: 32px 0;
+    line-height: 1.25;
+}
+
+.hero p {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-size: clamp(14px, 2.6vw, 16px);
+    font-weight: 200;
+    line-height: 1.6;
+}
+
+.hero .btn {
+    margin: 32px auto 0;
+    width: 215px;
+    height: 60px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
+}
+
+.hero .btn a {
+    display: block;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    font-family: "Paperlogy-Bold", sans-serif;
+}
+
+/* Scroll button */
+.scl_btn {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.scl_btn img {
+    width: 50px;
+    height: 50px;
+}
+
+/* Area 2 */
+.area2 {
+    width: 100%;
+    color: #fff;
+    text-align: center;
+    padding-top: clamp(100px, 14vh, 200px);
+    min-height: calc(100vh - 90px - clamp(120px, 14vh, 230px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(16px, 2.4vh, 24px);
+}
+
+.area2 figure {
+    margin: 0 0 12px;
+    width: min(720px, 90vw);
+}
+
+.area2 h2 {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+    font-size: clamp(24px, 6vw, 64px);
+    margin-top: clamp(8px, 2vh, 20px);
+}
+
+.area2 span {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-weight: 400;
+}
+
+/* Area 3 */
+.area3 {
+    width: 100%;
+    overflow: hidden;
+    text-align: center;
+    margin-bottom: 100px;
+    background: white;
+    color: #333;
+    padding: 100px 0;
+}
+
+.area3 .start-box {
+    width: 100%;
+    max-width: 1280px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.area3 .start-box h2 {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+    font-size: clamp(24px, 5.6vw, 64px);
+    margin-bottom: 80px;
+}
+
+.area3 .start-box span {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-weight: 400;
+}
+
+/* Service boxes container */
+.area3 .start-box > div:not(.box) {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 80px 0;
+}
+
+.area3 .sbox {
+    width: 300px;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.area3 .sbox figure {
+    width: 80px;
+    height: 80px;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.area3 .sbox h3 {
+    font-family: "Paperlogy-Bold", sans-serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.area3 .sbox h3 span {
+    color: #6366FF;
+}
+
+.area3 .sbox p {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.area3 .sbox b {
+    font-family: "Paperlogy-Bold", sans-serif;
+    color: #6366FF;
+    font-size: 14px;
+}
+
+.area3 .box {
+    max-width: 1280px;
+    width: 100%;
+    margin: 150px auto 0;
+    padding: 0 20px;
+}
+
+.area3 .box h3 {
+    font-family: "GowunBatang-Bold", serif;
+    font-size: clamp(16px, 3.8vw, 24px);
+    color: #6366FF;
+}
+
+.area3 .box h2 {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-weight: 400;
+    font-size: clamp(18px, 4.6vw, 32px);
+    margin-top: 16px;
+}
+
+.area3 .box span {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+}
+
+.area3 .box .r-box {
+    width: min(320px, 88vw);
+    height: clamp(42px, 9.6vw, 50px);
+    background: #f0f0f0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    margin: 50px auto;
+    font-size: clamp(14px, 3.8vw, 24px);
+    font-family: "Paperlogy-Regular", sans-serif;
+}
+
+.area3 .box figure {
+    margin: auto;
+}
+
+.area3 .box p {
+    margin-top: 16px;
+    color: #9c9c9c;
+    font-family: "Paperlogy-Regular", sans-serif;
+}
+
+/* Area 4 - Pricing */
+.area4 {
+    width: 100%;
+    margin: 100px auto;
+    background: white;
+    color: #333;
+    padding: 100px 0;
+}
+
+.area4 .text-b {
+    width: 100%;
+    max-width: 1280px;
+    margin: auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.area4 .text-b h4 {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-weight: 400;
+    font-size: clamp(14px, 3.2vw, 20px);
+}
+
+.area4 .text-b h2 {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+    font-size: clamp(24px, 6.2vw, 64px);
+    margin: 32px 0;
+}
+
+.area4 .text-b span {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-weight: 400;
+}
+
+.area4 .text-b p {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-size: clamp(14px, 3.6vw, 24px);
+}
+
+.area4 .package,
+.area4 .plus {
+    width: 100%;
+    max-width: 1280px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.area4 .package .top-t,
+.area4 .plus .top-t {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.area4 .package .top-t h2,
+.area4 .plus .top-t h2 {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+    margin: 0 16px;
+    font-size: 24px;
+}
+
+.line {
+    width: 170px;
+    height: 1px;
+    background: #2e2e2e;
+}
+
+/* Pricing Cards */
+.area4 .item1,
+.area4 .item2,
+.area4 .item3,
+.area4 .item4,
+.area4 .item5 {
+    width: 100%;
+    max-width: 930px;
+    background: #F0F8FF;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, .2);
+    padding: 32px;
+    margin: 24px auto;
+}
+
+.area4 .item4,
+.area4 .item5 {
+    background: #ececec;
+}
+
+/* Card tops */
+.area4 .item1 .top,
+.area4 .item2 .top,
+.area4 .item3 .top,
+.area4 .item4 .top,
+.area4 .item5 .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+/* Badges */
+.area4 .item1 .top .bedge,
+.area4 .item2 .top .bedge,
+.area4 .item3 .top .bedge,
+.area4 .item4 .top .bedge,
+.area4 .item5 .top .bedge {
+    border-radius: 25px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, .2);
+    border: 1px solid #fff;
+    color: #fff;
+    font-family: "Paperlogy-Bold", sans-serif;
+    text-align: center;
+    min-width: 120px;
+    padding: 8px 16px;
+}
+
+.area4 .item1 .top .bedge {
+    background: linear-gradient(135deg, #66B5FF 0%, #AFD8FF 100%);
+}
+
+.area4 .item2 .top .bedge {
+    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
+}
+
+.area4 .item3 .top .bedge {
+    background: linear-gradient(135deg, #D466FF 0%, #6366FF 100%);
+}
+
+.area4 .item4 .top .bedge {
+    background: linear-gradient(135deg, #FF6668 0%, #FFAFB1 100%);
+}
+
+.area4 .item5 .top .bedge {
+    background: linear-gradient(135deg, #B2B2B2 0%, #777 100%);
+}
+
+.area4 .item1 .top ul,
+.area4 .item2 .top ul,
+.area4 .item3 .top ul,
+.area4 .item4 .top ul,
+.area4 .item5 .top ul {
+    list-style: disc;
+    font-family: "Paperlogy-SemiBold", sans-serif;
+    font-size: 16px;
+    text-align: left;
+    padding-left: 20px;
+    max-width: 300px;
+}
+
+/* Card middles */
+.area4 .item1 .middle,
+.area4 .item2 .middle,
+.area4 .item3 .middle,
+.area4 .item4 .middle,
+.area4 .item5 .middle {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+    margin: 24px 0;
+}
+
+.area4 .item1 .middle .left h2,
+.area4 .item2 .middle .left h2,
+.area4 .item3 .middle .left h2,
+.area4 .item4 .middle .left h2,
+.area4 .item5 .middle .left h2 {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+    font-size: clamp(20px, 4.6vw, 32px);
+    margin-bottom: 16px;
+}
+
+.area4 .item1 .middle .left p,
+.area4 .item2 .middle .left p,
+.area4 .item3 .middle .left p,
+.area4 .item4 .middle .left p,
+.area4 .item5 .middle .left p {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.area4 .item1 .middle .right,
+.area4 .item2 .middle .right,
+.area4 .item3 .middle .right,
+.area4 .item4 .middle .right,
+.area4 .item5 .middle .right {
+    text-align: right;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.area4 .item1 .middle .right h3,
+.area4 .item2 .middle .right h3,
+.area4 .item3 .middle .right h3,
+.area4 .item4 .middle .right h3,
+.area4 .item5 .middle .right h3 {
+    font-family: "Paperlogy-Bold", sans-serif;
+    font-size: clamp(14px, 3.6vw, 20px);
+    margin: 0;
+}
+
+.area4 .item1 .middle .right span,
+.area4 .item2 .middle .right span,
+.area4 .item3 .middle .right span,
+.area4 .item4 .middle .right span,
+.area4 .item5 .middle .right span {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+    font-size: clamp(28px, 7vw, 52px);
+}
+
+/* Item1 special price background */
+.area4 .item1 .middle .right h3:first-child {
+    position: absolute;
+    right: 0;
+    top: -20px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.area4 .item1 .middle .right h3:first-child img {
+    width: clamp(180px, 20vw, 280px);
+    height: auto;
+}
+
+.area4 .item1 .middle .right h3:last-child {
+    position: relative;
+    z-index: 1;
+}
+
+/* Card bottoms */
+.area4 .item1 .bottom,
+.area4 .item2 .bottom,
+.area4 .item3 .bottom,
+.area4 .item4 .bottom,
+.area4 .item5 .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.area4 .item1 .bottom .bedge,
+.area4 .item2 .bottom .bedge,
+.area4 .item3 .bottom .bedge,
+.area4 .item4 .bottom .bedge,
+.area4 .item5 .bottom .bedge {
+    min-width: 140px;
+    height: 45px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, .2);
+    color: #fff;
+    font-family: "Paperlogy-Bold", sans-serif;
+    font-size: 18px;
+}
+
+.area4 .item1 .bottom .bedge {
+    background: linear-gradient(135deg, #66B5FF 0%, #AFD8FF 100%);
+}
+
+.area4 .item2 .bottom .bedge {
+    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
+}
+
+.area4 .item3 .bottom .bedge {
+    background: linear-gradient(135deg, #D466FF 0%, #6366FF 100%);
+}
+
+.area4 .item4 .bottom .bedge {
+    background: linear-gradient(135deg, #FF6668 0%, #FFAFB1 100%);
+}
+
+.area4 .item5 .bottom .bedge {
+    background: linear-gradient(135deg, #B2B2B2 0%, #777 100%);
+}
+
+.area4 .item1 .bottom .bedge a,
+.area4 .item2 .bottom .bedge a,
+.area4 .item3 .bottom .bedge a,
+.area4 .item4 .bottom .bedge a,
+.area4 .item5 .bottom .bedge a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Area 5 */
+.area5 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin: auto;
+    top: clamp(160px, 24vh, 350px);
+}
+
+.area5 .title {
+    width: 100%;
+    max-width: 1280px;
+    margin: auto;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.area5 .title h4 {
+    font-family: "Paperlogy-Regular", sans-serif;
+    font-size: clamp(12px, 2.8vw, 20px);
+    font-weight: 400;
+    color: rgba(255, 255, 255, .5);
+}
+
+.area5 .title h2 {
+    font-family: "Paperlogy-ExtraBold", sans-serif;
+    font-size: clamp(24px, 6.6vw, 64px);
+    margin: 16px 0;
+}
+
+.area5 .title h3 {
+    font-family: "Paperlogy-Bold", sans-serif;
+    font-size: clamp(16px, 4.2vw, 32px);
+    margin-bottom: 16px;
+}
+
+.area5 .bbox figure {
+    margin: auto;
+    max-width: min(820px, 92vw);
+}
+
+.area5 .btn {
+    margin: auto;
+    margin-top: 32px;
+    width: clamp(160px, 36vw, 215px);
+    height: clamp(46px, 12vw, 60px);
+    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: "Paperlogy-Bold", sans-serif;
+    font-size: clamp(14px, 3.6vw, 24px);
+    border-radius: 30px;
+}
+
+.area5 .btn a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 90px;
+    background: rgba(255, 255, 255, .2);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(126, 126, 126, .5);
+    z-index: 999999;
+    transition: background-color .2s ease;
+}
+
+header.scrolled {
+    background: rgba(255, 255, 255, .9);
+}
+
+.inner {
+    width: 100%;
+    max-width: 1280px;
+    height: 100%;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.inner h1 figure img {
+    height: 40px;
+    width: auto;
+}
+
+.inner nav {
+    font-family: "Paperlogy-Regular", sans-serif;
+}
+
+.inner nav ul {
+    display: flex;
+    gap: clamp(16px, 3.2vw, 32px);
+    align-items: center;
+}
+
+.inner nav ul li {
+    color: #fff;
+    font-size: 18px;
+}
+
+.inner nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.inner nav ul li:hover a {
+    color: #6366FF;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    header {
+        height: auto;
+    }
+
+    .inner {
+        flex-direction: column;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .inner nav ul {
+        gap: 16px;
+        font-size: 16px;
+    }
+
+    .area3 .start-box > div:not(.box) {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .area4 .item1 .top,
+    .area4 .item2 .top,
+    .area4 .item3 .top,
+    .area4 .item4 .top,
+    .area4 .item5 .top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .area4 .item1 .middle,
+    .area4 .item2 .middle,
+    .area4 .item3 .middle,
+    .area4 .item4 .middle,
+    .area4 .item5 .middle {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-height: 740px) {
+    .area2 figure {
+        max-height: 36vh;
+        overflow: hidden;
+    }
+
+    .area2 figure img {
+        height: 100%;
+        width: auto;
+        max-width: 90vw;
+    }
+}
