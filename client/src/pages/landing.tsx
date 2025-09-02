@@ -128,7 +128,7 @@ export default function Landing() {
           <div className="sbox s3">
             <figure><img src="/assets/sbox3.png" alt="chat icon" /></figure>
             <h3>리뷰답글대행</h3>
-            <p>네이버 플레이스에 올라온<br />모든 리뷰에 정성스럽고 전문적인<br />답글을 달아드립니다.</p>
+            <p>네이버 플레이스에 올라온<br />모든 리뷰에 정성스럽고 전문적인 답글<br />달아드립니다.</p>
             <b>영업일 기준 1일 이내 작성</b>
           </div>
         </div>
