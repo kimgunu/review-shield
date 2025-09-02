@@ -99,21 +99,45 @@
   }
 }
 
-/* Landing Page Override Styles - High Priority */
-body.landing-page * {
-  margin: initial !important;
-  padding: initial !important;
+/* Original Landing Page CSS - Complete Override */
+body.landing-page {
+  font-family: "4", sans-serif !important;
+  overflow-y: scroll !important;
 }
 
-body.landing-page h1, 
-body.landing-page h2, 
-body.landing-page h3, 
-body.landing-page h4, 
-body.landing-page p,
-body.landing-page ul,
-body.landing-page li {
-  margin: initial !important;
-  padding: initial !important;
+body.landing-page * {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body.landing-page a {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+body.landing-page ul {
+  list-style: none !important;
+}
+
+body.landing-page figure {
+  width: fit-content !important;
+  height: fit-content !important;
+}
+
+body.landing-page img {
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+body.landing-page h2 {
+  font-family: "8", sans-serif !important;
+}
+
+body.landing-page h4,
+body.landing-page p {
+  font-family: "4", sans-serif !important;
 }
 
 @layer base {
@@ -164,130 +188,455 @@ body.landing-page li {
   }
 }
 
-/* =========================
-   Video containers
-   ========================= */
-.video-container {
-    position: relative;
-    width: 100%;
-    height: 210vh;
-    overflow: hidden;
+/* Landing page video containers with body.landing-page prefix */
+body.landing-page .video-container {
+    position: relative !important;
+    width: 100% !important;
+    height: 210vh !important;
+    overflow: hidden !important;
 }
 
-.video-container_b {
-    position: relative;
-    width: 100%;
-    height: 150vh;
-    overflow: hidden;
+body.landing-page .video-container_b {
+    position: relative !important;
+    width: 100% !important;
+    height: 150vh !important;
+    overflow: hidden !important;
 }
 
-.top-bg-video,
-.bottom-bg-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 50%;
-    background: #000;
-    z-index: -1;
+body.landing-page #top-bg,
+body.landing-page #bottom-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 50% !important;
+    background: #000 !important;
+    z-index: -1 !important;
 }
 
-/* =========================
-   Sections (area1~5)
-   ========================= */
-.area1 {
-    width: 100%;
-    height: 100vh;
+/* Landing page sections with body.landing-page prefix */
+body.landing-page .area1 {
+    width: 100% !important;
+    height: 100vh !important;
 }
 
 /* === HERO === */
-.hero {
-    width: min(1200px, 92vw);
-    margin: auto;
-    color: #fff;
-    text-align: center;
-    padding-top: clamp(200px, 30vh, 560px);
+body.landing-page .hero {
+    width: min(1200px, 92vw) !important;
+    margin: auto !important;
+    color: #fff !important;
+    text-align: center !important;
+    padding-top: clamp(200px, 30vh, 560px) !important;
 }
 
-.hero h4 {
-    font-size: clamp(14px, 2.4vw, 20px);
-    font-weight: 300;
-    color: rgba(255, 255, 255, .5);
+body.landing-page .hero h4 {
+    font-size: clamp(14px, 2.4vw, 20px) !important;
+    font-weight: 300 !important;
+    color: rgba(255, 255, 255, .5) !important;
 }
 
-.hero h2 {
-    font-size: clamp(28px, 6vw, 64px);
-    font-weight: 800;
-    margin: 32px 0;
-    line-height: 1.25;
+body.landing-page .hero h2 {
+    font-size: clamp(28px, 6vw, 64px) !important;
+    font-weight: 800 !important;
+    margin: 32px 0 !important;
+    line-height: 1.25 !important;
 }
 
-.hero p {
-    font-size: clamp(14px, 2.6vw, 16px);
-    font-weight: 200;
-    line-height: 1.6;
+body.landing-page .hero p {
+    font-size: clamp(14px, 2.6vw, 16px) !important;
+    font-weight: 200 !important;
+    line-height: 1.6 !important;
 }
 
-.hero .btn {
-    margin: 32px auto 0;
-    width: 215px;
-    height: 60px;
-    border-radius: 30px;
-    align-content: center;
-    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
+body.landing-page .hero .btn {
+    margin: 32px auto 0 !important;
+    width: 215px !important;
+    height: 60px !important;
+    border-radius: 30px !important;
+    align-content: center !important;
+    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
-.hero .btn a {
-    display: block;
-    color: white;
-    font-weight: bold;
-    font-size: 18px;
-    text-decoration: none;
+body.landing-page .hero .btn a {
+    display: block !important;
+    color: white !important;
+    font-weight: bold !important;
+    font-size: 18px !important;
+    text-decoration: none !important;
 }
 
 /* 스크롤 cue */
-.scl_btn {
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 20px;
-    z-index: 100;
-    cursor: pointer;
+body.landing-page .scl_btn {
+    position: fixed !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    bottom: 20px !important;
+    z-index: 100 !important;
+    cursor: pointer !important;
 }
 
-.scl_btn img {
-    width: 50px;
-    height: 50px;
+body.landing-page .scl_btn img {
+    width: 50px !important;
+    height: 50px !important;
 }
 
 /* === area2 === */
-.area2 {
-    width: 100%;
-    color: #fff;
-    text-align: center;
-    padding-top: clamp(100px, 14vh, 200px);
-    min-height: calc(100vh - var(--hdr) - clamp(120px, 14vh, 230px));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: clamp(16px, 2.4vh, 24px);
+body.landing-page .area2 {
+    width: 100% !important;
+    color: #fff !important;
+    text-align: center !important;
+    padding-top: clamp(100px, 14vh, 200px) !important;
+    min-height: calc(100vh - 90px - clamp(120px, 14vh, 230px)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: clamp(16px, 2.4vh, 24px) !important;
 }
 
-.area2 figure {
-    margin: 0 0 12px;
-    width: min(720px, 90vw);
+body.landing-page .area2 figure {
+    margin: 0 0 12px !important;
+    width: min(720px, 90vw) !important;
 }
 
-.area2 h2 {
-    font-size: clamp(24px, 6vw, 64px);
-    margin-top: clamp(8px, 2vh, 20px);
+body.landing-page .area2 h2 {
+    font-size: clamp(24px, 6vw, 64px) !important;
+    margin-top: clamp(8px, 2vh, 20px) !important;
 }
 
-.area2 span {
-    font-family: "Paperlogy-Regular", Inter, sans-serif;
-    font-weight: 400;
+body.landing-page .area2 span {
+    font-family: "4", sans-serif !important;
+    font-weight: 400 !important;
+}
+
+/* Header */
+body.landing-page header {
+    position: fixed !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 90px !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(126, 126, 126, 0.5) !important;
+    z-index: 999999 !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+body.landing-page .inner {
+    width: 100% !important;
+    max-width: 1280px !important;
+    height: 100% !important;
+    margin: auto !important;
+    align-content: center !important;
+    padding: 0 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+body.landing-page .inner nav {
+    font-family: "4", sans-serif !important;
+}
+
+body.landing-page .inner nav ul {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: clamp(12px, 3.2vw, 40px) !important;
+    text-align: center !important;
+}
+
+body.landing-page .inner nav ul li {
+    display: inline-block !important;
+    color: #fff !important;
+    font-size: 20px !important;
+}
+
+body.landing-page .inner nav ul li:hover {
+    font-weight: 800 !important;
+    color: #6366FF !important;
+}
+
+body.landing-page .inner nav ul li a {
+    transition: color 0.2s ease !important;
+    color: #fff !important;
+    cursor: pointer !important;
+}
+
+/* Area3 */
+body.landing-page .area3 {
+    width: 100% !important;
+    overflow: hidden !important;
+    text-align: center !important;
+    margin-bottom: 100px !important;
+    background: #fff !important;
+    color: #000 !important;
+    padding: 80px 0 !important;
+}
+
+body.landing-page .area3 .start-box {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin: auto !important;
+    padding: 0 20px !important;
+}
+
+body.landing-page .area3 .start-box h2 {
+    font-size: clamp(24px, 5.6vw, 64px) !important;
+    padding-top: 100px !important;
+    color: #333 !important;
+    margin-bottom: 60px !important;
+}
+
+body.landing-page .area3 .start-box span {
+    font-family: "4", sans-serif !important;
+    font-weight: 400 !important;
+    color: #6366FF !important;
+}
+
+body.landing-page .area3 .sbox {
+    display: inline-block !important;
+    vertical-align: top !important;
+    width: 300px !important;
+    margin: 32px 16px !important;
+    padding: 24px !important;
+    border-radius: 20px !important;
+    background: #f8f9fa !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.landing-page .area3 .sbox figure {
+    margin: auto !important;
+    margin-bottom: 16px !important;
+}
+
+body.landing-page .area3 .sbox h3 {
+    font-size: 24px !important;
+    margin-bottom: 16px !important;
+    color: #333 !important;
+}
+
+body.landing-page .area3 .sbox h3 span {
+    color: #6366FF !important;
+    font-weight: 700 !important;
+}
+
+body.landing-page .area3 .sbox p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 16px !important;
+    color: #666 !important;
+}
+
+body.landing-page .area3 .sbox b {
+    font-size: 14px !important;
+    color: #6366FF !important;
+    font-weight: 600 !important;
+}
+
+body.landing-page .area3 .box {
+    max-width: 1280px !important;
+    width: 100% !important;
+    margin: 150px auto 0 !important;
+    padding: 0 20px !important;
+}
+
+body.landing-page .area3 .box h3 {
+    font-size: clamp(16px, 3.8vw, 24px) !important;
+    color: #6366FF !important;
+    font-weight: 600 !important;
+}
+
+body.landing-page .area3 .box h2 {
+    font-family: "4", sans-serif !important;
+    font-weight: 400 !important;
+    font-size: clamp(18px, 4.6vw, 32px) !important;
+    margin-top: 16px !important;
+    color: #333 !important;
+}
+
+body.landing-page .area3 .box span {
+    font-weight: 800 !important;
+    color: #6366FF !important;
+}
+
+body.landing-page .area3 .box .r-box {
+    width: min(320px, 88vw) !important;
+    height: clamp(42px, 9.6vw, 50px) !important;
+    background: #f0f0f0 !important;
+    text-align: center !important;
+    align-content: center !important;
+    border-radius: 25px !important;
+    margin: 50px auto !important;
+    font-size: clamp(14px, 3.8vw, 24px) !important;
+    font-family: "4", sans-serif !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #333 !important;
+}
+
+body.landing-page .area3 .box figure {
+    margin: auto !important;
+    margin-top: 32px !important;
+}
+
+body.landing-page .area3 .box p {
+    margin-top: 16px !important;
+    color: #9c9c9c !important;
+}
+
+/* Area4 - Pricing */
+body.landing-page .area4 {
+    width: 100% !important;
+    height: auto !important;
+    margin: 100px auto !important;
+    background: #fff !important;
+    color: #000 !important;
+}
+
+body.landing-page .area4 .text-b {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin: auto !important;
+    text-align: center !important;
+    padding: 0 20px !important;
+}
+
+body.landing-page .area4 .text-b h4 {
+    font-weight: 400 !important;
+    font-size: clamp(14px, 3.2vw, 20px) !important;
+    color: #666 !important;
+}
+
+body.landing-page .area4 .text-b h2 {
+    font-size: clamp(24px, 6.2vw, 64px) !important;
+    margin: 32px 0 !important;
+    color: #333 !important;
+}
+
+body.landing-page .area4 .text-b span {
+    font-weight: 400 !important;
+    font-family: "4", sans-serif !important;
+    color: #6366FF !important;
+}
+
+body.landing-page .area4 .text-b p {
+    font-size: clamp(14px, 3.6vw, 24px) !important;
+    color: #666 !important;
+}
+
+/* Area5 - Final CTA */
+body.landing-page .area5 {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    margin: auto !important;
+    top: clamp(160px, 24vh, 350px) !important;
+}
+
+body.landing-page .area5 .title {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin: auto !important;
+    text-align: center !important;
+    color: #fff !important;
+    padding: 0 20px !important;
+}
+
+body.landing-page .area5 .title h4 {
+    font-family: "4", sans-serif !important;
+    font-size: clamp(12px, 2.8vw, 20px) !important;
+    font-weight: 400 !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+body.landing-page .area5 .title h2 {
+    font-size: clamp(24px, 6.6vw, 64px) !important;
+    margin: 16px 0 !important;
+}
+
+body.landing-page .area5 .title h3 {
+    font-size: clamp(16px, 4.2vw, 32px) !important;
+    margin-bottom: 16px !important;
+}
+
+body.landing-page .area5 .bbox figure {
+    margin: auto !important;
+    max-width: min(820px, 92vw) !important;
+}
+
+body.landing-page .area5 .btn {
+    margin: auto !important;
+    margin-top: 32px !important;
+    width: clamp(160px, 36vw, 215px) !important;
+    height: clamp(46px, 12vw, 60px) !important;
+    background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%) !important;
+    align-content: center !important;
+    text-align: center !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: clamp(14px, 3.6vw, 24px) !important;
+    border-radius: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.landing-page .area5 .btn a {
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  body.landing-page header {
+    height: 76px !important;
+  }
+
+  body.landing-page .inner {
+    padding: 0 16px !important;
+  }
+
+  body.landing-page .hero {
+    padding-top: clamp(160px, 28vh, 420px) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body.landing-page header {
+    height: auto !important;
+  }
+
+  body.landing-page .inner {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 10px 16px !important;
+  }
+
+  body.landing-page .inner nav {
+    width: 100% !important;
+  }
+
+  body.landing-page .inner nav ul {
+    justify-content: center !important;
+    gap: 10px 16px !important;
+  }
+
+  body.landing-page .area3 .sbox {
+    width: 100% !important;
+    max-width: 400px !important;
+    display: block !important;
+    margin: 20px auto !important;
+  }
 }
 
 /* === area3 === */
