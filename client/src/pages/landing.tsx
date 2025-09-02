@@ -4,16 +4,12 @@ import { useEffect, useState } from 'react';
 
 export default function Landing() {
   const { isAuthenticated, user } = useAuth();
-  const [currentSection, setCurrentSection] = useState('area1');
 
   useEffect(() => {
+    // Add a class to body for landing page specific styles
     document.body.classList.add('landing-page');
-    return () => {
-      document.body.classList.remove('landing-page');
-    };
-  }, []);
-
-  useEffect(() => {
+    
+    // Handle scroll effects
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
       const header = document.querySelector('header');
@@ -26,7 +22,11 @@ export default function Landing() {
     };
 
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    
+    return () => {
+      document.body.classList.remove('landing-page');
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const scrollToSection = (sectionId: string) => {
@@ -35,45 +35,153 @@ export default function Landing() {
   };
 
   return (
-    <>
+    <div style={{ 
+      margin: 0, 
+      padding: 0, 
+      minHeight: '100vh',
+      fontFamily: '"Paperlogy-Regular", sans-serif'
+    }}>
       {/* Video Container Top */}
-      <div className="video-container">
-        <video autoPlay muted loop playsInline id="top-bg" className="top-bg-video">
+      <div style={{
+        position: 'relative',
+        width: '100%',
+        height: '210vh',
+        overflow: 'hidden'
+      }}>
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline 
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: '50% 50%',
+            background: '#000',
+            zIndex: -1
+          }}
+        >
           <source src="/assets/top_bg.mp4" type="video/mp4" />
         </video>
 
         {/* Header */}
-        <header>
-          <div className="inner">
+        <header style={{
+          position: 'fixed',
+          top: 0,
+          width: '100%',
+          height: '90px',
+          background: 'rgba(255, 255, 255, 0.2)',
+          backdropFilter: 'blur(20px)',
+          borderBottom: '1px solid rgba(126, 126, 126, 0.5)',
+          zIndex: 999999,
+          transition: 'background-color 0.2s ease'
+        }}>
+          <div style={{
+            width: '100%',
+            maxWidth: '1280px',
+            height: '100%',
+            margin: 'auto',
+            padding: '0 20px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between'
+          }}>
             <h1>
               <figure>
                 <Link href="/">
                   <img 
                     src="/assets/logo-white.png" 
-                    alt="리뷰쉴드 REVIEWSHIELD"
-                    className="header-logo"
+                    alt="Review Shield Logo"
+                    style={{ height: '40px', width: 'auto' }}
                   />
                 </Link>
               </figure>
             </h1>
-
+            
             <nav>
-              <ul>
-                <li><a href="#area2" onClick={(e) => { e.preventDefault(); scrollToSection('area2'); }}>서비스 개요</a></li>
-                <li><a href="#area3" onClick={(e) => { e.preventDefault(); scrollToSection('area3'); }}>핵심 서비스</a></li>
-                <li><a href="#area4" onClick={(e) => { e.preventDefault(); scrollToSection('area4'); }}>서비스 가격</a></li>
-                <li><a href="#area5" onClick={(e) => { e.preventDefault(); scrollToSection('area5'); }}>이벤트</a></li>
+              <ul style={{
+                display: 'flex',
+                gap: 'clamp(16px, 3.2vw, 32px)',
+                alignItems: 'center',
+                listStyle: 'none',
+                margin: 0,
+                padding: 0
+              }}>
+                <li>
+                  <button 
+                    onClick={() => scrollToSection('area3')}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#fff',
+                      fontSize: '18px',
+                      cursor: 'pointer',
+                      fontFamily: '"Paperlogy-Regular", sans-serif'
+                    }}
+                  >
+                    서비스
+                  </button>
+                </li>
+                <li>
+                  <button 
+                    onClick={() => scrollToSection('area4')}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#fff',
+                      fontSize: '18px',
+                      cursor: 'pointer',
+                      fontFamily: '"Paperlogy-Regular", sans-serif'
+                    }}
+                  >
+                    요금제
+                  </button>
+                </li>
                 {isAuthenticated ? (
                   <>
-                    <li><Link href="/dashboard">대시보드</Link></li>
-                    {user?.role === 'admin' && (
-                      <li><Link href="/admin">관리자</Link></li>
-                    )}
+                    <li>
+                      <Link href="/dashboard" style={{
+                        color: '#fff',
+                        textDecoration: 'none',
+                        fontSize: '18px'
+                      }}>
+                        대시보드
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/account" style={{
+                        color: '#fff',
+                        textDecoration: 'none',
+                        fontSize: '18px'
+                      }}>
+                        {user?.email}
+                      </Link>
+                    </li>
                   </>
                 ) : (
                   <>
-                    <li><Link href="/login">로그인</Link></li>
-                    <li><Link href="/signup">회원가입</Link></li>
+                    <li>
+                      <Link href="/login" style={{
+                        color: '#fff',
+                        textDecoration: 'none',
+                        fontSize: '18px'
+                      }}>
+                        로그인
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/signup" style={{
+                        color: '#fff',
+                        textDecoration: 'none',
+                        fontSize: '18px'
+                      }}>
+                        회원가입
+                      </Link>
+                    </li>
                   </>
                 )}
               </ul>
@@ -81,282 +189,413 @@ export default function Landing() {
           </div>
         </header>
 
-        <div className="area1">
-          {/* Hero Section */}
-          <div className="hero">
-            <h4>REVIEW SHIELD</h4>
-            <h2>
-              네이버 플레이스 내 가게 평판,<br />
-              리뷰쉴드로 지킵니다.
+        {/* Area 1 - Hero Section */}
+        <div id="area1" style={{
+          width: '100%',
+          height: '100vh'
+        }}>
+          <div style={{
+            width: 'min(1200px, 92vw)',
+            margin: 'auto',
+            color: '#fff',
+            textAlign: 'center',
+            paddingTop: 'clamp(200px, 30vh, 560px)'
+          }}>
+            <h4 style={{
+              fontFamily: '"Paperlogy-Regular", sans-serif',
+              fontSize: 'clamp(14px, 2.4vw, 20px)',
+              fontWeight: 300,
+              color: 'rgba(255, 255, 255, 0.5)',
+              margin: 0
+            }}>
+              네이버 플레이스에 악성 리뷰가 올라오면 사장님께 알려드립니다.
+            </h4>
+
+            <h2 style={{
+              fontFamily: '"Paperlogy-ExtraBold", sans-serif',
+              fontSize: 'clamp(28px, 6vw, 64px)',
+              fontWeight: 800,
+              margin: '32px 0',
+              lineHeight: 1.25
+            }}>
+              <span style={{ color: '#6366FF' }}>악성·허위 리뷰</span> 알림
             </h2>
-            <p>
-              누가, 언제, 악성리뷰를 달지 모르는 요즘.
-              <br />단 한건의 악성 리뷰가 가게 평판을 무너뜨릴 수 있는 요즘.
-              <br />리뷰쉴드로 평판을 지켜보세요
+
+            <p style={{
+              fontFamily: '"Paperlogy-Regular", sans-serif',
+              fontSize: 'clamp(14px, 2.6vw, 16px)',
+              fontWeight: 200,
+              lineHeight: 1.6,
+              margin: 0
+            }}>
+              네이버 플레이스에 악성 리뷰가 올라오면 사장님께 알려드립니다.
             </p>
-            <div className="btn">
-              <Link href={isAuthenticated ? "/dashboard" : "/signup"}>
-                시작하기
+
+            <div style={{
+              margin: '32px auto 0',
+              width: '215px',
+              height: '60px',
+              borderRadius: '30px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'linear-gradient(135deg, #66B5FF 0%, #6366FF 100%)'
+            }}>
+              <Link href={isAuthenticated ? "/dashboard" : "/signup"} style={{
+                display: 'block',
+                color: 'white',
+                fontWeight: 'bold',
+                fontSize: '18px',
+                textDecoration: 'none',
+                fontFamily: '"Paperlogy-Bold", sans-serif'
+              }}>
+                {isAuthenticated ? '대시보드' : '영업일 기준 1일 이내 보고'}
               </Link>
             </div>
           </div>
-
-          <div className="scl_btn" onClick={() => scrollToSection('area2')}>
-            <img src="/assets/scroll-white.png" alt="스크롤" />
-          </div>
         </div>
 
-        <div className="area2" id="area2">
-          <figure>
-            <img src="/assets/hate-review.png" alt="hate-review" />
+        {/* Area 2 - Features */}
+        <div id="area2" style={{
+          width: '100%',
+          color: '#fff',
+          textAlign: 'center',
+          paddingTop: 'clamp(100px, 14vh, 200px)',
+          minHeight: 'calc(100vh - 90px - clamp(120px, 14vh, 230px))',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'flex-start',
+          gap: 'clamp(16px, 2.4vh, 24px)'
+        }}>
+          <figure style={{
+            margin: '0 0 12px',
+            width: 'min(720px, 90vw)'
+          }}>
+            <img src="/assets/hate-review.png" alt="악성 리뷰" style={{ width: '100%', height: 'auto' }} />
           </figure>
 
-          <h2>
-            말도 안되는 악성리뷰 하나에<br />
-            <span>떨어지는 평판</span>
+          <h2 style={{
+            fontFamily: '"Paperlogy-ExtraBold", sans-serif',
+            fontSize: 'clamp(24px, 6vw, 64px)',
+            marginTop: 'clamp(8px, 2vh, 20px)',
+            margin: 0
+          }}>
+            <span style={{ fontFamily: '"Paperlogy-Regular", sans-serif', fontWeight: 400 }}>
+              네이버 플레이스에 올라온
+            </span><br />
+            <span style={{ color: '#6366FF' }}>악성 리뷰를 찾아내 보고</span>
           </h2>
         </div>
       </div>
 
+      {/* Scroll Button */}
+      <div 
+        onClick={() => scrollToSection('area3')}
+        style={{
+          position: 'fixed',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          bottom: '20px',
+          zIndex: 100,
+          cursor: 'pointer'
+        }}
+      >
+        <img src="/assets/scroll.png" alt="스크롤" style={{ width: '50px', height: '50px' }} />
+      </div>
+
       {/* Area 3 - Services */}
-      <div className="area3" id="area3">
-        <div className="start-box">
-          <h2>
-            <span>리뷰쉴드로 한번에!</span><br />
-            네이버 리뷰 모니터링, 삭제, 답글관리
+      <div id="area3" style={{
+        width: '100%',
+        overflow: 'hidden',
+        textAlign: 'center',
+        marginBottom: '100px',
+        background: 'white',
+        color: '#333',
+        padding: '100px 0'
+      }}>
+        <div style={{
+          width: '100%',
+          maxWidth: '1280px',
+          margin: 'auto',
+          padding: '0 20px'
+        }}>
+          <h2 style={{
+            fontFamily: '"Paperlogy-ExtraBold", sans-serif',
+            fontSize: 'clamp(24px, 5.6vw, 64px)',
+            marginBottom: '80px'
+          }}>
+            <span style={{ fontFamily: '"Paperlogy-Regular", sans-serif', fontWeight: 400 }}>
+              리뷰쉴드와 함께
+            </span><br />
+            <span style={{ color: '#6366FF' }}>시작</span>하기
           </h2>
-          <div className="sbox s1">
-            <figure><img src="/assets/sbox1.png" alt="SHIELD icon" /></figure>
-            <h3><span>악성·허위리뷰</span> 알림</h3>
-            <p>네이버 플레이스에<br />악성리뷰가 올라오면<br />사장님께 알려드립니다.</p>
-            <b>영업일 기준 1일 이내 보고</b>
-          </div>
-          <div className="sbox s2">
-            <figure><img src="/assets/sbox2.png" alt="trash can icon" /></figure>
-            <h3><span>악성·허위리뷰</span> 제거</h3>
-            <p>네이버 플레이스에 올라온<br />악성 리뷰를 '권리침해 신고'를 통해<br />삭제처리합니다.</p>
-            <b>영업일 기준 1일 이내 조치</b>
-          </div>
-          <div className="sbox s3">
-            <figure><img src="/assets/sbox3.png" alt="chat icon" /></figure>
-            <h3>리뷰답글대행</h3>
-            <p>네이버 플레이스에 올라온<br />모든 리뷰에 정성스럽고 전문적인 답글을<br />달아드립니다.</p>
-            <b>영업일 기준 1일 이내 작성</b>
-          </div>
-        </div>
 
-        <div className="box">
-          <h3>SERVICE 1</h3>
-          <h2>
-            네이버 플레이스에 <span>악성·허위리뷰</span>가 달리면<br /><span>영업일 기준 1일 이내로 보고 </span>드립니다.
-          </h2>
-          <div className="r-box">
-            영업일 기준 1일 이내 보고
-          </div>
-          <figure>
-            <img src="/assets/a3_img2.png" alt="똑똑 레스토랑에 1건 악성리뷰가 작성되었습니다" />
-          </figure>
-        </div>
+          <div style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '40px',
+            margin: '80px 0',
+            flexWrap: 'wrap'
+          }}>
+            <div style={{
+              width: '300px',
+              textAlign: 'center',
+              padding: '40px 20px'
+            }}>
+              <figure style={{
+                width: '80px',
+                height: '80px',
+                margin: 'auto',
+                marginBottom: '20px'
+              }}>
+                <img src="/assets/sbox1.png" alt="알림" style={{ width: '100%', height: '100%' }} />
+              </figure>
+              <h3 style={{
+                fontFamily: '"Paperlogy-Bold", sans-serif',
+                fontSize: '24px',
+                marginBottom: '16px'
+              }}>
+                <span style={{ color: '#6366FF' }}>악성·허위 리뷰</span> 알림
+              </h3>
+              <p style={{
+                fontFamily: '"Paperlogy-Regular", sans-serif',
+                fontSize: '16px',
+                lineHeight: 1.6,
+                marginBottom: '16px'
+              }}>
+                네이버 플레이스에 악성 리뷰가 올라오면 사장님께 알려드립니다.
+              </p>
+              <b style={{
+                fontFamily: '"Paperlogy-Bold", sans-serif',
+                color: '#6366FF',
+                fontSize: '14px'
+              }}>
+                영업일 기준 1일 이내 보고
+              </b>
+            </div>
 
-        <div className="box">
-          <h3>SERVICE 2</h3>
-          <h2>
-            네이버 플레이스에 <span>악성·허위리뷰</span>가 달리면<br />영업일 기준 1일 이내로 보고<span>'권리침해신고'</span>를 통하여 <br />
-            <span>삭제</span>해드립니다.
-          </h2>
-          <p>상대방이 이의제기를 하면 30일 후에 다시 리뷰가 노출될 수 있습니다. (약 5% 확률)</p>
-          <div className="r-box">
-            영업일 기준 1일 이내 조치
-          </div>
-          <figure>
-            <img src="/assets/a3_img3.png" alt="본게시물은 정보통신망 이용촉진 및 정보보호 등에 관한 법률 제 44조 2항을 준수하기 위해 다른 이용자의 요청으로 임시 게시중단 되었습니다." />
-          </figure>
-        </div>
+            <div style={{
+              width: '300px',
+              textAlign: 'center',
+              padding: '40px 20px'
+            }}>
+              <figure style={{
+                width: '80px',
+                height: '80px',
+                margin: 'auto',
+                marginBottom: '20px'
+              }}>
+                <img src="/assets/sbox2.png" alt="제거" style={{ width: '100%', height: '100%' }} />
+              </figure>
+              <h3 style={{
+                fontFamily: '"Paperlogy-Bold", sans-serif',
+                fontSize: '24px',
+                marginBottom: '16px'
+              }}>
+                <span style={{ color: '#6366FF' }}>악성·허위 리뷰</span> 제거
+              </h3>
+              <p style={{
+                fontFamily: '"Paperlogy-Regular", sans-serif',
+                fontSize: '16px',
+                lineHeight: 1.6,
+                marginBottom: '16px'
+              }}>
+                네이버 플레이스에 올라온 악성 리뷰를 관리 참해 신고를 통해 삭제처리 합니다.
+              </p>
+              <b style={{
+                fontFamily: '"Paperlogy-Bold", sans-serif',
+                color: '#6366FF',
+                fontSize: '14px'
+              }}>
+                영업일 기준 1일 이내 조치
+              </b>
+            </div>
 
-        <div className="box">
-          <h3>SERVICE 3</h3>
-          <h2>
-            <span>네이버 플레이스 리뷰</span>에 답글 하나하나 달기<br />번거로우신 사장님들을 위한<span>답글 대행 서비스</span>
-          </h2>
-          <div className="r-box">
-            영업일 기준 1일 이내 작성
+            <div style={{
+              width: '300px',
+              textAlign: 'center',
+              padding: '40px 20px'
+            }}>
+              <figure style={{
+                width: '80px',
+                height: '80px',
+                margin: 'auto',
+                marginBottom: '20px'
+              }}>
+                <img src="/assets/sbox3.png" alt="리뷰 답글 대행" style={{ width: '100%', height: '100%' }} />
+              </figure>
+              <h3 style={{
+                fontFamily: '"Paperlogy-Bold", sans-serif',
+                fontSize: '24px',
+                marginBottom: '16px'
+              }}>
+                리뷰 답글 <span style={{ color: '#6366FF' }}>대행</span>
+              </h3>
+              <p style={{
+                fontFamily: '"Paperlogy-Regular", sans-serif',
+                fontSize: '16px',
+                lineHeight: 1.6,
+                marginBottom: '16px'
+              }}>
+                네이버 플레이스에 올라온 모든 리뷰에 정성스럽고 꼼틈히 답글을 달아 드립니다.
+              </p>
+              <b style={{
+                fontFamily: '"Paperlogy-Bold", sans-serif',
+                color: '#6366FF',
+                fontSize: '14px'
+              }}>
+                창점
+              </b>
+            </div>
           </div>
-          <figure>
-            <img src="/assets/a3_img4.png" alt="방문해 주셔서 감사합니다. 다음번에도 맛있는 커피로 준비하겠습니다." />
-          </figure>
         </div>
       </div>
 
       {/* Area 4 - Pricing */}
-      <div className="area4" id="area4">
-        <div className="text-b">
-          <h4>SERVICE PLAN</h4>
-          <h2>한달 커피값으로<br />
-            <span>가게평판 지키세요</span>
+      <div id="area4" style={{
+        width: '100%',
+        margin: '100px auto',
+        background: 'white',
+        color: '#333',
+        padding: '100px 0'
+      }}>
+        <div style={{
+          width: '100%',
+          maxWidth: '1280px',
+          margin: 'auto',
+          textAlign: 'center',
+          padding: '0 20px'
+        }}>
+          <h4 style={{
+            fontFamily: '"Paperlogy-Regular", sans-serif',
+            fontWeight: 400,
+            fontSize: 'clamp(14px, 3.2vw, 20px)'
+          }}>
+            리뷰쉴드 요금제
+          </h4>
+
+          <h2 style={{
+            fontFamily: '"Paperlogy-ExtraBold", sans-serif',
+            fontSize: 'clamp(24px, 6.2vw, 64px)',
+            margin: '32px 0'
+          }}>
+            <span style={{ fontFamily: '"Paperlogy-Regular", sans-serif', fontWeight: 400 }}>
+              나에게 맞는
+            </span><br />
+            <span style={{ color: '#6366FF' }}>요금제</span>를 선택하세요
           </h2>
-          <p>리뷰쉴드 네이버 리뷰 대행 올인원 서비스</p>
+
+          <p style={{
+            fontFamily: '"Paperlogy-Regular", sans-serif',
+            fontSize: 'clamp(14px, 3.6vw, 24px)'
+          }}>
+            모든 요금제 VAT 별도
+          </p>
         </div>
 
-        <div className="package">
-          <div className="top-t">
-            <div className="line"></div>
-            <h2>패키지 상품</h2>
-            <div className="line"></div>
-          </div>
-
-          <div className="item1">
-            <div className="top">
-              <div className="bedge">LITE</div>
-              <ul>
-                <li>소규모 매장·자영업자에게 적합</li>
-                <li>위기 상황을 빠르게 인지 가능</li>
-              </ul>
-            </div>
-            <div className="middle">
-              <div className="left">
-                <h2>네이버 악성 리뷰 모니터링</h2>
-                <p>"필요 최소한의 평판 보호" <br />
-                  네이버 플레이스 리뷰를 매일 모니터링하여,<br />
-                  악성·허위 리뷰가 달리면 <b>영업일 기준 1일 이내</b>에 알려드립니다.</p>
-                <p>최대 2개 업장까지 무료</p>
+        {/* Pricing Cards would go here - simplified for now */}
+        <div style={{
+          maxWidth: '930px',
+          margin: '50px auto',
+          padding: '0 20px'
+        }}>
+          <div style={{
+            background: '#F0F8FF',
+            borderRadius: '20px',
+            border: '1px solid #eee',
+            boxShadow: '4px 4px 10px rgba(0, 0, 0, 0.2)',
+            padding: '32px',
+            margin: '24px auto'
+          }}>
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              marginBottom: '24px',
+              flexWrap: 'wrap'
+            }}>
+              <div style={{
+                borderRadius: '25px',
+                boxShadow: '4px 4px 10px rgba(0, 0, 0, 0.2)',
+                border: '1px solid #fff',
+                color: '#fff',
+                fontFamily: '"Paperlogy-Bold", sans-serif',
+                textAlign: 'center',
+                minWidth: '120px',
+                padding: '8px 16px',
+                background: 'linear-gradient(135deg, #66B5FF 0%, #AFD8FF 100%)'
+              }}>
+                베이직
               </div>
-              <div className="right">
-                <h3><img src="/assets/price-bg.png" alt="월 5,500원" /></h3>
-                <h3>이벤트 가 월 <span>0</span>원</h3>
-              </div>
             </div>
-            <div className="bottom">
-              <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge">
-                <Link href={isAuthenticated ? "/dashboard" : "/signup"}>결제하기</Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="item2">
-            <div className="top">
-              <div className="bedge">PRO</div>
-              <ul>
-                <li>불필요한 시간·노력 절감</li>
-                <li>리뷰 삭제까지 원스톱 처리</li>
-              </ul>
-            </div>
-            <div className="middle">
-              <div className="left">
-                <h2>네이버 악성 리뷰 모니터링 + 악성리뷰제거</h2>
-                <p>"악성리뷰 완전 대응" <br />
-                  모니터링은 물론, 악성·허위 리뷰에 대해<br />
-                  <b>'권리침해신고'를 무제한으로 대행</b>합니다.
+            
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr auto',
+              alignItems: 'end',
+              gap: '32px',
+              margin: '24px 0'
+            }}>
+              <div>
+                <h2 style={{
+                  fontFamily: '"Paperlogy-ExtraBold", sans-serif',
+                  fontSize: 'clamp(20px, 4.6vw, 32px)',
+                  marginBottom: '16px'
+                }}>
+                  악성 리뷰 모니터링 + 알림
+                </h2>
+                <p style={{
+                  fontFamily: '"Paperlogy-Regular", sans-serif',
+                  fontSize: '16px',
+                  lineHeight: 1.6
+                }}>
+                  네이버 플레이스 악성·허위리뷰 모니터링, 적발 시 사장님께 알림드립니다.
                 </p>
-                <p>&nbsp;</p>
               </div>
-              <div className="right">
-                <h3></h3>
-                <h3>월 <span>19,800</span>원</h3>
-              </div>
-            </div>
-            <div className="bottom">
-              <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge">
-                <Link href={isAuthenticated ? "/dashboard" : "/signup"}>결제하기</Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="item3">
-            <div className="top">
-              <div className="bedge">MAX</div>
-              <ul>
-                <li>리뷰 관리 전 과정 아웃소싱</li>
-                <li>신뢰도와 평판을 동시 강화</li>
-              </ul>
-            </div>
-            <div className="middle">
-              <div className="left">
-                <h2>네이버 악성 리뷰 모니터링 + 악성리뷰제거<br />+ 답글대행</h2>
-                <p>"완전한 평판 관리 솔루션" <br />
-                  <b>모니터링</b>과<b>신고 무제한</b>에 더해<br />
-                  모든 리뷰에<b>전문적인 답글을 대행</b> 작성합니다.
-                </p>
-                <p>&nbsp;</p>
-              </div>
-              <div className="right">
-                <h3></h3>
-                <h3>월 <span>29,800</span>원</h3>
+              
+              <div style={{ textAlign: 'right' }}>
+                <h3 style={{
+                  fontFamily: '"Paperlogy-Bold", sans-serif',
+                  fontSize: 'clamp(14px, 3.6vw, 20px)',
+                  margin: 0
+                }}>
+                  월
+                </h3>
+                <span style={{
+                  fontFamily: '"Paperlogy-ExtraBold", sans-serif',
+                  fontSize: 'clamp(28px, 7vw, 52px)'
+                }}>
+                  49,000원
+                </span>
               </div>
             </div>
-            <div className="bottom">
-              <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge">
-                <Link href={isAuthenticated ? "/dashboard" : "/signup"}>결제하기</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="plus">
-          <div className="top-t">
-            <div className="line"></div>
-            <h2>추가 상품</h2>
-            <div className="line"></div>
-          </div>
-
-          <div className="item4">
-            <div className="top">
-              <div className="bedge">ONE SHOT</div>
-              <ul>
-                <li>구독이 부담스러운 소규모 업장</li>
-                <li>긴급한 리뷰 대응에 적합</li>
-              </ul>
-            </div>
-            <div className="middle">
-              <div className="left">
-                <h2>악성리뷰 제거 1건</h2>
-                <p>"급할 때 한번만" <br />
-                  구독 없이도 <b>악성·허위 리뷰 1건</b>에 대해<br />
-                  <b>'권리침해신고'를 대행</b>합니다.
-                </p>
-                <p>5%미만의 확률로 상대방에서 이의 제기 시 30일 이후 다시 노출될 수 있습니다.</p>
-              </div>
-              <div className="right">
-                <h3></h3>
-                <h3>1회 <span>9,900</span>원</h3>
-              </div>
-            </div>
-            <div className="bottom">
-              <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge">
-                <Link href={isAuthenticated ? "/dashboard" : "/signup"}>결제하기</Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="item5">
-            <div className="top">
-              <div className="bedge">EXTRA</div>
-              <ul>
-                <li>매번 대행 수수료가 부담되는 분</li>
-                <li>신고만 확실하게 처리하고 싶은 분</li>
-              </ul>
-            </div>
-            <div className="middle">
-              <div className="left">
-                <h2>악성리뷰 권리침해 신고 가이드 전자책</h2>
-                <p>"나 혼자서 악성리뷰 대응" <br />
-                  악성리뷰에 권리침해신고를 직접하실 수 있도록 안내하는<br />
-                  <b>PDF파일 형식의 전자책</b>입니다.
-                </p>
-                <p>&nbsp;</p>
-              </div>
-              <div className="right">
-                <h3></h3>
-                <h3><span>220,000</span>원</h3>
-              </div>
-            </div>
-            <div className="bottom">
-              <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
-              <div className="bedge">
-                <Link href={isAuthenticated ? "/dashboard" : "/signup"}>결제하기</Link>
+            
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between'
+            }}>
+              <div></div>
+              <div style={{
+                minWidth: '140px',
+                height: '45px',
+                borderRadius: '25px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '4px 4px 10px rgba(0, 0, 0, 0.2)',
+                color: '#fff',
+                fontFamily: '"Paperlogy-Bold", sans-serif',
+                fontSize: '18px',
+                background: 'linear-gradient(135deg, #66B5FF 0%, #AFD8FF 100%)'
+              }}>
+                <Link href="/signup" style={{
+                  color: 'white',
+                  textDecoration: 'none'
+                }}>
+                  영업일 기준 1일 이내 보고
+                </Link>
               </div>
             </div>
           </div>
@@ -364,34 +603,105 @@ export default function Landing() {
       </div>
 
       {/* Video Container Bottom */}
-      <div className="video-container_b">
-        <video autoPlay muted loop playsInline id="bottom-bg" className="bottom-bg-video">
+      <div style={{
+        position: 'relative',
+        width: '100%',
+        height: '150vh',
+        overflow: 'hidden'
+      }}>
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline 
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: '50% 50%',
+            background: '#000',
+            zIndex: -1
+          }}
+        >
           <source src="/assets/bottom_bg.mp4" type="video/mp4" />
         </video>
 
-        <div className="area5" id="area5">
-          <div className="title">
-            <h4>SERVICE RUNCHING EVENT</h4>
-            <h2>
-              리뷰쉴드<br />
-              서비스 런칭 이벤트
+        {/* Area 5 - Call to Action */}
+        <div id="area5" style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          width: '100%',
+          margin: 'auto',
+          top: 'clamp(160px, 24vh, 350px)'
+        }}>
+          <div style={{
+            width: '100%',
+            maxWidth: '1280px',
+            margin: 'auto',
+            textAlign: 'center',
+            color: '#fff',
+            padding: '0 20px'
+          }}>
+            <h4 style={{
+              fontFamily: '"Paperlogy-Regular", sans-serif',
+              fontSize: 'clamp(12px, 2.8vw, 20px)',
+              fontWeight: 400,
+              color: 'rgba(255, 255, 255, 0.5)'
+            }}>
+              리뷰쉴드와 함께
+            </h4>
+
+            <h2 style={{
+              fontFamily: '"Paperlogy-ExtraBold", sans-serif',
+              fontSize: 'clamp(24px, 6.6vw, 64px)',
+              margin: '16px 0'
+            }}>
+              리뷰 걱정 끝!
             </h2>
-            <h3>2025년 12월 31일 까지</h3>
-          </div>
 
-          <div className="bbox">
-            <figure>
-              <img src="/assets/bottom-contents.png" alt="LITE 5,500원에서 0원" />
-            </figure>
-          </div>
+            <h3 style={{
+              fontFamily: '"Paperlogy-Bold", sans-serif',
+              fontSize: 'clamp(16px, 4.2vw, 32px)',
+              marginBottom: '16px'
+            }}>
+              지금 시작하세요
+            </h3>
 
-          <div className="btn">
-            <Link href={isAuthenticated ? "/dashboard" : "/signup"}>
-              시작하기
-            </Link>
+            <div style={{
+              margin: 'auto',
+              maxWidth: 'min(820px, 92vw)'
+            }}>
+              <img src="/assets/bottom-contents.png" alt="Bottom Contents" style={{ width: '100%', height: 'auto' }} />
+            </div>
+
+            <div style={{
+              margin: 'auto',
+              marginTop: '32px',
+              width: 'clamp(160px, 36vw, 215px)',
+              height: 'clamp(46px, 12vw, 60px)',
+              background: 'linear-gradient(135deg, #66B5FF 0%, #6366FF 100%)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#fff',
+              fontFamily: '"Paperlogy-Bold", sans-serif',
+              fontSize: 'clamp(14px, 3.6vw, 24px)',
+              borderRadius: '30px'
+            }}>
+              <Link href={isAuthenticated ? "/dashboard" : "/signup"} style={{
+                color: 'white',
+                textDecoration: 'none'
+              }}>
+                {isAuthenticated ? '대시보드' : '영업일 기준 1일 이내 보고'}
+              </Link>
+            </div>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
