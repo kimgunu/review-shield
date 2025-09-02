@@ -7,6 +7,9 @@ export default function Landing() {
   const [currentSection, setCurrentSection] = useState('area1');
 
   useEffect(() => {
+    // Add landing page class to body
+    document.body.classList.add('landing-page');
+    
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
       const header = document.querySelector('header');
@@ -19,7 +22,11 @@ export default function Landing() {
     };
 
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    
+    return () => {
+      document.body.classList.remove('landing-page');
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const scrollToSection = (sectionId: string) => {

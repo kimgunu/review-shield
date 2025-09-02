@@ -97,7 +97,26 @@
     margin: 0;
     padding: 0;
   }
-  
+}
+
+/* Landing Page Override Styles - High Priority */
+body.landing-page * {
+  margin: initial !important;
+  padding: initial !important;
+}
+
+body.landing-page h1, 
+body.landing-page h2, 
+body.landing-page h3, 
+body.landing-page h4, 
+body.landing-page p,
+body.landing-page ul,
+body.landing-page li {
+  margin: initial !important;
+  padding: initial !important;
+}
+
+@layer base {
   html, body {
     height: 100%;
     min-height: 100%;
