@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>리뷰쉴드</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+    <div class="video-container">
+        <video autoplay muted loop playsinline id="top-bg">
+            <source src="top_bg.mp4" type="video/mp4">
+        </video>
+        <!-- 헤더 영역 -->
+        <header>
+            <div class="inner">
+                <h1>
+                    <figure>
+                        <a href="#">
+                            <img src="./logo.png" data-src-light="./logo-white.png" data-src-dark="./logo-black.png"
+                                alt="리뷰쉴드 REVIEWSHIELD">
+                        </a>
+                    </figure>
+                </h1>
+
+                <nav>
+                    <ul>
+                        <li><a href="#area2">서비스 개요</a></li>
+                        <li><a href="#area3">핵심 서비스</a></li>
+                        <li><a href="#area4">서비스 가격</a></li>
+                        <li><a href="#area5">이벤트</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="area1">
+
+
+            <!-- 히어로 영역 -->
+
+            <div class="hero">
+                <h4>REVIEW SHIELD</h4>
+                <h2>네이버 플레이스 내 가게 평판,<br>
+                    리뷰쉴드로 지킵니다.</h2>
+                <p>누가, 언제, 악성리뷰를 달지 모르는 요즘.
+                    <br>단 한건의 악성 리뷰가 가게 평판을 무너뜨릴 수 있는 요즘.
+                    <br> 리뷰쉴드로 평판을 지켜보세요
+                </p>
+                <div class="btn"><a href="https://smartstore.naver.com/ddokk/products/12106403261">
+                        시작하기</a>
+                </div>
+            </div>
+
+            <div class="scl_btn">
+                <img src="./scroll.png" data-src-light="./scroll-white.png" data-src-dark="./scroll-black.png" alt="">
+            </div>
+
+        </div>
+
+        <div class="area2" id="area2">
+            <figure>
+                <img src="./hate-review.png" alt="hate-review">
+            </figure>
+
+            <h2>
+                말도 안되는 악성리뷰 하나에<br>
+                <span>떨어지는 평판</span>
+            </h2>
+        </div>
+
+
+    </div>
+    <div class="area3" id="area3">
+        <div class="start-box">
+            <h2>
+                <span>리뷰쉴드로 한번에!</span><br>
+                네이버 리뷰 모니터링, 삭제, 답글관리
+            </h2>
+            <div class="sbox s1">
+                <figure><img src="./sbox1.png" alt="SHIELD icon"></figure>
+                <h3><span>악성·허위리뷰</span> 알림</h3>
+                <p>네이버 플레이스에<br> 악성리뷰가 올라오면<br> 사장님께 알려드립니다.</p>
+                <b>영업일 기준 1일 이내 보고</b>
+            </div>
+            <div class="sbox s2">
+                <figure><img src="./sbox2.png" alt="trash can icon"></figure>
+                <h3><span>악성·허위리뷰</span> 제거</h3>
+                <p>네이버 플레이스에 올라온<br> 악성 리뷰를 ‘권리침해 신고’를 통해<br> 삭제처리합니다.</p>
+                <b>영업일 기준 1일 이내 조치</b>
+            </div>
+            <div class="sbox s3">
+                <figure><img src="./sbox3.png" alt="chat icon"></figure>
+                <h3>리뷰답글대행</h3>
+                <p>네이버 플레이스에 올라온<br> 모든 리뷰에 정성스럽고 전문적인 답글을<br> 달아드립니다..</p>
+                <b>영업일 기준 1일 이내 작성</b>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>SERVICE 1</h3>
+            <h2>
+                네이버 플레이스에 <span>악성·허위리뷰</span>가 달리면<br><span>영업일 기준 1일 이내로 보고 </span>드립니다.
+            </h2>
+            <div class="r-box">
+                영업일 기준 1일 이내 보고
+            </div>
+            <figure>
+                <img src="./a3_img2.png" alt="똑똑 레스토랑에 1건 악성리뷰가 작성되었습니다">
+            </figure>
+        </div>
+
+        <div class="box">
+            <h3>SERVICE 2</h3>
+            <h2>
+                네이버 플레이스에 <span>악성·허위리뷰</span>가 달리면<br>영업일 기준 1일 이내로 보고<span>'권리침해신고'</span>를 통하여 <br>
+                <span>삭제</span>해드립니다.
+            </h2>
+            <p>상대방이 이의제기를 하면 30일 후에 다시 리뷰가 노출될 수 있습니다. (약 5% 확률)</p>
+            <div class="r-box">
+                영업일 기준 1일 이내 조치
+            </div>
+            <figure>
+                <img src="./a3_img3.png"
+                    alt="본게시물은 정보통신망 이용촉진 및 정보보호 등에 관한 법률 제 44조 2항을 준수하기 위해 다른 이용자의 요청으로 임시 게시중단 되었습니다.">
+            </figure>
+        </div>
+
+        <div class="box">
+            <h3>SERVICE 3</h3>
+            <h2>
+                <span>네이버 플레이스 리뷰</span>에 답글 하나하나 달기<br>번거로우신 사장님들을 위한<span>답글 대행 서비스</span>
+            </h2>
+            <div class="r-box">
+                영업일 기준 1일 이내 작성
+            </div>
+            <figure>
+                <img src="./a3_img4.png" alt="방문해 주셔서 감사합니다. 다음번에도 맛있는 커피로 준비하겠습니다.">
+            </figure>
+        </div>
+
+
+    </div>
+
+    <div class="area4" id="area4">
+        <div class="text-b">
+            <h4>SERVICE PLAN</h4>
+            <h2>한달 커피값으로<br>
+                <span>가게평판 지키세요</span>
+            </h2>
+            <p>리뷰쉴드 네이버 리뷰 대행 올인원 서비스
+            </p>
+        </div>
+
+        <div class="package">
+            <div class="top-t">
+                <div class="line"></div>
+                <h2>패키지 상품</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="item1">
+                <div class="top">
+                    <div class="bedge">
+                        LITE
+                    </div>
+                    <ul>
+                        <li>소규모 매장·자영업자에게 적합</li>
+                        <li>위기 상황을 빠르게 인지 가능</li>
+                    </ul>
+                </div>
+                <div class="middle">
+                    <div class="left">
+                        <h2>네이버 악성 리뷰 모니터링</h2>
+                        <p>“필요 최소한의 평판 보호” <br>
+                            네이버 플레이스 리뷰를 매일 모니터링하여,<br>
+                            악성·허위 리뷰가 달리면 <b>영업일 기준 1일 이내</b>에 알려드립니다.</p>
+                        <p>최대 2개 업장까지 무료</p>
+                    </div>
+                    <div class="right">
+                        <div class="price">
+                            <!-- 정가(회색, 취소선) -->
+                            <div class="price__was" aria-label="정가 월 5,500원">
+                                <span class="unit">월</span>
+                                <span class="amount">5,500</span>
+                                <span class="unit">원</span>
+                            </div>
+
+                            <!-- 이벤트가(굵게/큰 숫자) -->
+                            <div class="price__now">이벤트 가 월 <span class="now-amount">0</span>원</div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="bottom">
+                    <h3 class="arrow"><img src="./arrow.png" alt="arrow"></h3>
+                    <div class="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+                </div>
+            </div>
+
+            <div class="item2">
+                <div class="top">
+                    <div class="bedge">
+                        PRO
+                    </div>
+                    <ul>
+                        <li>불필요한 시간·노력 절감</li>
+                        <li>리뷰 삭제까지 원스톱 처리</li>
+                    </ul>
+                </div>
+                <div class="middle">
+                    <div class="left">
+                        <h2>네이버 악성 리뷰 모니터링 + 악성리뷰제거</h2>
+                        <p>“악성리뷰 완전 대응” <br>
+                            모니터링은 물론, 악성·허위 리뷰에 대해<br>
+                            <b>'권리침해신고'를 무제한으로 대행</b>합니다.
+                        </p>
+                        <p>&nbsp;</p>
+                    </div>
+                    <div class="right">
+                        <h3></h3>
+                        <h3> 월 <span>19,800</span>원</h3>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <h3 class="arrow"><img src="./arrow.png" alt="arrow"></h3>
+                    <div class="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+                </div>
+            </div>
+
+            <div class="item3">
+                <div class="top">
+                    <div class="bedge">
+                        MAX
+                    </div>
+                    <ul>
+                        <li>리뷰 관리 전 과정 아웃소싱</li>
+                        <li>신뢰도와 평판을 동시 강화</li>
+                    </ul>
+                </div>
+                <div class="middle">
+                    <div class="left">
+                        <h2>네이버 악성 리뷰 모니터링 + 악성리뷰제거<br>+ 답글대행</h2>
+                        <p>“완전한 평판 관리 솔루션” <br>
+                            <b>모니터링</b>과<b>신고 무제한</b>에 더해<br>
+                            모든 리뷰에<b>전문적인 답글을 대행</b> 작성합니다.
+                        </p>
+                        <p>&nbsp;</p>
+                    </div>
+                    <div class="right">
+                        <h3></h3>
+                        <h3> 월 <span>29,800</span>원</h3>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <h3 class="arrow"><img src="./arrow.png" alt="arrow"></h3>
+                    <div class="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plus">
+            <div class="top-t">
+                <div class="line"></div>
+                <h2>추가 상품</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="item4">
+                <div class="top">
+                    <div class="bedge">
+                        ONE SHOT
+                    </div>
+                    <ul>
+                        <li>구독이 부담스러운 소규모 업장</li>
+                        <li>긴급한 리뷰 대응에 적합</li>
+                    </ul>
+                </div>
+                <div class="middle">
+                    <div class="left">
+                        <h2>악성리뷰 제거 1건</h2>
+                        <p>“급할 때 한번만” <br>
+                            구독 없이도 <b>악성·허위 리뷰 1건</b>에 대해<br>
+                            <b>'권리침해신고'를 대행</b>합니다.
+                        </p>
+                        <p>5%미만의 확률로 상대방에서 이의 제기 시 30일 이후 다시 노출될 수 있습니다.</p>
+                    </div>
+                    <div class="right">
+                        <h3></h3>
+                        <h3> 1회 <span>9,900</span>원</h3>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <h3 class="arrow"><img src="./arrow.png" alt="arrow"></h3>
+                    <div class="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+                </div>
+            </div>
+
+            <div class="item5">
+                <div class="top">
+                    <div class="bedge">
+                        EXTRA
+                    </div>
+                    <ul>
+                        <li>매번 대행 수수료가 부담되는 분</li>
+                        <li>신고만 확실하게 처리하고 싶은 분</li>
+                    </ul>
+                </div>
+                <div class="middle">
+                    <div class="left">
+                        <h2>악성리뷰 권리침해 신고 가이드 전자책</h2>
+                        <p>“나 혼자서 악성리뷰 대응” <br>
+                            악성리뷰에 권리침해신고를 직접하실 수 있도록 안내하는<br>
+                            <b>PDF파일 형식의 전자책</b>입니다.
+                        </p>
+                        <p>&nbsp;</p>
+                    </div>
+                    <div class="right">
+                        <h3></h3>
+                        <h3><span>220,000</span>원</h3>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <h3 class="arrow"><img src="./arrow.png" alt="arrow"></h3>
+                    <div class="bedge"><a href="https://smartstore.naver.com/ddokk/products/12106403261">결제하기</a></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="video-container_b">
+        <video autoplay muted loop playsinline id="bottom-bg">
+            <source src="./bottom_bg.mp4">
+        </video>
+
+
+        <div class="area5" id="area5">
+            <div class="title">
+                <h4>SERVICE RUNCHING EVENT</h4>
+                <h2>리뷰쉴드<br>
+                    서비스 런칭 이벤트</h2>
+                <h3>2025년 12월 31일 까지</h3>
+            </div>
+
+            <div class="bbox">
+                <figure><img src="./bottom-contents.png " alt="LITE 5,500원에서 0원"></figure>
+            </div>
+            <div class="btn">
+                <a href="https://smartstore.naver.com/ddokk/products/12106403261">시작하기</a>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <p>상호명 : 똑똑마케팅 &nbsp;&nbsp;|&nbsp;&nbsp; 사업자등록번호 : 118-57-00116</p>
+        <p>주소 : 대구광역시 중구 동덕로 72-2 2층 &nbsp;&nbsp;|&nbsp;&nbsp; 통신판매신고번호 : 제 2023-대구중구-0900 호</p>
+        <p>Copyright © 2017 ~ 2025 <strong>똑똑마케팅</strong>. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+        /* A. 헤더/스크롤 아이콘: 영상 위/밖 색상 토글 + 이미지 스왑 */
+        (function () {
+            const header = document.querySelector('header');
+            const scrollBn = document.querySelector('.scl_btn');
+            if (!header) return;
+
+            const logoImg = header.querySelector('h1 img');
+            const scrollImg = scrollBn ? scrollBn.querySelector('img') : null;
+
+            const getSwap = (img, light) => {
+                if (!img) return null;
+                const L = img.dataset.srcLight || img.dataset.light || img.dataset.white;
+                const D = img.dataset.srcDark || img.dataset.dark || img.dataset.black;
+                return light ? (L || null) : (D || null);
+            };
+            const swap = (img, light) => {
+                const target = getSwap(img, light);
+                if (img && target) {
+                    const abs = new URL(target, location.href).href;
+                    if (img.src !== abs) img.src = target;
+                }
+            };
+
+            const isOverVideo = (x, y) =>
+                document.elementsFromPoint(x, y).some(el => {
+                    if (!el || !el.tagName) return false;
+                    const tag = el.tagName.toUpperCase();
+                    return tag === 'VIDEO' || el.id === 'top-bg' || el.id === 'bottom-bg';
+                });
+
+            let ticking = false;
+            const update = () => {
+                ticking = false;
+                const hr = header.getBoundingClientRect();
+                const hx = innerWidth / 2, hy = hr.top + hr.height / 2;
+                const onV = isOverVideo(hx, hy);
+                header.classList.toggle('on-video', onV);
+                swap(logoImg, onV);
+
+                if (scrollBn) {
+                    const sr = scrollBn.getBoundingClientRect();
+                    const sx = sr.left + sr.width / 2, sy = sr.top + sr.height / 2;
+                    const scOnV = isOverVideo(sx, sy);
+                    scrollBn.classList.toggle('on-video', scOnV);
+                    swap(scrollImg, scOnV);
+                }
+            };
+
+            const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+            addEventListener('scroll', req, { passive: true });
+            addEventListener('resize', req);
+            (document.readyState === 'loading') ? addEventListener('DOMContentLoaded', update) : update();
+            addEventListener('load', update);
+
+            // 헤더 실제 높이를 CSS 변수로 반영(앵커/정렬 보정)
+            const root = document.documentElement;
+            const setHdr = () => root.style.setProperty('--hdr', (header.offsetHeight || 90) + 'px');
+            setHdr(); addEventListener('resize', setHdr); addEventListener('load', setHdr);
+        })();
+
+        /* B. 섹션 페이징
+           - area1/area2: 페이징(한 번 휠 → 다음 섹션)
+           - area3/area4: 완전 자연 스크롤 (경계에서도 점프 없음)
+           - area4 → area5: 아래 끝 도달 시 area5 시작으로 점프
+           - area5: 자연 스크롤
+        */
+        (function () {
+            const headerEl = document.querySelector('header');
+            const H = () => (headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 0);
+            const GAP = 12, LOCK_MS = 550;
+            const sections = Array.from(document.querySelectorAll('.area1, .area2, .area3, .area4, .area5'));
+            if (!sections.length) return;
+
+            const absTop = el => el.getBoundingClientRect().top + scrollY;
+            const atBottom = el => el.getBoundingClientRect().bottom <= innerHeight + GAP;
+            const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+
+            const currentIndex = () => {
+                const y = scrollY + H() + 1;
+                let i = 0;
+                for (let k = 0; k < sections.length; k++) { if (absTop(sections[k]) <= y) i = k; else break; }
+                return i;
+            };
+
+            let lock = false, timer = null;
+            const unlockSoon = () => { if (timer) clearTimeout(timer); timer = setTimeout(() => lock = false, LOCK_MS); };
+            const go = (i) => {
+                i = clamp(i, 0, sections.length - 1); lock = true;
+                scrollTo({ top: Math.round(absTop(sections[i]) - H()), behavior: 'smooth' });
+                unlockSoon();
+            };
+
+            addEventListener('wheel', (e) => {
+                const i = currentIndex(), el = sections[i], cls = el.classList;
+                if (lock && (cls.contains('area1') || cls.contains('area2'))) { e.preventDefault(); return; }
+
+                if (cls.contains('area1') || cls.contains('area2')) {
+                    e.preventDefault(); go(e.deltaY > 0 ? i + 1 : i - 1); return;
+                }
+
+                if (cls.contains('area4') && e.deltaY > 0 && atBottom(el)) {
+                    e.preventDefault(); go(i + 1); return;
+                }
+                // area3/area4(경계) & area5: 자연 스크롤
+            }, { passive: false });
+
+            // 터치 스와이프
+            let sy = null;
+            addEventListener('touchstart', ev => { sy = ev.touches[0].clientY; }, { passive: true });
+            addEventListener('touchend', ev => {
+                if (sy == null) return;
+                const dy = sy - ev.changedTouches[0].clientY; sy = null;
+                if (Math.abs(dy) < 30) return;
+
+                const i = currentIndex(), el = sections[i], cls = el.classList;
+                if (lock && (cls.contains('area1') || cls.contains('area2'))) return;
+
+                if (cls.contains('area1') || cls.contains('area2')) { go(dy > 0 ? i + 1 : i - 1); return; }
+                if (cls.contains('area4') && dy > 0 && atBottom(el)) { go(i + 1); return; }
+                // 나머지는 자연 스크롤
+            }, { passive: true });
+
+
+            const ua = navigator.userAgent.toLowerCase();
+            const isInApp = /(kakaotalk|fbios|fb_iab|instagram|naver|line)/i.test(ua);
+            if (isInApp) {
+                document.documentElement.classList.add('inapp');
+            }
+
+        })();
+    </script>
+
+
+
+
+
+
+</body>
+
+</html>
