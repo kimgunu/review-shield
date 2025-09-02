@@ -21,14 +21,14 @@ export default function Navbar() {
               <>
                 <Button 
                   variant="ghost" 
-                  onClick={() => window.location.href = '/api/login'}
+                  onClick={() => window.location.href = '/login'}
                   data-testid="button-login"
                 >
                   로그인
                 </Button>
                 <Button 
                   className="gradient-bg text-white hover:opacity-90"
-                  onClick={() => window.location.href = '/api/login'}
+                  onClick={() => window.location.href = '/signup'}
                   data-testid="button-signup"
                 >
                   회원가입
@@ -42,6 +42,13 @@ export default function Navbar() {
                   data-testid="button-dashboard"
                 >
                   대시보드
+                </Button>
+                <Button 
+                  variant="ghost"
+                  onClick={() => window.location.href = '/admin'}
+                  data-testid="button-admin"
+                >
+                  관리자
                 </Button>
                 <Button 
                   variant="ghost"
