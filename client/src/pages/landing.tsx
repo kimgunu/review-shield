@@ -211,8 +211,6 @@ export default function Landing() {
                 <p>최대 2개 업장까지 무료</p>
               </div>
               <div className="right">
-                <h3>소규모 매장·자영업자에게 적합<br />
-                위기 상황을 빠르게 인지 가능</h3>
                 <h3> 월 <span>5,500</span>원</h3>
                 <div className="eventbox">이벤트 가 월 <strong>0</strong>원</div>
               </div>
@@ -243,7 +241,6 @@ export default function Landing() {
                 <p>&nbsp;</p>
               </div>
               <div className="right">
-                <h3></h3>
                 <h3> 월 <span>19,800</span>원</h3>
               </div>
             </div>
@@ -273,7 +270,6 @@ export default function Landing() {
                 <p>&nbsp;</p>
               </div>
               <div className="right">
-                <h3></h3>
                 <h3> 월 <span>29,800</span>원</h3>
               </div>
             </div>
