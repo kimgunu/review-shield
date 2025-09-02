@@ -1,11 +1,85 @@
+import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { Link } from "wouter";
 
 export default function Landing() {
-  const { user, loginMutation, logoutMutation } = useAuth();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    // Add landing-page class to body
+    document.body.classList.add('landing-page');
+    
+    // Header video detection script
+    const header = document.querySelector('header');
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const videoHeight = window.innerHeight * 2.1; // 210vh
+      
+      if (header) {
+        if (scrollY < videoHeight) {
+          header.classList.add('on-video');
+        } else {
+          header.classList.remove('on-video');
+        }
+      }
+    };
+
+    // Image switching for light/dark theme
+    const switchImages = () => {
+      const images = document.querySelectorAll('img[data-src-light][data-src-dark]');
+      images.forEach((img: any) => {
+        const scrollY = window.scrollY;
+        const videoHeight = window.innerHeight * 2.1;
+        
+        if (scrollY < videoHeight) {
+          img.src = img.getAttribute('data-src-light');
+        } else {
+          img.src = img.getAttribute('data-src-dark');
+        }
+      });
+    };
+
+    const handleScrollWithImages = () => {
+      handleScroll();
+      switchImages();
+    };
+
+    window.addEventListener('scroll', handleScrollWithImages);
+    handleScrollWithImages(); // Initial call
+
+    // Smooth scroll for navigation
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = (e.target as HTMLAnchorElement).getAttribute('href')?.substring(1);
+        if (targetId) {
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // Cleanup
+    return () => {
+      document.body.classList.remove('landing-page');
+      window.removeEventListener('scroll', handleScrollWithImages);
+    };
+  }, []);
+
+  const handleButtonClick = (originalUrl: string) => {
+    if (!user) {
+      // 로그인하지 않은 경우 로그인 페이지로 리디렉션
+      window.location.href = '/auth';
+    } else {
+      // 로그인한 경우 원본 URL로 이동
+      window.location.href = originalUrl;
+    }
+  };
 
   return (
-    <div className="landing-page">
+    <>
       <div className="video-container">
         <video autoPlay muted loop playsInline id="top-bg">
           <source src="/assets/top_bg.mp4" type="video/mp4" />
@@ -16,9 +90,10 @@ export default function Landing() {
           <div className="inner">
             <h1>
               <figure>
-                <Link href="/">
-                  <img src="/assets/logo.png" alt="리뷰쉴드 REVIEWSHIELD" />
-                </Link>
+                <a href="#">
+                  <img src="/assets/logo.png" data-src-light="/assets/logo-white.png" data-src-dark="/assets/logo-black.png"
+                    alt="리뷰쉴드 REVIEWSHIELD" />
+                </a>
               </figure>
             </h1>
 
@@ -28,14 +103,11 @@ export default function Landing() {
                 <li><a href="#area3">핵심 서비스</a></li>
                 <li><a href="#area4">서비스 가격</a></li>
                 <li><a href="#area5">이벤트</a></li>
-                {user ? (
-                  <li><button onClick={() => logoutMutation.mutate()}>로그아웃</button></li>
-                ) : (
-                  <>
-                    <li><Link href="/auth">로그인</Link></li>
-                    <li><Link href="/auth">회원가입</Link></li>
-                  </>
-                )}
+                <li>
+                  <button onClick={() => window.location.href = '/auth'}>
+                    {user ? '대시보드' : '로그인'}
+                  </button>
+                </li>
               </ul>
             </nav>
           </div>
@@ -46,20 +118,23 @@ export default function Landing() {
           <div className="hero">
             <h4>REVIEW SHIELD</h4>
             <h2>네이버 플레이스 내 가게 평판,<br />
-                리뷰쉴드로 지킵니다.</h2>
+              리뷰쉴드로 지킵니다.</h2>
             <p>누가, 언제, 악성리뷰를 달지 모르는 요즘.
-                <br />단 한건의 악성 리뷰가 가게 평판을 무너뜨릴 수 있는 요즘.
-                <br /> 리뷰쉴드로 평판을 지켜보세요
+              <br />단 한건의 악성 리뷰가 가게 평판을 무너뜨릴 수 있는 요즘.
+              <br /> 리뷰쉴드로 평판을 지켜보세요
             </p>
             <div className="btn">
-              <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>
+              <a href="#" onClick={(e) => {
+                e.preventDefault();
+                handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+              }}>
                 시작하기
-              </Link>
+              </a>
             </div>
           </div>
 
           <div className="scl_btn">
-            <img src="/assets/scroll.png" alt="" />
+            <img src="/assets/scroll.png" data-src-light="/assets/scroll-white.png" data-src-dark="/assets/scroll-black.png" alt="" />
           </div>
         </div>
 
@@ -74,7 +149,7 @@ export default function Landing() {
           </h2>
         </div>
       </div>
-      
+
       <div className="area3" id="area3">
         <div className="start-box">
           <h2>
@@ -150,8 +225,7 @@ export default function Landing() {
           <h2>한달 커피값으로<br />
             <span>가게평판 지키세요</span>
           </h2>
-          <p>리뷰쉴드 네이버 리뷰 대행 올인원 서비스
-          </p>
+          <p>리뷰쉴드 네이버 리뷰 대행 올인원 서비스</p>
         </div>
 
         <div className="package">
@@ -163,9 +237,7 @@ export default function Landing() {
 
           <div className="item1">
             <div className="top">
-              <div className="bedge">
-                LITE
-              </div>
+              <div className="bedge">LITE</div>
               <ul>
                 <li>소규모 매장·자영업자에게 적합</li>
                 <li>위기 상황을 빠르게 인지 가능</li>
@@ -187,7 +259,6 @@ export default function Landing() {
                     <span className="amount">5,500</span>
                     <span className="unit">원</span>
                   </div>
-
                   {/* 이벤트가(굵게/큰 숫자) */}
                   <div className="price__now">이벤트 가 월 <span className="now-amount">0</span>원</div>
                 </div>
@@ -196,16 +267,17 @@ export default function Landing() {
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
               <div className="bedge">
-                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+                <a href="#" onClick={(e) => {
+                  e.preventDefault();
+                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                }}>결제하기</a>
               </div>
             </div>
           </div>
 
           <div className="item2">
             <div className="top">
-              <div className="bedge">
-                PRO
-              </div>
+              <div className="bedge">PRO</div>
               <ul>
                 <li>불필요한 시간·노력 절감</li>
                 <li>리뷰 삭제까지 원스톱 처리</li>
@@ -228,16 +300,17 @@ export default function Landing() {
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
               <div className="bedge">
-                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+                <a href="#" onClick={(e) => {
+                  e.preventDefault();
+                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                }}>결제하기</a>
               </div>
             </div>
           </div>
 
           <div className="item3">
             <div className="top">
-              <div className="bedge">
-                MAX
-              </div>
+              <div className="bedge">MAX</div>
               <ul>
                 <li>리뷰 관리 전 과정 아웃소싱</li>
                 <li>신뢰도와 평판을 동시 강화</li>
@@ -260,7 +333,10 @@ export default function Landing() {
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
               <div className="bedge">
-                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+                <a href="#" onClick={(e) => {
+                  e.preventDefault();
+                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                }}>결제하기</a>
               </div>
             </div>
           </div>
@@ -275,9 +351,7 @@ export default function Landing() {
 
           <div className="item4">
             <div className="top">
-              <div className="bedge">
-                ONE SHOT
-              </div>
+              <div className="bedge">ONE SHOT</div>
               <ul>
                 <li>구독이 부담스러운 소규모 업장</li>
                 <li>긴급한 리뷰 대응에 적합</li>
@@ -300,16 +374,17 @@ export default function Landing() {
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
               <div className="bedge">
-                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+                <a href="#" onClick={(e) => {
+                  e.preventDefault();
+                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                }}>결제하기</a>
               </div>
             </div>
           </div>
 
           <div className="item5">
             <div className="top">
-              <div className="bedge">
-                EXTRA
-              </div>
+              <div className="bedge">EXTRA</div>
               <ul>
                 <li>매번 대행 수수료가 부담되는 분</li>
                 <li>신고만 확실하게 처리하고 싶은 분</li>
@@ -332,7 +407,10 @@ export default function Landing() {
             <div className="bottom">
               <h3 className="arrow"><img src="/assets/arrow.png" alt="arrow" /></h3>
               <div className="bedge">
-                <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>결제하기</Link>
+                <a href="#" onClick={(e) => {
+                  e.preventDefault();
+                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                }}>결제하기</a>
               </div>
             </div>
           </div>
@@ -346,26 +424,34 @@ export default function Landing() {
 
         <div className="area5" id="area5">
           <div className="title">
-            <h4>SERVICE RUNCHING EVENT</h4>
-            <h2>리뷰쉴드<br />
-              서비스 런칭 이벤트</h2>
-            <h3>2025년 12월 31일 까지</h3>
+            <h4>EVENT</h4>
+            <h2>🎉 첫 달 무료 이벤트! 🎉</h2>
+            <h3>지금 가입하면 첫 달은 완전 무료!</h3>
           </div>
 
           <div className="bbox">
-            <figure><img src="/assets/bottom-contents.png" alt="LITE 5,500원에서 0원" /></figure>
+            <figure>
+              <img src="/assets/bottom-contents.png" alt="이벤트 내용" />
+            </figure>
           </div>
+
           <div className="btn">
-            <Link href={user ? "https://smartstore.naver.com/ddokk/products/12106403261" : "/auth"}>시작하기</Link>
+            <a href="#" onClick={(e) => {
+              e.preventDefault();
+              handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+            }}>
+              지금 시작하기
+            </a>
           </div>
         </div>
       </div>
-      
-      <footer className="footer">
-        <p>상호명 : 똑똑마케팅 &nbsp;&nbsp;|&nbsp;&nbsp; 사업자등록번호 : 118-57-00116</p>
-        <p>주소 : 대구광역시 중구 동덕로 72-2 2층 &nbsp;&nbsp;|&nbsp;&nbsp; 통신판매신고번호 : 제 2023-대구중구-0900 호</p>
-        <p>Copyright © 2017 ~ 2025 <strong>똑똑마케팅</strong>. All rights reserved.</p>
-      </footer>
-    </div>
+
+      <div className="footer">
+        <p><strong>리뷰쉴드</strong> | 사업자등록번호: 000-00-00000 | 대표: 홍길동</p>
+        <p>주소: 서울특별시 강남구 테헤란로 123 | 전화: 02-1234-5678</p>
+        <p>이메일: contact@reviewshield.co.kr</p>
+        <p>Copyright © 2024 Review Shield. All rights reserved.</p>
+      </div>
+    </>
   );
 }

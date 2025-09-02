@@ -68,259 +68,270 @@
   }
 }
 
-/* Paperlogy Font Face Definitions */
+/* Original CSS from GitHub repository */
+/* =========================
+   Fonts
+   ========================= */
 @font-face {
-  font-family: 'Paperlogy-4Regular';
-  src: url('/assets/Paperlogy-4Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+    font-family: "4";
+    src: url(/assets/Paperlogy-4Regular.ttf);
 }
 
 @font-face {
-  font-family: 'Paperlogy-8ExtraBold';
-  src: url('/assets/Paperlogy-8ExtraBold.ttf') format('truetype');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
+    font-family: "6";
+    src: url(/assets/Paperlogy-6SemiBold.ttf);
 }
 
-/* Landing Page Styles - Based on Original HTML/CSS */
+@font-face {
+    font-family: "7";
+    src: url(/assets/Paperlogy-7Bold.ttf);
+}
+
+@font-face {
+    font-family: "8";
+    src: url(/assets/Paperlogy-8ExtraBold.ttf);
+}
+
+@font-face {
+    font-family: "gowun";
+    src: url(/assets/GowunBatang-Bold.ttf);
+}
+
+/* Landing page specific styles - override defaults for landing page only */
 body.landing-page {
+  /* =========================
+     Reset & Base
+     ========================= */
   margin: 0;
   padding: 0;
-  font-family: 'Paperlogy-4Regular', sans-serif;
-  font-weight: 400;
-  overflow-x: hidden;
-  line-height: 1.6;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 100%;
+  overflow-y: scroll;
+  font-family: "4", sans-serif;
 }
 
-/* Video Container */
+body.landing-page *,
+body.landing-page *::before,
+body.landing-page *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.landing-page html {
+  --hdr: 90px;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--hdr);
+  overscroll-behavior-y: contain;
+}
+
+body.landing-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body.landing-page ul {
+  list-style: none;
+}
+
+body.landing-page figure {
+  width: fit-content;
+  height: fit-content;
+}
+
+body.landing-page img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+body.landing-page h2 {
+  font-family: "8";
+}
+
+body.landing-page h4,
+body.landing-page p {
+  font-family: "4";
+}
+
+/* =========================
+   Video containers
+   ========================= */
 body.landing-page .video-container {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: 210vh;
   overflow: hidden;
 }
 
-body.landing-page #top-bg {
+body.landing-page .video-container_b {
+  position: relative;
+  width: 100%;
+  height: 150vh;
+  overflow: hidden;
+}
+
+body.landing-page #top-bg,
+body.landing-page #bottom-bg {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 50%;
+  background: #000;
   z-index: -1;
 }
 
-/* Header */
-body.landing-page header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  padding: 20px 0;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
-}
-
-body.landing-page header.on-video {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-body.landing-page header:not(.on-video) {
-  background: rgba(255, 255, 255, 0.95);
-}
-
-body.landing-page header .inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 20px;
-}
-
-body.landing-page header h1 figure {
-  margin: 0;
-}
-
-body.landing-page header h1 img {
-  height: 40px;
-  transition: all 0.3s ease;
-}
-
-body.landing-page header nav ul {
-  display: flex;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  gap: 30px;
-  align-items: center;
-}
-
-body.landing-page header nav li {
-  margin: 0;
-}
-
-body.landing-page header nav a,
-body.landing-page header nav button {
-  color: white;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s ease;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-body.landing-page header:not(.on-video) nav a,
-body.landing-page header:not(.on-video) nav button {
-  color: #333;
-}
-
-body.landing-page header nav a:hover,
-body.landing-page header nav button:hover {
-  color: #6366FF;
-}
-
-/* Hero Section */
+/* =========================
+   Sections (area1~5)
+   ========================= */
 body.landing-page .area1 {
-  position: relative;
+  width: 100%;
   height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+}
+
+/* === HERO (복원) === */
+body.landing-page .hero {
+  width: min(1200px, 92vw);
+  margin: auto;
+  color: #fff;
   text-align: center;
-  color: white;
-  z-index: 1;
+  padding-top: clamp(200px, 30vh, 560px);
 }
 
 body.landing-page .hero h4 {
-  font-size: 18px;
-  margin-bottom: 20px;
-  color: #6366FF;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: clamp(14px, 2.4vw, 20px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, .5);
 }
 
 body.landing-page .hero h2 {
-  font-family: 'Paperlogy-8ExtraBold', sans-serif;
-  font-size: 48px;
-  margin-bottom: 30px;
+  font-size: clamp(28px, 6vw, 64px);
   font-weight: 800;
-  line-height: 1.2;
+  margin: 32px 0;
+  line-height: 1.25;
 }
 
 body.landing-page .hero p {
-  font-size: 18px;
-  line-height: 1.8;
-  margin-bottom: 40px;
-  opacity: 0.9;
-  max-width: 600px;
+  font-size: clamp(14px, 2.6vw, 16px);
+  font-weight: 200;
+  line-height: 1.6;
 }
 
-body.landing-page .btn a {
-  display: inline-block;
-  padding: 16px 40px;
-  background: #6366FF;
-  color: white;
-  text-decoration: none;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 18px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(99, 102, 255, 0.3);
+body.landing-page .hero .btn {
+  margin: 32px auto 0;
+  width: 215px;
+  height: 60px;
+  border-radius: 30px;
+  align-content: center;
+  background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
 }
 
-body.landing-page .btn a:hover {
-  background: #5856eb;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 25px rgba(99, 102, 255, 0.4);
-}
-
+/* 스크롤 cue */
 body.landing-page .scl_btn {
-  position: absolute;
-  bottom: 30px;
+  position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 2;
+  bottom: 20px;
+  z-index: 100;
 }
 
 body.landing-page .scl_btn img {
-  width: 30px;
-  height: auto;
-  opacity: 0.7;
-  animation: bounce 2s infinite;
+  width: 50px;
+  height: 50px;
 }
 
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-10px); }
-  60% { transform: translateY(-5px); }
-}
-
-/* Area 2 */
+/* === area2: 텍스트 잘림 방지 (margin-top → padding-top) === */
 body.landing-page .area2 {
-  background: white;
-  padding: 120px 0;
+  width: 100%;
+  color: #fff;
   text-align: center;
+  padding-top: clamp(100px, 14vh, 200px);
+  min-height: calc(100vh - var(--hdr) - clamp(120px, 14vh, 230px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(16px, 2.4vh, 24px);
 }
 
 body.landing-page .area2 figure {
-  margin-bottom: 50px;
-}
-
-body.landing-page .area2 img {
-  max-width: 500px;
-  width: 100%;
-  height: auto;
+  margin: 0 0 12px;
+  width: min(720px, 90vw);
 }
 
 body.landing-page .area2 h2 {
-  font-family: 'Paperlogy-8ExtraBold', sans-serif;
-  font-size: 42px;
-  margin-bottom: 50px;
-  color: #333;
-  line-height: 1.3;
+  font-size: clamp(24px, 6vw, 64px);
+  margin-top: clamp(8px, 2vh, 20px);
 }
 
 body.landing-page .area2 span {
-  color: #6366FF;
+  font-family: "4";
+  font-weight: 400;
 }
 
-/* Area 3 - Services */
+/* 높이가 작은 화면에서만 '단계적' 축소(너무 일찍 줄어드는 거 방지) */
+@media (max-height:980px) {
+  body.landing-page .area2 figure {
+    max-height: 48vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  body.landing-page .area2 figure img {
+    height: 100%;
+    width: auto;
+    max-width: 90vw;
+  }
+}
+
+@media (max-height:860px) {
+  body.landing-page .area2 figure {
+    max-height: 42vh;
+  }
+}
+
+@media (max-height:740px) {
+  body.landing-page .area2 figure {
+    max-height: 36vh;
+  }
+}
+
+/* === area3 === */
 body.landing-page .area3 {
-  background: #f8f9fa;
-  padding: 120px 0;
-}
-
-body.landing-page .start-box {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  overflow: hidden;
   text-align: center;
-  padding: 0 20px;
   margin-bottom: 100px;
 }
 
-body.landing-page .start-box h2 {
-  font-family: 'Paperlogy-8ExtraBold', sans-serif;
-  font-size: 42px;
-  margin-bottom: 60px;
-  color: #333;
-  line-height: 1.3;
+body.landing-page .area3 .start-box {
+  width: 100%;
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 20px;
 }
 
-body.landing-page .start-box span {
-  color: #6366FF;
+body.landing-page .area3 .start-box h2 {
+  font-size: clamp(24px, 5.6vw, 64px);
+  padding-top: 100px;
 }
 
-/* Service Boxes */
-body.landing-page .sbox {
+body.landing-page .area3 .start-box span {
+  font-family: "4";
+  font-weight: 400;
+}
+
+body.landing-page .area3 .start-box figure {
+  margin: auto;
+  margin-top: 32px;
+}
+
+body.landing-page .area3 .sbox {
   display: inline-block;
   vertical-align: top;
   width: 300px;
@@ -333,32 +344,32 @@ body.landing-page .sbox {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-body.landing-page .sbox:hover {
+body.landing-page .area3 .sbox:hover {
   transform: translateY(-5px);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
 }
 
-body.landing-page .sbox figure {
+body.landing-page .area3 .sbox figure {
   margin: 0 0 20px 0;
 }
 
-body.landing-page .sbox img {
+body.landing-page .area3 .sbox img {
   width: 60px;
   height: 60px;
 }
 
-body.landing-page .sbox h3 {
+body.landing-page .area3 .sbox h3 {
   font-size: 24px;
   margin-bottom: 20px;
   color: #333;
   font-weight: 700;
 }
 
-body.landing-page .sbox h3 span {
+body.landing-page .area3 .sbox h3 span {
   color: #6366FF;
 }
 
-body.landing-page .sbox p {
+body.landing-page .area3 .sbox p {
   font-size: 16px;
   line-height: 1.6;
   color: #666;
@@ -366,7 +377,7 @@ body.landing-page .sbox p {
   min-height: 72px;
 }
 
-body.landing-page .sbox b {
+body.landing-page .area3 .sbox b {
   display: inline-block;
   padding: 8px 16px;
   background: #6366FF;
@@ -376,221 +387,272 @@ body.landing-page .sbox b {
   font-weight: 600;
 }
 
-/* Service Detail Boxes */
-body.landing-page .box {
-  max-width: 1200px;
-  margin: 80px auto;
+body.landing-page .area3 .box {
+  max-width: 1280px;
+  width: 100%;
+  margin: 150px auto 0;
   padding: 0 20px;
+}
+
+body.landing-page .area3 .box h3 {
+  font-size: clamp(16px, 3.8vw, 24px);
+  font-family: "gowun";
+  color: #6366FF;
+}
+
+body.landing-page .area3 .box h2 {
+  font-family: "4";
+  font-weight: 400;
+  font-size: clamp(18px, 4.6vw, 32px);
+  margin-top: 16px;
+}
+
+body.landing-page .area3 .box span {
+  font-family: "8";
+}
+
+body.landing-page .area3 .box .r-box {
+  width: min(320px, 88vw);
+  height: clamp(42px, 9.6vw, 50px);
+  background: #f0f0f0;
   text-align: center;
-}
-
-body.landing-page .box h3 {
-  color: #6366FF;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  letter-spacing: 2px;
-}
-
-body.landing-page .box h2 {
-  font-family: 'Paperlogy-8ExtraBold', sans-serif;
-  font-size: 36px;
-  color: #333;
-  margin-bottom: 30px;
-  line-height: 1.4;
-}
-
-body.landing-page .box h2 span {
-  color: #6366FF;
-}
-
-body.landing-page .box p {
-  color: #666;
-  font-size: 16px;
-  margin-bottom: 30px;
-}
-
-body.landing-page .r-box {
-  display: inline-block;
-  padding: 12px 24px;
-  background: #6366FF;
-  color: white;
+  align-content: center;
   border-radius: 25px;
-  font-weight: 600;
-  margin-bottom: 40px;
+  margin: 50px auto;
+  font-size: clamp(14px, 3.8vw, 24px);
+  font-family: "4";
 }
 
-body.landing-page .box figure {
-  margin: 0;
+body.landing-page .area3 .box figure {
+  margin: auto;
 }
 
-body.landing-page .box img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+body.landing-page .area3 .box p {
+  margin-top: 16px;
+  color: #9c9c9c;
 }
 
-/* Area 4 - Pricing */
+/* === area4 === */
 body.landing-page .area4 {
-  background: white;
-  padding: 120px 0;
+  width: 100%;
+  height: auto;
+  margin: 100px auto;
 }
 
-body.landing-page .text-b {
+body.landing-page .area4 .text-b {
+  width: 100%;
+  max-width: 1280px;
+  margin: auto;
   text-align: center;
-  margin-bottom: 80px;
-}
-
-body.landing-page .text-b h4 {
-  color: #6366FF;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  letter-spacing: 2px;
-}
-
-body.landing-page .text-b h2 {
-  font-family: 'Paperlogy-8ExtraBold', sans-serif;
-  font-size: 42px;
-  color: #333;
-  margin-bottom: 20px;
-  line-height: 1.3;
-}
-
-body.landing-page .text-b span {
-  color: #6366FF;
-}
-
-body.landing-page .text-b p {
-  font-size: 18px;
-  color: #666;
-}
-
-/* Package Section */
-body.landing-page .package,
-body.landing-page .plus {
-  max-width: 1200px;
-  margin: 0 auto 80px auto;
   padding: 0 20px;
 }
 
-body.landing-page .top-t {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 60px;
+body.landing-page .area4 .text-b h4 {
+  font-weight: 400;
+  font-size: clamp(14px, 3.2vw, 20px);
 }
 
-body.landing-page .top-t .line {
-  flex: 1;
-  height: 1px;
-  background: #ddd;
+body.landing-page .area4 .text-b h2 {
+  font-size: clamp(24px, 6.2vw, 64px);
+  margin: 32px 0;
 }
 
-body.landing-page .top-t h2 {
-  padding: 0 30px;
-  font-size: 24px;
-  color: #333;
-  font-weight: 700;
+body.landing-page .area4 .text-b span {
+  font-weight: 400;
+  font-family: "4";
 }
 
-/* Package Items */
-body.landing-page .item1,
-body.landing-page .item2,
-body.landing-page .item3,
-body.landing-page .item4,
-body.landing-page .item5 {
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-  margin-bottom: 40px;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+body.landing-page .area4 .text-b p {
+  font-size: clamp(14px, 3.6vw, 24px);
 }
 
-body.landing-page .item1:hover,
-body.landing-page .item2:hover,
-body.landing-page .item3:hover,
-body.landing-page .item4:hover,
-body.landing-page .item5:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+body.landing-page .area4 .package,
+body.landing-page .area4 .plus {
+  width: 100%;
+  max-width: 1280px;
+  margin: 24px auto;
+  padding: 0 20px;
 }
 
-body.landing-page .top {
-  padding: 30px;
-  border-bottom: 1px solid #f0f0f0;
+body.landing-page .area4 .package .top-t,
+body.landing-page .area4 .plus .top-t {
+  text-align: center;
 }
 
-body.landing-page .bedge {
+body.landing-page .area4 .package .top-t h2,
+body.landing-page .area4 .plus .top-t h2 {
+  width: 111px;
+  margin: auto;
   display: inline-block;
-  padding: 6px 16px;
-  background: #6366FF;
-  color: white;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 20px;
 }
 
-body.landing-page .top ul {
-  list-style: none;
-  padding: 0;
+body.landing-page .line {
+  width: 170px;
+  height: 1px;
+  background: #2e2e2e;
+  display: inline-block;
+  margin: 0 8px 7.5px;
+}
+
+/* 카드 공통 */
+body.landing-page .area4 .item1,
+body.landing-page .area4 .item2,
+body.landing-page .area4 .item3,
+body.landing-page .area4 .item4,
+body.landing-page .area4 .item5 {
+  width: 100%;
+  max-width: 930px;
+  overflow: hidden;
+  background: #F0F8FF;
+  border-radius: 20px;
+  border: 1px solid #eee;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, .2);
+  padding: 32px;
+  margin: 24px auto 0;
+}
+
+body.landing-page .area4 .item4,
+body.landing-page .area4 .item5 {
+  background: #ececec;
+}
+
+/* 배지 색 */
+body.landing-page .area4 .item1 .top .bedge {
+  background: linear-gradient(135deg, #66B5FF 0%, #AFD8FF 100%);
+}
+
+body.landing-page .area4 .item2 .top .bedge {
+  background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
+}
+
+body.landing-page .area4 .item3 .top .bedge {
+  background: linear-gradient(135deg, #D466FF 0%, #6366FF 100%);
+}
+
+body.landing-page .area4 .item4 .top .bedge {
+  background: linear-gradient(135deg, #FF6668 0%, #FFAFB1 100%);
+}
+
+body.landing-page .area4 .item5 .top .bedge {
+  background: linear-gradient(135deg, #B2B2B2 0%, #777 100%);
+}
+
+/* 상단 라인 */
+body.landing-page .area4 .item1 .top .bedge,
+body.landing-page .area4 .item2 .top .bedge,
+body.landing-page .area4 .item3 .top .bedge,
+body.landing-page .area4 .item4 .top .bedge,
+body.landing-page .area4 .item5 .top .bedge {
+  border-radius: 25px;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, .2);
+  border: 1px solid #fff;
+  color: #fff;
+  font-family: "7";
+  text-align: center;
+  width: 200px;
+  padding: 8px 16px;
+  float: left;
+}
+
+body.landing-page .area4 .item1 .top ul,
+body.landing-page .area4 .item2 .top ul,
+body.landing-page .area4 .item3 .top ul,
+body.landing-page .area4 .item4 .top ul,
+body.landing-page .area4 .item5 .top ul {
+  list-style: disc;
+  float: right;
+  font-size: 20px;
+  font-family: "6";
+}
+
+body.landing-page .area4 .item1 .top::after,
+body.landing-page .area4 .item2 .top::after,
+body.landing-page .area4 .item3 .top::after,
+body.landing-page .area4 .item4 .top::after,
+body.landing-page .area4 .item5 .top::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 중단부: 좌(설명) / 우(가격) 그리드 + 하단정렬 → 가격 위치 통일 */
+body.landing-page .area4 .item1 .middle,
+body.landing-page .area4 .item2 .middle,
+body.landing-page .area4 .item3 .middle,
+body.landing-page .area4 .item4 .middle,
+body.landing-page .area4 .item5 .middle {
+  width: 100%;
+  margin: 24px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 16px;
+}
+
+body.landing-page .area4 .item1 .middle .left h2,
+body.landing-page .area4 .item2 .middle .left h2,
+body.landing-page .area4 .item3 .middle .left h2,
+body.landing-page .area4 .item4 .middle .left h2,
+body.landing-page .area4 .item5 .middle .left h2 {
+  font-size: clamp(18px, 4.6vw, 32px);
+  margin-bottom: 16px;
+}
+
+body.landing-page .area4 .item1 .middle .right h3,
+body.landing-page .area4 .item2 .middle .right h3,
+body.landing-page .area4 .item3 .middle .right h3,
+body.landing-page .area4 .item4 .middle .right h3,
+body.landing-page .area4 .item5 .middle .right h3 {
+  font-size: clamp(14px, 3.6vw, 20px);
+}
+
+/* 가격 숫자 크기 */
+body.landing-page .area4 .item1 .middle .right span,
+body.landing-page .area4 .item2 .middle .right span,
+body.landing-page .area4 .item3 .middle .right span,
+body.landing-page .area4 .item4 .middle .right span,
+body.landing-page .area4 .item5 .middle .right span {
+  font-size: clamp(28px, 7vw, 52px);
+  font-family: "8";
+}
+
+/* 우측 가격 컬럼: 공통 하단 기준선 */
+body.landing-page .area4 .item1 .middle .right,
+body.landing-page .area4 .item2 .middle .right,
+body.landing-page .area4 .item3 .middle .right,
+body.landing-page .area4 .item4 .middle .right,
+body.landing-page .area4 .item5 .middle .right {
+  position: relative;
+  text-align: right;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* item1 전용: 배경가격 이미지 뒤에 깔고, '이벤트가 월 0원'은 위에 */
+body.landing-page .area4 .item1 .middle .right h3:first-child {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  margin: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body.landing-page .area4 .item1 .middle .right h3:first-child img {
+  width: clamp(180px, 20vw, 320px);
+  height: auto;
+  display: block;
+}
+
+body.landing-page .area4 .item1 .middle .right h3:last-child {
+  position: relative;
+  z-index: 1;
   margin: 0;
 }
 
-body.landing-page .top li {
-  color: #666;
-  font-size: 14px;
-  margin-bottom: 5px;
-  position: relative;
-  padding-left: 15px;
-}
-
-body.landing-page .top li::before {
-  content: '•';
-  color: #6366FF;
-  position: absolute;
-  left: 0;
-}
-
-body.landing-page .middle {
-  display: flex;
-  padding: 40px 30px;
-  align-items: center;
-}
-
-body.landing-page .middle .left {
-  flex: 1;
-  text-align: left;
-}
-
-body.landing-page .middle h2 {
-  font-size: 24px;
-  color: #333;
-  margin-bottom: 15px;
-  font-weight: 700;
-}
-
-body.landing-page .middle p {
-  color: #666;
-  font-size: 16px;
-  line-height: 1.6;
-  margin-bottom: 10px;
-}
-
-body.landing-page .middle b {
-  color: #6366FF;
-  font-weight: 700;
-}
-
-body.landing-page .middle .right {
-  text-align: right;
-  min-width: 200px;
-}
-
-/* Price Styling */
+/* Price styling for item1 */
 body.landing-page .price {
   text-align: right;
 }
@@ -624,173 +686,319 @@ body.landing-page .price__now .now-amount {
   font-weight: 800;
 }
 
-body.landing-page .middle .right h3 {
-  font-size: 28px;
-  color: #333;
-  margin: 0;
-  font-weight: 800;
-}
-
-body.landing-page .middle .right h3 span {
-  font-size: 32px;
-  color: #6366FF;
-}
-
-body.landing-page .bottom {
-  padding: 30px;
-  background: #f8f9fa;
+/* 하단 버튼줄 */
+body.landing-page .area4 .item1 .bottom,
+body.landing-page .area4 .item2 .bottom,
+body.landing-page .area4 .item3 .bottom,
+body.landing-page .area4 .item4 .bottom,
+body.landing-page .area4 .item5 .bottom {
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
+  justify-content: space-between;
 }
 
-body.landing-page .bottom .arrow img {
-  width: 20px;
-  height: auto;
-}
-
-body.landing-page .bottom .bedge a {
-  display: inline-block;
-  padding: 12px 30px;
-  background: #6366FF;
-  color: white;
-  text-decoration: none;
+body.landing-page .area4 .item1 .bottom .bedge,
+body.landing-page .area4 .item2 .bottom .bedge,
+body.landing-page .area4 .item3 .bottom .bedge,
+body.landing-page .area4 .item4 .bottom .bedge,
+body.landing-page .area4 .item5 .bottom .bedge {
+  width: 180px;
+  height: 45px;
   border-radius: 25px;
-  font-weight: 600;
-  transition: background 0.3s ease;
-}
-
-body.landing-page .bottom .bedge a:hover {
-  background: #5856eb;
-}
-
-/* Video Container Bottom */
-body.landing-page .video-container_b {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
-}
-
-body.landing-page #bottom-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
-}
-
-/* Area 5 - Event */
-body.landing-page .area5 {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   text-align: center;
-  color: white;
-  padding: 120px 0;
-  z-index: 1;
+  align-content: center;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, .2);
+  color: #fff;
+  font-family: "7";
+  font-size: 24px;
+}
+
+body.landing-page .area4 .item1 .bottom .bedge {
+  background: linear-gradient(135deg, #66B5FF 0%, #AFD8FF 100%);
+}
+
+body.landing-page .area4 .item2 .bottom .bedge {
+  background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
+}
+
+body.landing-page .area4 .item3 .bottom .bedge {
+  background: linear-gradient(135deg, #D466FF 0%, #6366FF 100%);
+}
+
+body.landing-page .area4 .item4 .bottom .bedge {
+  background: linear-gradient(135deg, #FF6668 0%, #FFAFB1 100%);
+}
+
+body.landing-page .area4 .item5 .bottom .bedge {
+  background: linear-gradient(135deg, #B2B2B2 0%, #777 100%);
+}
+
+/* === area5 (하단 CTA) === */
+body.landing-page .area5 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+  margin: auto;
+  top: clamp(160px, 24vh, 350px);
+}
+
+body.landing-page .area5 .title {
+  width: 100%;
+  max-width: 1280px;
+  margin: auto;
+  text-align: center;
+  color: #fff;
+  padding: 0 20px;
 }
 
 body.landing-page .area5 .title h4 {
-  color: #6366FF;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  letter-spacing: 2px;
+  font-family: "4";
+  font-size: clamp(12px, 2.8vw, 20px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, .5);
 }
 
 body.landing-page .area5 .title h2 {
-  font-family: 'Paperlogy-8ExtraBold', sans-serif;
-  font-size: 42px;
-  margin-bottom: 20px;
-  font-weight: 800;
-  line-height: 1.3;
+  font-size: clamp(24px, 6.6vw, 64px);
+  margin: 16px 0;
 }
 
 body.landing-page .area5 .title h3 {
-  font-size: 18px;
-  opacity: 0.9;
-  margin-bottom: 60px;
+  font-size: clamp(16px, 4.2vw, 32px);
+  margin-bottom: 16px;
 }
 
-body.landing-page .bbox {
-  margin-bottom: 40px;
+body.landing-page .area5 .bbox figure {
+  margin: auto;
+  max-width: min(820px, 92vw);
 }
 
-body.landing-page .bbox img {
-  max-width: 600px;
-  width: 100%;
-  height: auto;
-}
-
-/* Footer */
-body.landing-page .footer {
-  background: #333;
-  color: white;
+body.landing-page .area5 .btn {
+  margin: auto;
+  margin-top: 32px;
+  width: clamp(160px, 36vw, 215px);
+  height: clamp(46px, 12vw, 60px);
+  background: linear-gradient(135deg, #66B5FF 0%, #6366FF 100%);
+  align-content: center;
   text-align: center;
-  padding: 40px 0;
-  font-size: 14px;
-  line-height: 1.6;
+  color: #fff;
+  font-family: "7";
+  font-size: clamp(14px, 3.6vw, 24px);
+  border-radius: 30px;
 }
 
-body.landing-page .footer p {
-  margin: 5px 0;
+/* =========================
+   Header & Nav
+   ========================= */
+body.landing-page header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 90px;
+  background: rgba(255, 255, 255, .2);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(126, 126, 126, .5);
+  z-index: 999999;
+  transition: background-color .2s ease, border-color .2s ease;
 }
 
-body.landing-page .footer strong {
+body.landing-page .inner {
+  width: 100%;
+  max-width: 1280px;
+  height: 100%;
+  margin: auto;
+  align-content: center;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.landing-page .inner nav {
+  font-family: "4";
+}
+
+body.landing-page .inner nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(12px, 3.2vw, 40px);
+  text-align: center;
+  align-items: center;
+}
+
+body.landing-page .inner nav ul li {
+  display: inline-block;
+  color: #0f0f0f;
+  font-size: 20px;
+}
+
+body.landing-page .inner nav ul li:hover {
+  font-weight: 800;
   color: #6366FF;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  body.landing-page header .inner {
-    padding: 0 15px;
+body.landing-page .inner nav ul li button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: inherit;
+  cursor: pointer;
+  font-family: "4";
+  transition: color .2s ease;
+}
+
+/* 영상 위 = 흰색 글자 */
+body.landing-page header .inner nav ul li a {
+  transition: color .2s ease;
+}
+
+body.landing-page header.on-video .inner nav ul li,
+body.landing-page header.on-video .inner nav ul li a,
+body.landing-page header.on-video .inner nav ul li button {
+  color: #fff !important;
+}
+
+body.landing-page header.on-video .inner nav ul li:hover,
+body.landing-page header.on-video .inner nav ul li a:hover,
+body.landing-page header.on-video .inner nav ul li button:hover {
+  color: #fff !important;
+}
+
+/* =========================
+   Footer
+   ========================= */
+body.landing-page .footer {
+  text-align: center;
+  font-size: 12px;
+  color: #ddd;
+  line-height: 1.6;
+  padding: 24px;
+  border-top: 1px solid #222;
+  background: #111;
+}
+
+body.landing-page .footer strong {
+  color: #fff;
+}
+
+/* =========================
+   Tablet/Mobile
+   ========================= */
+@media (max-width:980px) {
+  body.landing-page header {
+    height: 76px;
   }
-  
-  body.landing-page header nav ul {
-    gap: 15px;
-    font-size: 14px;
+
+  body.landing-page .inner {
+    padding: 0 16px;
   }
-  
-  body.landing-page .hero h2 {
-    font-size: 32px;
+
+  body.landing-page .hero {
+    padding-top: clamp(160px, 28vh, 420px);
   }
-  
-  body.landing-page .hero p {
+}
+
+@media (max-width:900px) {
+  /* 헤더: 로고 중앙, nav 아래 */
+  body.landing-page header {
+    height: auto;
+  }
+
+  body.landing-page .inner {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  body.landing-page .inner nav {
+    width: 100%;
+  }
+
+  body.landing-page .inner nav ul {
+    justify-content: center;
+    gap: 10px 16px;
+  }
+
+  /* area4 카드 스택 */
+  body.landing-page .area4 {
+    margin: 60px auto;
+  }
+
+  body.landing-page .area4 .item1,
+  body.landing-page .area4 .item2,
+  body.landing-page .area4 .item3,
+  body.landing-page .area4 .item4,
+  body.landing-page .area4 .item5 {
+    margin-top: clamp(28px, 4vw, 40px);
+    padding: 24px;
+  }
+
+  body.landing-page .area4 .item1 .top,
+  body.landing-page .area4 .item2 .top,
+  body.landing-page .area4 .item3 .top,
+  body.landing-page .area4 .item4 .top,
+  body.landing-page .area4 .item5 .top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  body.landing-page .area4 .item1 .top .bedge,
+  body.landing-page .area4 .item2 .top .bedge,
+  body.landing-page .area4 .item3 .top .bedge,
+  body.landing-page .area4 .item4 .top .bedge,
+  body.landing-page .area4 .item5 .top .bedge {
+    float: none;
+    width: auto;
+    min-width: 120px;
+  }
+
+  body.landing-page .area4 .item1 .top ul,
+  body.landing-page .area4 .item2 .top ul,
+  body.landing-page .area4 .item3 .top ul,
+  body.landing-page .area4 .item4 .top ul,
+  body.landing-page .area4 .item5 .top ul {
+    float: none;
     font-size: 16px;
+    list-style-position: inside;
   }
-  
-  body.landing-page .area2 h2,
-  body.landing-page .start-box h2,
-  body.landing-page .text-b h2,
-  body.landing-page .area5 .title h2 {
-    font-size: 28px;
+
+  body.landing-page .area4 .item1 .middle,
+  body.landing-page .area4 .item2 .middle,
+  body.landing-page .area4 .item3 .middle,
+  body.landing-page .area4 .item4 .middle,
+  body.landing-page .area4 .item5 .middle {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 20px;
   }
-  
-  body.landing-page .sbox {
+
+  body.landing-page .area4 .item1 .middle .right,
+  body.landing-page .area4 .item2 .middle .right,
+  body.landing-page .area4 .item3 .middle .right,
+  body.landing-page .area4 .item4 .middle .right,
+  body.landing-page .area4 .item5 .middle .right {
+    text-align: center;
+    min-height: auto;
+  }
+}
+
+@media (max-width:640px) {
+  body.landing-page .area3 .sbox {
     width: 280px;
     margin: 10px;
     padding: 30px 20px;
   }
-  
-  body.landing-page .middle {
-    flex-direction: column;
-    gap: 20px;
-    text-align: center;
-  }
-  
-  body.landing-page .middle .left {
-    text-align: center;
-  }
-  
-  body.landing-page .middle .right {
-    text-align: center;
-    min-width: auto;
+
+  body.landing-page .inner nav ul li,
+  body.landing-page .inner nav ul li button {
+    font-size: 16px;
   }
 }
