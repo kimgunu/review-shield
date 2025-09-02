@@ -671,17 +671,22 @@ body.landing-page .area4 .middle .right {
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-end !important;
+    align-items: flex-end !important;
 }
 
 body.landing-page .area4 .middle .right h3 {
-    font-size: clamp(14px, 3.6vw, 20px) !important;
+    font-size: clamp(16px, 4vw, 24px) !important;
     color: #666 !important;
+    text-align: right !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
 }
 
 body.landing-page .area4 .middle .right span {
-    font-size: clamp(28px, 7vw, 52px) !important;
+    font-size: clamp(32px, 8vw, 56px) !important;
     font-weight: 800 !important;
     color: #333 !important;
+    font-family: "8", sans-serif !important;
 }
 
 /* Special price styling for item1 - LITE package event pricing */
@@ -721,17 +726,32 @@ body.landing-page .area4 .item1 .now-amount {
 body.landing-page .area4 .item1 .eventbox {
     background: #6366FF !important;
     color: #fff !important;
-    padding: 8px 16px !important;
-    border-radius: 15px !important;
-    font-size: 16px !important;
+    padding: 12px 20px !important;
+    border-radius: 20px !important;
+    font-size: 18px !important;
     font-weight: 600 !important;
     margin-top: 16px !important;
     text-align: center !important;
+    width: fit-content !important;
+    white-space: nowrap !important;
+    margin-left: auto !important;
+    font-family: "8", sans-serif !important;
 }
 
 body.landing-page .area4 .item1 .eventbox strong {
-    font-size: 32px !important;
+    font-size: 36px !important;
     font-weight: 800 !important;
+    font-family: "8", sans-serif !important;
+}
+
+/* LITE package original price with strikethrough */
+body.landing-page .area4 .item1 .middle .right h3 {
+    position: relative !important;
+}
+
+body.landing-page .area4 .item1 .middle .right h3 span {
+    text-decoration: line-through !important;
+    color: #999 !important;
 }
 
 /* Bottom buttons */
