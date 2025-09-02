@@ -389,6 +389,9 @@ body.landing-page .area3 .start-box .sbox p {
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  word-break: keep-all;
+  white-space: normal;
 }
 
 body.landing-page .area3 .start-box .sbox b {
