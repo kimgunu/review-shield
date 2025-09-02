@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,14 +19,47 @@ import {
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 import type { User, MaliciousReview, ReviewReply } from "@shared/schema";
 
 type AdminSection = 'overview' | 'customers' | 'payments' | 'reviews' | 'replies';
 
 export default function AdminDashboard() {
+  const { isAuthenticated, isLoading, user } = useAuth();
   const [activeSection, setActiveSection] = useState<AdminSection>('overview');
   const { toast } = useToast();
   const queryClient = useQueryClient();
+
+  // 인증되지 않은 사용자나 관리자가 아닌 경우 리다이렉트
+  useEffect(() => {
+    if (!isLoading && (!isAuthenticated || (user && user.email !== 'admin@reviewshield.com'))) {
+      toast({
+        title: '접근 번하',
+        description: '관리자만 접근할 수 있습니다.',
+        variant: 'destructive'
+      });
+      setTimeout(() => {
+        window.location.href = isAuthenticated ? '/dashboard' : '/api/login';
+      }, 1500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, user, toast]);
+
+  // 로딩 중이거나 인증되지 않은 경우
+  if (isLoading || !isAuthenticated || !user || user.email !== 'admin@reviewshield.com') {
+    return (
+      <div className="min-h-screen bg-secondary flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
+          <p className="text-gray-600">
+            {isLoading ? '로딩 중...' : 
+             !isAuthenticated ? '로그인 페이지로 이동 중...' : 
+             '대시보드로 이동 중...'}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   // Data queries
   const { data: users = [], isLoading: usersLoading } = useQuery<User[]>({

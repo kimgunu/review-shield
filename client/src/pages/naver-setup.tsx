@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -13,13 +13,42 @@ import { useLocation } from "wouter";
 import { apiRequest } from "@/lib/queryClient";
 import { insertNaverAccountSchema, type InsertNaverAccount } from "@shared/schema";
 import Navbar from "@/components/navbar";
+import { useAuth } from "@/hooks/useAuth";
 
 type NaverSetupForm = Omit<InsertNaverAccount, 'userId'>;
 
 export default function NaverSetup() {
+  const { isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
+
+  // 인증되지 않은 사용자는 로그인 페이지로 리다이렉트
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: '로그인 필요',
+        description: '네이버 연동을 위해 먼저 로그인해주세요.',
+        variant: 'destructive'
+      });
+      setTimeout(() => {
+        window.location.href = '/api/login';
+      }, 1500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  // 로딩 중이거나 인증되지 않은 경우
+  if (isLoading || !isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-secondary flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
+          <p className="text-gray-600">{isLoading ? '로딩 중...' : '로그인 페이지로 이동 중...'}</p>
+        </div>
+      </div>
+    );
+  }
 
   const form = useForm<NaverSetupForm>({
     resolver: zodResolver(insertNaverAccountSchema.omit({ userId: true })),

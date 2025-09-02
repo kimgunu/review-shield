@@ -6,11 +6,40 @@ import { CheckCircle } from 'lucide-react';
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/navbar";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function PaymentSuccess() {
+  const { isAuthenticated, isLoading } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(true);
+
+  // 인증되지 않은 사용자는 로그인 페이지로 리다이렉트
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: '로그인 필요',
+        description: '결제 결과를 확인하려면 로그인해주세요.',
+        variant: 'destructive'
+      });
+      setTimeout(() => {
+        window.location.href = '/api/login';
+      }, 1500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  // 로딩 중이거나 인증되지 않은 경우
+  if (isLoading || !isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-secondary flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
+          <p className="text-gray-600">{isLoading ? '로딩 중...' : '로그인 페이지로 이동 중...'}</p>
+        </div>
+      </div>
+    );
+  }
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);

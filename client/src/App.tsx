@@ -26,19 +26,21 @@ function Router() {
 
   return (
     <Switch>
-      {!isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
+      {/* 공개 페이지 - 인증 상태와 관계없이 접근 가능 */}
+      <Route path="/" component={Landing} />
+      <Route path="/payment-success" component={PaymentSuccess} />
+      <Route path="/payment-fail" component={PaymentFail} />
+      
+      {/* 인증된 사용자 전용 페이지 */}
+      {isAuthenticated && (
         <>
-          <Route path="/" component={Dashboard} />
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/naver-setup" component={NaverSetup} />
           <Route path="/subscribe" component={Subscribe} />
           <Route path="/admin" component={AdminDashboard} />
-          <Route path="/payment-success" component={PaymentSuccess} />
-          <Route path="/payment-fail" component={PaymentFail} />
         </>
       )}
+      
       <Route component={NotFound} />
     </Switch>
   );
