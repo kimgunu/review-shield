@@ -68,15 +68,15 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-secondary">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900">
       <div className="min-h-screen flex items-center justify-center px-4">
-        <Card className="w-full max-w-md">
+        <Card className="w-full max-w-md bg-white/95 backdrop-blur-sm shadow-2xl border-0">
           <CardHeader className="text-center">
-            <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
-              <Shield className="w-8 h-8 text-white" />
+            <div className="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <Shield className="w-10 h-10 text-white" />
             </div>
-            <CardTitle className="text-2xl font-bold">로그인</CardTitle>
-            <p className="text-muted-foreground">
+            <CardTitle className="text-3xl font-bold text-gray-800 mb-2">로그인</CardTitle>
+            <p className="text-gray-600 text-lg">
               리뷰쉴드 서비스를 이용하려면<br />
               로그인이 필요합니다.
             </p>
@@ -120,11 +120,11 @@ export default function Login() {
                     </FormItem>
                   )}
                 />
-                <div className="pt-2">
+                <div className="pt-4">
                   <Button
                     type="submit"
                     disabled={loginMutation.isPending}
-                    className="w-full gradient-bg text-white hover:opacity-90"
+                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-200"
                     size="lg"
                     data-testid="button-login-submit"
                   >
@@ -134,11 +134,11 @@ export default function Login() {
               </form>
             </Form>
             
-            <div className="text-center text-sm text-muted-foreground mt-4">
+            <div className="text-center text-sm text-gray-600 mt-6">
               계정이 없으신가요?{' '}
               <Button
                 variant="link"
-                className="p-0 h-auto text-primary"
+                className="p-0 h-auto text-blue-600 hover:text-blue-800 font-semibold"
                 onClick={() => setLocation('/signup')}
                 data-testid="link-signup"
               >
@@ -150,7 +150,7 @@ export default function Login() {
               <Button
                 variant="ghost"
                 onClick={() => setLocation('/')}
-                className="w-full"
+                className="w-full text-gray-600 hover:text-gray-800 hover:bg-gray-100"
                 data-testid="button-back-home"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
