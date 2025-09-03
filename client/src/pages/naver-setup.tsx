@@ -12,7 +12,6 @@ import { Store, InfoIcon } from "lucide-react";
 import { useLocation } from "wouter";
 import { apiRequest } from "@/lib/queryClient";
 import { insertNaverAccountSchema, type InsertNaverAccount } from "@shared/schema";
-import Navbar from "@/components/navbar";
 import { useAuth } from "@/hooks/useAuth";
 
 type NaverSetupForm = Omit<InsertNaverAccount, 'userId'>;
@@ -41,10 +40,10 @@ export default function NaverSetup() {
   // 로딩 중이거나 인증되지 않은 경우
   if (isLoading || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-secondary flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-green-900 via-emerald-900 to-teal-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
-          <p className="text-gray-600">{isLoading ? '로딩 중...' : '로그인 페이지로 이동 중...'}</p>
+          <div className="animate-spin w-8 h-8 border-4 border-green-400 border-t-transparent rounded-full mx-auto mb-4" />
+          <p className="text-green-100">{isLoading ? '로딩 중...' : '로그인 페이지로 이동 중...'}</p>
         </div>
       </div>
     );
@@ -88,20 +87,21 @@ export default function NaverSetup() {
   };
 
   return (
-    <div className="min-h-screen bg-secondary">
-      <Navbar />
+    <div className="min-h-screen bg-gradient-to-br from-green-900 via-emerald-900 to-teal-900">
       <div className="pt-16 py-12">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Card className="bg-white shadow-xl">
+          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
             <CardHeader className="text-center">
-              <Store className="w-16 h-16 text-primary mx-auto mb-4" />
-              <CardTitle className="text-3xl font-bold text-gray-900">네이버 스마트스토어 연동</CardTitle>
-              <p className="text-gray-600 mt-2">리뷰 모니터링을 위해 네이버 계정을 연동해주세요</p>
+              <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <Store className="w-10 h-10 text-white" />
+              </div>
+              <CardTitle className="text-3xl font-bold text-gray-800">네이버 스마트스토어 연동</CardTitle>
+              <p className="text-gray-600 mt-2 text-lg">리뷰 모니터링을 위해 네이버 계정을 연동해주세요</p>
             </CardHeader>
             <CardContent>
-              <Alert className="mb-6 bg-blue-50 border-blue-200">
-                <InfoIcon className="w-4 h-4 text-blue-500" />
-                <AlertDescription className="text-blue-800">
+              <Alert className="mb-6 bg-green-50 border-green-200">
+                <InfoIcon className="w-4 h-4 text-green-600" />
+                <AlertDescription className="text-green-800">
                   <p className="font-medium mb-1">보안 정보</p>
                   <p>계정 정보는 256비트 암호화로 안전하게 보호되며, 오직 리뷰 관리 목적으로만 사용됩니다.</p>
                 </AlertDescription>
@@ -160,7 +160,7 @@ export default function NaverSetup() {
                 <Button 
                   type="submit" 
                   disabled={naverSetupMutation.isPending}
-                  className="w-full gradient-bg text-white hover:opacity-90"
+                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white hover:from-green-700 hover:to-emerald-700 shadow-lg hover:shadow-xl transition-all duration-200"
                   data-testid="button-complete-connection"
                 >
                   {naverSetupMutation.isPending ? "연동 중..." : "연동 완료"}
@@ -170,7 +170,7 @@ export default function NaverSetup() {
                   type="button"
                   variant="outline"
                   onClick={() => setLocation('/dashboard')}
-                  className="w-full"
+                  className="w-full border-green-300 text-green-700 hover:bg-green-50"
                   data-testid="button-skip-connection"
                 >
                   나중에 하기
