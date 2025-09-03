@@ -50,10 +50,10 @@ export default function AdminDashboard() {
   // 로딩 중이거나 권한이 없는 경우
   if (isLoading || !isAuthenticated || !user || user.role !== 'admin') {
     return (
-      <div className="min-h-screen bg-secondary flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
-          <p className="text-gray-600">
+          <div className="animate-spin w-8 h-8 border-4 border-white border-t-transparent rounded-full mx-auto mb-4" />
+          <p className="text-white">
             {isLoading ? '로딩 중...' : 
              !isAuthenticated ? '로그인 페이지로 이동 중...' :
              '대시보드로 이동 중...'}
@@ -146,12 +146,12 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900">
       {/* Admin Header */}
-      <div className="bg-gray-900 text-white">
+      <div className="bg-black/30 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold" data-testid="admin-title">리뷰쉴드 관리자 패널</h1>
+            <h1 className="text-2xl font-bold text-white" data-testid="admin-title">리뷰쉴드 관리자 패널</h1>
             <Button 
               variant="ghost"
               onClick={async () => {
@@ -164,7 +164,7 @@ export default function AdminDashboard() {
                   window.location.href = '/';
                 }
               }}
-              className="text-white hover:text-gray-300"
+              className="text-white hover:text-gray-300 border-white/20 hover:bg-white/10"
               data-testid="button-admin-logout"
             >
               로그아웃
@@ -175,13 +175,13 @@ export default function AdminDashboard() {
 
       <div className="flex">
         {/* Sidebar */}
-        <div className="w-64 bg-gray-900 text-white min-h-screen">
+        <div className="w-64 bg-black/20 backdrop-blur-sm border-r border-white/10 text-white min-h-screen">
           <div className="p-6">
             <nav className="space-y-2">
               <Button
                 variant={activeSection === 'overview' ? 'secondary' : 'ghost'}
                 onClick={() => setActiveSection('overview')}
-                className="w-full justify-start text-white hover:bg-gray-800"
+                className="w-full justify-start text-white hover:bg-white/10 border-0"
                 data-testid="nav-overview"
               >
                 <TrendingUp className="w-4 h-4 mr-3" />
@@ -190,7 +190,7 @@ export default function AdminDashboard() {
               <Button
                 variant={activeSection === 'customers' ? 'secondary' : 'ghost'}
                 onClick={() => setActiveSection('customers')}
-                className="w-full justify-start text-white hover:bg-gray-800"
+                className="w-full justify-start text-white hover:bg-white/10 border-0"
                 data-testid="nav-customers"
               >
                 <Users className="w-4 h-4 mr-3" />
@@ -199,7 +199,7 @@ export default function AdminDashboard() {
               <Button
                 variant={activeSection === 'payments' ? 'secondary' : 'ghost'}
                 onClick={() => setActiveSection('payments')}
-                className="w-full justify-start text-white hover:bg-gray-800"
+                className="w-full justify-start text-white hover:bg-white/10 border-0"
                 data-testid="nav-payments"
               >
                 <CreditCard className="w-4 h-4 mr-3" />
@@ -208,7 +208,7 @@ export default function AdminDashboard() {
               <Button
                 variant={activeSection === 'reviews' ? 'secondary' : 'ghost'}
                 onClick={() => setActiveSection('reviews')}
-                className="w-full justify-start text-white hover:bg-gray-800"
+                className="w-full justify-start text-white hover:bg-white/10 border-0"
                 data-testid="nav-reviews"
               >
                 <AlertTriangle className="w-4 h-4 mr-3" />
@@ -217,7 +217,7 @@ export default function AdminDashboard() {
               <Button
                 variant={activeSection === 'replies' ? 'secondary' : 'ghost'}
                 onClick={() => setActiveSection('replies')}
-                className="w-full justify-start text-white hover:bg-gray-800"
+                className="w-full justify-start text-white hover:bg-white/10 border-0"
                 data-testid="nav-replies"
               >
                 <MessageSquare className="w-4 h-4 mr-3" />
@@ -228,62 +228,62 @@ export default function AdminDashboard() {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 p-8">
+        <div className="flex-1 p-8 bg-white/5 backdrop-blur-sm">
           {/* Overview Section */}
           {activeSection === 'overview' && (
             <div>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900">관리자 대시보드</h1>
-                <p className="text-gray-600">리뷰쉴드 서비스 전체 현황</p>
+                <h1 className="text-3xl font-bold text-white">관리자 대시보드</h1>
+                <p className="text-white/80">리뷰쉴드 서비스 전체 현황</p>
               </div>
 
               <div className="grid md:grid-cols-4 gap-6 mb-8">
-                <Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-gray-600">총 고객수</p>
-                        <p className="text-3xl font-bold text-gray-900" data-testid="total-customers">{users.length}</p>
+                        <p className="text-sm text-white/70">총 고객수</p>
+                        <p className="text-3xl font-bold text-white" data-testid="total-customers">{users.length}</p>
                       </div>
-                      <Users className="w-8 h-8 text-blue-500" />
+                      <Users className="w-8 h-8 text-blue-400" />
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-gray-600">월 매출</p>
-                        <p className="text-3xl font-bold text-gray-900" data-testid="monthly-revenue">
+                        <p className="text-sm text-white/70">월 매출</p>
+                        <p className="text-3xl font-bold text-white" data-testid="monthly-revenue">
                           {totalRevenue.toLocaleString()}원
                         </p>
                       </div>
-                      <DollarSign className="w-8 h-8 text-green-500" />
+                      <DollarSign className="w-8 h-8 text-green-400" />
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-gray-600">처리된 악성리뷰</p>
-                        <p className="text-3xl font-bold text-gray-900" data-testid="processed-reviews">{processedReviews}</p>
+                        <p className="text-sm text-white/70">처리된 악성리뷰</p>
+                        <p className="text-3xl font-bold text-white" data-testid="processed-reviews">{processedReviews}</p>
                       </div>
-                      <Shield className="w-8 h-8 text-red-500" />
+                      <Shield className="w-8 h-8 text-red-400" />
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-gray-600">작성된 답글</p>
-                        <p className="text-3xl font-bold text-gray-900" data-testid="total-replies">{totalReplies}</p>
+                        <p className="text-sm text-white/70">작성된 답글</p>
+                        <p className="text-3xl font-bold text-white" data-testid="total-replies">{totalReplies}</p>
                       </div>
-                      <MessageSquare className="w-8 h-8 text-primary" />
+                      <MessageSquare className="w-8 h-8 text-purple-400" />
                     </div>
                   </CardContent>
                 </Card>
@@ -291,9 +291,9 @@ export default function AdminDashboard() {
 
               {/* Recent Activities */}
               <div className="grid md:grid-cols-2 gap-8">
-                <Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                   <CardHeader>
-                    <CardTitle>최근 신규 고객</CardTitle>
+                    <CardTitle className="text-white">최근 신규 고객</CardTitle>
                   </CardHeader>
                   <CardContent>
                     {usersLoading ? (
@@ -305,14 +305,14 @@ export default function AdminDashboard() {
                         {users.slice(0, 3).map((user) => (
                           <div key={user.id} className="flex justify-between items-center py-2 border-b border-gray-200">
                             <div>
-                              <p className="font-medium" data-testid={`user-name-${user.id}`}>
+                              <p className="font-medium text-white" data-testid={`user-name-${user.id}`}>
                                 {user.firstName || user.email}
                               </p>
-                              <p className="text-sm text-gray-500">
+                              <p className="text-sm text-white/70">
                                 {user.subscriptionPlan || '구독 없음'}
                               </p>
                             </div>
-                            <span className="text-sm text-gray-500">
+                            <span className="text-sm text-white/70">
                               {user.createdAt && new Date(user.createdAt).toLocaleDateString('ko-KR')}
                             </span>
                           </div>
@@ -322,16 +322,16 @@ export default function AdminDashboard() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                   <CardHeader>
-                    <CardTitle>긴급 처리 필요</CardTitle>
+                    <CardTitle className="text-white">긴급 처리 필요</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-3">
                       <div className="flex justify-between items-center py-2 border-b border-gray-200">
                         <div>
-                          <p className="font-medium text-red-600">악성리뷰 신고 대기</p>
-                          <p className="text-sm text-gray-500">
+                          <p className="font-medium text-red-400">악성리뷰 신고 대기</p>
+                          <p className="text-sm text-white/70">
                             {allMaliciousReviews.filter(r => r.status === 'pending').length}건
                           </p>
                         </div>
@@ -346,8 +346,8 @@ export default function AdminDashboard() {
                       </div>
                       <div className="flex justify-between items-center py-2 border-b border-gray-200">
                         <div>
-                          <p className="font-medium text-yellow-600">답글 작성 대기</p>
-                          <p className="text-sm text-gray-500">
+                          <p className="font-medium text-yellow-400">답글 작성 대기</p>
+                          <p className="text-sm text-white/70">
                             {allReviewReplies.filter(r => r.status === 'pending').length}건
                           </p>
                         </div>
