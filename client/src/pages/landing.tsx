@@ -151,7 +151,7 @@ export default function Landing() {
             <div className="btn">
               <a href="#" onClick={(e) => {
                 e.preventDefault();
-                handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                handleStartClick();
               }}>
                 시작하기
               </a>
@@ -508,7 +508,7 @@ export default function Landing() {
           <div className="btn">
             <a href="#" onClick={(e) => {
               e.preventDefault();
-              handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+              handleStartClick();
             }}>
               지금 시작하기
             </a>

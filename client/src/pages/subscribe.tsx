@@ -350,7 +350,6 @@ export default function Subscribe() {
             </button>
             <div className="flex items-center">
               <img src="/assets/logo.png" alt="리뷰쉴드" className="h-8 w-auto" />
-              <span className="ml-3 text-xl font-bold text-gray-900">리뷰쉴드</span>
             </div>
             <div className="w-32"></div> {/* 공간 확보용 */}
           </div>
