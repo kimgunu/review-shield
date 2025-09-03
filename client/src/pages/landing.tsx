@@ -447,10 +447,9 @@ export default function Landing() {
       </div>
 
       <div className="footer">
-        <p><strong>리뷰쉴드</strong> | 사업자등록번호: 000-00-00000 | 대표: 홍길동</p>
-        <p>주소: 서울특별시 강남구 테헤란로 123 | 전화: 02-1234-5678</p>
-        <p>이메일: contact@reviewshield.co.kr</p>
-        <p>Copyright © 2024 Review Shield. All rights reserved.</p>
+        <p>상호명 : 똑똑마케팅 &nbsp;&nbsp;|&nbsp;&nbsp; 사업자등록번호 : 118-57-00116</p>
+        <p>주소 : 대구광역시 중구 동덕로 72-2 2층 &nbsp;&nbsp;|&nbsp;&nbsp; 통신판매신고번호 : 제 2023-대구중구-0900 호</p>
+        <p>Copyright © 2017 ~ 2025 <strong>똑똑마케팅</strong>. All rights reserved.</p>
       </div>
     </>
   );
