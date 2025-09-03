@@ -57,13 +57,40 @@ const plans: PlanProps[] = [
       "완전한 평판 관리"
     ],
     buttonText: "선택하기"
+  },
+  {
+    id: "pro",
+    name: "프로 플랜",
+    description: "전문적인 평판 관리",
+    price: "월 49,800원",
+    features: [
+      "모든 기본 기능 포함",
+      "우선 처리 서비스",
+      "전담 매니저 배정",
+      "월간 리포트 제공"
+    ],
+    buttonText: "선택하기"
+  },
+  {
+    id: "max",
+    name: "맥스 플랜",
+    description: "최고급 평판 관리 솔루션",
+    price: "월 99,800원",
+    features: [
+      "모든 프로 기능 포함",
+      "24시간 모니터링",
+      "즉시 대응 서비스",
+      "무제한 업장 등록",
+      "VIP 고객센터"
+    ],
+    buttonText: "선택하기"
   }
 ];
 
 const additionalServices = [
   {
     id: "single",
-    name: "악성리뷰 제거 1건",
+    name: "원샷 - 악성리뷰 제거 1건",
     description: "급할 때 한번만",
     price: "1회 9,900원",
     note: "5% 미만의 확률로 상대방 이의제기 시 30일 후 재노출 가능",
@@ -71,10 +98,10 @@ const additionalServices = [
   },
   {
     id: "guide",
-    name: "권리침해 신고 가이드 전자책",
+    name: "엑스트라 - 권리침해 신고 가이드",
     description: "나 혼자서 악성리뷰 대응",
     price: "220,000원",
-    note: "PDF 형식의 상세한 가이드북",
+    note: "PDF 형식의 상세한 가이드북 + 1:1 컨설팅 1회",
     buttonText: "구매하기"
   }
 ];

@@ -31,19 +31,33 @@ const planDetails: Record<string, { name: string; price: string; description: st
     amount: 29800,
     features: ['모니터링 + 신고 무제한', '전문적인 답글 대행', '완전한 평판 관리']
   },
+  pro: { 
+    name: '프로 플랜', 
+    price: '월 49,800원', 
+    description: '전문적인 평판 관리', 
+    amount: 49800,
+    features: ['모든 기본 기능 포함', '우선 처리 서비스', '전담 매니저 배정', '월간 리포트 제공']
+  },
+  max: { 
+    name: '맥스 플랜', 
+    price: '월 99,800원', 
+    description: '최고급 평판 관리 솔루션', 
+    amount: 99800,
+    features: ['모든 프로 기능 포함', '24시간 모니터링', '즉시 대응 서비스', '무제한 업장 등록', 'VIP 고객센터']
+  },
   single: { 
-    name: '악성리뷰 제거 1건', 
+    name: '원샷 - 악성리뷰 제거 1건', 
     price: '1회 9,900원', 
     description: '급할 때 한번만', 
     amount: 9900,
     features: ['단일 악성리뷰 제거', '5일 이내 처리', '이의제기 대응']
   },
   guide: { 
-    name: '권리침해 신고 가이드', 
+    name: '엑스트라 - 권리침해 신고 가이드', 
     price: '220,000원', 
     description: '나 혼자서 악성리뷰 대응', 
     amount: 220000,
-    features: ['PDF 전자책', '상세한 신고 방법', '실전 케이스 스터디']
+    features: ['PDF 전자책', '상세한 신고 방법', '실전 케이스 스터디', '1:1 컨설팅 1회']
   }
 };
 

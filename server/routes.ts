@@ -32,6 +32,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         basic: 0, // 이벤트 가격
         standard: 19800,
         premium: 29800,
+        pro: 49800,
+        max: 99800,
         single: 9900,
         guide: 220000
       };
