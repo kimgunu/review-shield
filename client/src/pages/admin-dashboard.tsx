@@ -371,15 +371,15 @@ export default function AdminDashboard() {
           {activeSection === 'customers' && (
             <div>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900">고객 관리</h1>
-                <p className="text-gray-600">전체 고객 목록 및 관리</p>
+                <h1 className="text-3xl font-bold text-white">고객 관리</h1>
+                <p className="text-white/80">전체 고객 목록 및 관리</p>
               </div>
 
-              <Card>
+              <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                 <CardHeader>
                   <div className="flex justify-between items-center">
-                    <CardTitle>고객 목록</CardTitle>
-                    <Button className="bg-primary text-white" data-testid="button-add-customer">
+                    <CardTitle className="text-white">고객 목록</CardTitle>
+                    <Button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 shadow-lg" data-testid="button-add-customer">
                       새 고객 추가
                     </Button>
                   </div>
@@ -390,52 +390,37 @@ export default function AdminDashboard() {
                       <div className="animate-spin w-6 h-6 border-4 border-primary border-t-transparent rounded-full" />
                     </div>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full">
-                        <thead className="bg-gray-50">
-                          <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">고객정보</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">구독상품</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">상태</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">가입일</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">작업</th>
-                          </tr>
-                        </thead>
-                        <tbody className="bg-white divide-y divide-gray-200">
-                          {users.map((user) => (
-                            <tr key={user.id}>
-                              <td className="px-6 py-4 whitespace-nowrap">
-                                <div>
-                                  <div className="text-sm font-medium text-gray-900" data-testid={`customer-name-${user.id}`}>
-                                    {user.firstName || user.email}
-                                  </div>
-                                  <div className="text-sm text-gray-500">{user.email}</div>
-                                  <div className="text-sm text-gray-500">{user.businessName}</div>
+                    <div className="space-y-3">
+                      {users.map((user) => (
+                        <div key={user.id} className="bg-white/5 border border-white/20 rounded-lg p-4 hover:bg-white/10 transition-colors" data-testid={`customer-card-${user.id}`}>
+                          <div className="flex justify-between items-start">
+                            <div className="flex-1">
+                              <div className="flex items-center space-x-3 mb-2">
+                                <div className="text-sm font-medium text-white" data-testid={`customer-name-${user.id}`}>
+                                  {user.firstName || user.email}
                                 </div>
-                              </td>
-                              <td className="px-6 py-4 whitespace-nowrap">
-                                <Badge className="bg-green-100 text-green-800">
+                                <Badge className="bg-green-500/20 text-green-300 border-green-500/30">
                                   {user.subscriptionPlan || '구독 없음'}
                                 </Badge>
-                              </td>
-                              <td className="px-6 py-4 whitespace-nowrap">
                                 {getStatusBadge(user.subscriptionStatus || 'inactive')}
-                              </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                {user.createdAt && new Date(user.createdAt).toLocaleDateString('ko-KR')}
-                              </td>
-                              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80 mr-3" data-testid={`button-edit-${user.id}`}>
-                                  수정
-                                </Button>
-                                <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-800" data-testid={`button-delete-${user.id}`}>
-                                  삭제
-                                </Button>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                              </div>
+                              <div className="text-sm text-white/70">{user.email}</div>
+                              <div className="text-sm text-white/70">{user.businessName}</div>
+                              <div className="text-xs text-white/50 mt-1">
+                                가입일: {user.createdAt && new Date(user.createdAt).toLocaleDateString('ko-KR')}
+                              </div>
+                            </div>
+                            <div className="flex space-x-2">
+                              <Button variant="ghost" size="sm" className="text-blue-300 hover:text-blue-200 hover:bg-blue-500/20" data-testid={`button-edit-${user.id}`}>
+                                수정
+                              </Button>
+                              <Button variant="ghost" size="sm" className="text-red-300 hover:text-red-200 hover:bg-red-500/20" data-testid={`button-delete-${user.id}`}>
+                                삭제
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   )}
                 </CardContent>
@@ -447,14 +432,14 @@ export default function AdminDashboard() {
           {activeSection === 'reviews' && (
             <div>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900">악성리뷰 관리</h1>
-                <p className="text-gray-600">AI가 감지한 악성리뷰 검토 및 처리</p>
+                <h1 className="text-3xl font-bold text-white">악성리뷰 관리</h1>
+                <p className="text-white/80">AI가 감지한 악성리뷰 검토 및 처리</p>
               </div>
 
-              <Card>
+              <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                 <CardHeader>
                   <div className="flex justify-between items-center">
-                    <CardTitle>처리 대기 악성리뷰</CardTitle>
+                    <CardTitle className="text-white">처리 대기 악성리뷰</CardTitle>
                     <div className="flex space-x-2">
                       <Button className="bg-green-500 hover:bg-green-600 text-white" data-testid="button-approve-all">
                         일괄 승인
@@ -471,27 +456,27 @@ export default function AdminDashboard() {
                       <div className="animate-spin w-6 h-6 border-4 border-primary border-t-transparent rounded-full" />
                     </div>
                   ) : allMaliciousReviews.length === 0 ? (
-                    <div className="text-center py-8 text-gray-500" data-testid="no-pending-reviews">
+                    <div className="text-center py-8 text-white/70" data-testid="no-pending-reviews">
                       처리 대기 중인 악성리뷰가 없습니다.
                     </div>
                   ) : (
                     <div className="space-y-4">
                       {allMaliciousReviews.filter(review => review.status === 'pending').map((review) => (
-                        <div key={review.id} className="border border-gray-200 rounded-lg p-6" data-testid={`admin-review-${review.id}`}>
+                        <div key={review.id} className="bg-white/5 border border-white/20 rounded-lg p-6 hover:bg-white/10 transition-colors" data-testid={`admin-review-${review.id}`}>
                           <div className="flex justify-between items-start mb-4">
                             <div className="flex-1">
                               <div className="flex items-center mb-2">
-                                <h4 className="font-bold text-gray-900" data-testid={`review-business-${review.id}`}>
+                                <h4 className="font-bold text-white" data-testid={`review-business-${review.id}`}>
                                   {review.businessName}
                                 </h4>
-                                <Badge className="ml-2 bg-red-100 text-red-800">
+                                <Badge className="ml-2 bg-red-500/20 text-red-300 border-red-500/30">
                                   AI 감지: {review.detectionScore}% 악성
                                 </Badge>
                               </div>
-                              <p className="text-gray-700 mb-2" data-testid={`review-content-admin-${review.id}`}>
+                              <p className="text-white/80 mb-2" data-testid={`review-content-admin-${review.id}`}>
                                 "{review.reviewContent}"
                               </p>
-                              <div className="text-sm text-gray-500">
+                              <div className="text-sm text-white/60">
                                 작성자: {review.reviewAuthor} | 작성일: {review.createdAt && new Date(review.createdAt).toLocaleDateString('ko-KR')}
                               </div>
                             </div>
@@ -531,15 +516,15 @@ export default function AdminDashboard() {
           {activeSection === 'replies' && (
             <div>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900">답글 관리</h1>
-                <p className="text-gray-600">고객 리뷰에 대한 답글 작성 및 관리</p>
+                <h1 className="text-3xl font-bold text-white">답글 관리</h1>
+                <p className="text-white/80">고객 리뷰에 대한 답글 작성 및 관리</p>
               </div>
 
-              <Card>
+              <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                 <CardHeader>
                   <div className="flex justify-between items-center">
-                    <CardTitle>답글 작성 대기</CardTitle>
-                    <Button className="bg-primary text-white" data-testid="button-new-reply">
+                    <CardTitle className="text-white">답글 작성 대기</CardTitle>
+                    <Button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 shadow-lg" data-testid="button-new-reply">
                       새 답글 작성
                     </Button>
                   </div>
@@ -550,47 +535,48 @@ export default function AdminDashboard() {
                       <div className="animate-spin w-6 h-6 border-4 border-primary border-t-transparent rounded-full" />
                     </div>
                   ) : allReviewReplies.filter(r => r.status === 'pending').length === 0 ? (
-                    <div className="text-center py-8 text-gray-500" data-testid="no-pending-replies">
+                    <div className="text-center py-8 text-white/70" data-testid="no-pending-replies">
                       작성 대기 중인 답글이 없습니다.
                     </div>
                   ) : (
                     <div className="space-y-6">
                       {allReviewReplies.filter(reply => reply.status === 'pending').map((reply) => (
-                        <div key={reply.id} className="border border-gray-200 rounded-lg p-6" data-testid={`admin-reply-${reply.id}`}>
+                        <div key={reply.id} className="bg-white/5 border border-white/20 rounded-lg p-6 hover:bg-white/10 transition-colors" data-testid={`admin-reply-${reply.id}`}>
                           <div className="mb-4">
                             <div className="flex items-center justify-between mb-2">
-                              <h4 className="font-bold text-gray-900" data-testid={`reply-business-${reply.id}`}>
+                              <h4 className="font-bold text-white" data-testid={`reply-business-${reply.id}`}>
                                 {reply.businessName}
                               </h4>
-                              <Badge className="bg-yellow-100 text-yellow-800">답글 대기</Badge>
+                              <Badge className="bg-yellow-500/20 text-yellow-300 border-yellow-500/30">답글 대기</Badge>
                             </div>
-                            <p className="text-gray-700 mb-2" data-testid={`original-review-admin-${reply.id}`}>
+                            <p className="text-white/80 mb-2" data-testid={`original-review-admin-${reply.id}`}>
                               "{reply.originalReview}"
                             </p>
-                            <div className="text-sm text-gray-500 mb-4">
+                            <div className="text-sm text-white/60 mb-4">
                               작성자: {reply.reviewAuthor} | 평점: {'★'.repeat(reply.rating || 5)} | 
                               작성일: {reply.createdAt && new Date(reply.createdAt).toLocaleDateString('ko-KR')}
                             </div>
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">답글 작성</label>
+                            <label className="block text-sm font-medium text-white/90 mb-2">답글 작성</label>
                             <Textarea 
                               defaultValue={reply.replyContent}
                               rows={3}
                               placeholder="고객님의 소중한 리뷰에 대한 답글을 작성해주세요..."
+                              className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
                               data-testid={`textarea-reply-${reply.id}`}
                             />
                           </div>
                           <div className="flex space-x-3 mt-4">
                             <Button 
                               onClick={() => updateReplyStatusMutation.mutate({ id: reply.id, status: 'published' })}
-                              className="bg-primary text-white hover:opacity-90"
+                              className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 shadow-lg"
                               data-testid={`button-publish-${reply.id}`}
                             >
                               <Send className="w-4 h-4 mr-2" />
                               답글 등록
                             </Button>
-                            <Button variant="outline" data-testid={`button-save-draft-${reply.id}`}>
+                            <Button variant="outline" className="border-white/30 text-white/80 hover:bg-white/10" data-testid={`button-save-draft-${reply.id}`}>
                               임시저장
                             </Button>
                           </div>
@@ -607,53 +593,45 @@ export default function AdminDashboard() {
           {activeSection === 'payments' && (
             <div>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900">결제 관리</h1>
-                <p className="text-gray-600">고객 결제 내역 및 구독 관리</p>
+                <h1 className="text-3xl font-bold text-white">결제 관리</h1>
+                <p className="text-white/80">고객 결제 내역 및 구독 관리</p>
               </div>
 
-              <Card>
+              <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-xl">
                 <CardHeader>
-                  <CardTitle>결제 내역</CardTitle>
+                  <CardTitle className="text-white">결제 내역</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="overflow-x-auto">
-                    <table className="w-full">
-                      <thead className="bg-gray-50">
-                        <tr>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">고객</th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">상품</th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">금액</th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">결제일</th>
-                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">상태</th>
-                        </tr>
-                      </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
-                        {users.filter(user => user.subscriptionPlan).map((user) => (
-                          <tr key={user.id}>
-                            <td className="px-6 py-4 whitespace-nowrap">
-                              <div className="text-sm font-medium text-gray-900" data-testid={`payment-customer-${user.id}`}>
+                  <div className="space-y-3">
+                    {users.filter(user => user.subscriptionPlan).map((user) => (
+                      <div key={user.id} className="bg-white/5 border border-white/20 rounded-lg p-4 hover:bg-white/10 transition-colors" data-testid={`payment-card-${user.id}`}>
+                        <div className="flex justify-between items-start">
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-3 mb-2">
+                              <div className="text-sm font-medium text-white" data-testid={`payment-customer-${user.id}`}>
                                 {user.firstName || user.email}
                               </div>
-                              <div className="text-sm text-gray-500">{user.businessName}</div>
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                              {user.subscriptionPlan}
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                              <Badge className="bg-blue-500/20 text-blue-300 border-blue-500/30">
+                                {user.subscriptionPlan}
+                              </Badge>
+                              {getStatusBadge(user.subscriptionStatus || 'inactive')}
+                            </div>
+                            <div className="text-sm text-white/70">{user.businessName}</div>
+                            <div className="text-xs text-white/50 mt-1">
+                              결제일: {user.createdAt && new Date(user.createdAt).toLocaleDateString('ko-KR')}
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-lg font-bold text-white">
                               {user.subscriptionPlan === 'standard' ? '19,800원' : 
                                user.subscriptionPlan === 'premium' ? '29,800원' : '0원'}
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                              {user.createdAt && new Date(user.createdAt).toLocaleDateString('ko-KR')}
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap">
-                              {getStatusBadge(user.subscriptionStatus || 'inactive')}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                            </div>
+                            <div className="text-xs text-white/60">월 구독료</div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>"}, {"old_string": "                      <Button className=\"bg-green-500 hover:bg-green-600 text-white\" data-testid=\"button-approve-all\">\n                        \uc77c\uad04 \uc2b9\uc778\n                      </Button>\n                      <Button className=\"bg-red-500 hover:bg-red-600 text-white\" data-testid=\"button-reject-all\">\n                        \uc77c\uad04 \uac70\uc808\n                      </Button>", "new_string": "                      <Button className=\"bg-green-600 hover:bg-green-700 text-white shadow-lg\" data-testid=\"button-approve-all\">\n                        \uc77c\uad04 \uc2b9\uc778\n                      </Button>\n                      <Button className=\"bg-red-600 hover:bg-red-700 text-white shadow-lg\" data-testid=\"button-reject-all\">\n                        \uc77c\uad04 \uac70\uc808\n                      </Button>"}]
                 </CardContent>
               </Card>
             </div>
