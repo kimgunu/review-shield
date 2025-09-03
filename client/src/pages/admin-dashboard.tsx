@@ -631,7 +631,7 @@ export default function AdminDashboard() {
                         </div>
                       </div>
                     ))}
-                  </div>"}, {"old_string": "                      <Button className=\"bg-green-500 hover:bg-green-600 text-white\" data-testid=\"button-approve-all\">\n                        \uc77c\uad04 \uc2b9\uc778\n                      </Button>\n                      <Button className=\"bg-red-500 hover:bg-red-600 text-white\" data-testid=\"button-reject-all\">\n                        \uc77c\uad04 \uac70\uc808\n                      </Button>", "new_string": "                      <Button className=\"bg-green-600 hover:bg-green-700 text-white shadow-lg\" data-testid=\"button-approve-all\">\n                        \uc77c\uad04 \uc2b9\uc778\n                      </Button>\n                      <Button className=\"bg-red-600 hover:bg-red-700 text-white shadow-lg\" data-testid=\"button-reject-all\">\n                        \uc77c\uad04 \uac70\uc808\n                      </Button>"}]
+                  </div>
                 </CardContent>
               </Card>
             </div>
