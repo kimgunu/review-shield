@@ -12,7 +12,6 @@ import { useMutation } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { registerSchema, type RegisterData } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import Navbar from "@/components/navbar";
 
 export default function Signup() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -64,8 +63,8 @@ export default function Signup() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900">
+        <div className="animate-spin w-8 h-8 border-4 border-white border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -79,17 +78,15 @@ export default function Signup() {
   ];
 
   return (
-    <div className="min-h-screen bg-secondary">
-      <Navbar />
-      
-      <div className="min-h-screen flex items-center justify-center pt-16 px-4">
-        <Card className="w-full max-w-lg">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900">
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <Card className="w-full max-w-lg bg-white/95 backdrop-blur-sm shadow-2xl border-0">
           <CardHeader className="text-center">
-            <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
-              <Shield className="w-8 h-8 text-white" />
+            <div className="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <Shield className="w-10 h-10 text-white" />
             </div>
-            <CardTitle className="text-2xl font-bold">회원가입</CardTitle>
-            <p className="text-muted-foreground">
+            <CardTitle className="text-3xl font-bold text-gray-800 mb-2">회원가입</CardTitle>
+            <p className="text-gray-600 text-lg">
               리뷰쉴드와 함께 가게 평판을<br />
               안전하게 보호하세요!
             </p>
