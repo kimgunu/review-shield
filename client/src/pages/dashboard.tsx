@@ -324,45 +324,46 @@ export default function Dashboard() {
                   <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.reviews}</h3>
                   <p className="text-gray-200">총 리뷰 수</p>
                 </div>
-              </Card>
+                <Eye className="w-10 h-10 text-blue-200" />
+              </div>
+            </CardContent>
+          </Card>
 
-              <Card className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-xl">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.rating}</h3>
-                      <p className="text-gray-100">평균 평점</p>
-                    </div>
-                    <Star className="w-10 h-10 text-yellow-200" />
-                  </div>
-                </CardContent>
-              </Card>
+          <Card className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-xl">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.rating}</h3>
+                  <p className="text-gray-100">평균 평점</p>
+                </div>
+                <Star className="w-10 h-10 text-yellow-200" />
+              </div>
+            </CardContent>
+          </Card>
 
-              <Card className="bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-xl">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.newReviews}</h3>
-                      <p className="text-gray-100">신규 리뷰</p>
-                    </div>
-                    <Clock className="w-10 h-10 text-green-200" />
-                  </div>
-                </CardContent>
-              </Card>
+          <Card className="bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-xl">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.newReviews}</h3>
+                  <p className="text-gray-100">신규 리뷰</p>
+                </div>
+                <Clock className="w-10 h-10 text-green-200" />
+              </div>
+            </CardContent>
+          </Card>
 
-              <Card className="bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-xl">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.maliciousCount}</h3>
-                      <p className="text-gray-100">악성 리뷰 (실시간)</p>
-                    </div>
-                    <AlertTriangle className="w-10 h-10 text-red-200" />
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+          <Card className="bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-xl">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.maliciousCount}</h3>
+                  <p className="text-gray-100">악성 리뷰 (실시간)</p>
+                </div>
+                <AlertTriangle className="w-10 h-10 text-red-200" />
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>
