@@ -179,7 +179,7 @@ export default function Signup() {
                 <Button
                   type="submit"
                   disabled={registerMutation.isPending}
-                  className="w-full gradient-bg text-white hover:opacity-90"
+                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-200"
                   size="lg"
                   data-testid="button-register-submit"
                 >

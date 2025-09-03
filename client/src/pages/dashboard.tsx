@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Crown, Eye, TrendingUp, Link, LogOut } from "lucide-react";
+import { Crown, Eye, TrendingUp, Link, LogOut, Home } from "lucide-react";
 import { useLocation } from "wouter";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import type { MaliciousReview, ReviewReply } from "@shared/schema";
@@ -93,6 +93,15 @@ export default function Dashboard() {
               </p>
             </div>
             <div className="flex items-center space-x-4">
+              <Button 
+                variant="ghost"
+                onClick={() => setLocation('/')}
+                className="text-white hover:bg-white/20 transition-all duration-200"
+                data-testid="button-home"
+              >
+                <Home className="w-4 h-4 mr-2" />
+                홈
+              </Button>
               {!naverAccount && (
                 <Button 
                   onClick={() => setLocation('/naver-setup')}
