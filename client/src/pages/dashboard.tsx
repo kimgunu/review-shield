@@ -81,14 +81,14 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-secondary">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900">
       {/* Header */}
-      <div className="bg-background border-b border-border">
+      <div className="bg-white/10 backdrop-blur-sm border-b border-white/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-foreground" data-testid="dashboard-title">대시보드</h1>
-              <p className="text-muted-foreground" data-testid="user-welcome">
+              <h1 className="text-3xl font-bold text-white" data-testid="dashboard-title">대시보드</h1>
+              <p className="text-gray-200" data-testid="user-welcome">
                 {user?.firstName || user?.email}님의 리뷰쉴드 서비스 현황
               </p>
             </div>
@@ -96,7 +96,7 @@ export default function Dashboard() {
               {!naverAccount && (
                 <Button 
                   onClick={() => setLocation('/naver-setup')}
-                  className="bg-green-500 text-white hover:bg-green-600"
+                  className="bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:from-green-600 hover:to-emerald-700 shadow-lg hover:shadow-xl transition-all duration-200"
                   data-testid="button-naver-connect"
                 >
                   <Link className="w-4 h-4 mr-2" />
@@ -115,6 +115,7 @@ export default function Dashboard() {
                     window.location.href = '/';
                   }
                 }}
+                className="text-white hover:bg-white/20 transition-all duration-200"
                 data-testid="button-logout"
               >
                 <LogOut className="w-4 h-4 mr-2" />
@@ -128,7 +129,7 @@ export default function Dashboard() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Subscription Status */}
         <div className="grid md:grid-cols-3 gap-6 mb-8">
-          <Card className="bg-white shadow-lg">
+          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-gray-900">구독 상태</h3>
@@ -144,7 +145,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-white shadow-lg">
+          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-gray-900">모니터링 현황</h3>
@@ -158,7 +159,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-white shadow-lg">
+          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-gray-900">처리 현황</h3>
@@ -178,7 +179,7 @@ export default function Dashboard() {
         {/* Activity Sections */}
         <div className="grid md:grid-cols-2 gap-8">
           {/* Malicious Reviews */}
-          <Card className="bg-white shadow-lg">
+          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
             <CardHeader>
               <CardTitle className="text-xl font-bold text-gray-900">악성리뷰 내역</CardTitle>
             </CardHeader>
@@ -216,7 +217,7 @@ export default function Dashboard() {
           </Card>
 
           {/* Review Replies */}
-          <Card className="bg-white shadow-lg">
+          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
             <CardHeader>
               <CardTitle className="text-xl font-bold text-gray-900">리뷰답글 내역</CardTitle>
             </CardHeader>
