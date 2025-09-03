@@ -1,19 +1,54 @@
 import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { CheckCircle, Star, Shield, Clock, Users, ArrowRight } from "lucide-react";
+import { useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
+import PaymentPlans from "@/components/payment-plans";
 
 export default function Landing() {
-  const { user } = useAuth();
+  const [, setLocation] = useLocation();
+  const { user } = useAuth(); // This was in the original code, keeping it for context even though isAuthenticated is used in the new logic.
+  const { isAuthenticated } = useAuth();
+  const { toast } = useToast();
+
+  const handleStartClick = () => {
+    if (!isAuthenticated) {
+      toast({
+        title: "로그인이 필요합니다.",
+        description: "서비스를 시작하려면 먼저 로그인해주세요.",
+        variant: "destructive",
+      });
+      setLocation("/sign-in");
+      return;
+    }
+    // 로그인이 되어 있으면 기본 플랜(무료 이벤트)으로 결제 화면 이동
+    setLocation("/subscribe?plan=basic");
+  };
+
+  const handleButtonClick = (originalUrl: string) => {
+    if (!user) {
+      // 로그인하지 않은 경우 로그인 페이지로 리디렉션
+      window.location.href = '/auth';
+    } else {
+      // 로그인한 경우 원본 URL로 이동
+      window.location.href = originalUrl;
+    }
+  };
+
 
   useEffect(() => {
     // Add landing-page class to body
     document.body.classList.add('landing-page');
-    
+
     // Header video detection script
     const header = document.querySelector('header');
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const videoHeight = window.innerHeight * 2.1; // 210vh
-      
+
       if (header) {
         if (scrollY < videoHeight) {
           header.classList.add('on-video');
@@ -29,7 +64,7 @@ export default function Landing() {
       images.forEach((img: any) => {
         const scrollY = window.scrollY;
         const videoHeight = window.innerHeight * 2.1;
-        
+
         if (scrollY < videoHeight) {
           img.src = img.getAttribute('data-src-light');
         } else {
@@ -68,23 +103,13 @@ export default function Landing() {
     };
   }, []);
 
-  const handleButtonClick = (originalUrl: string) => {
-    if (!user) {
-      // 로그인하지 않은 경우 로그인 페이지로 리디렉션
-      window.location.href = '/auth';
-    } else {
-      // 로그인한 경우 원본 URL로 이동
-      window.location.href = originalUrl;
-    }
-  };
-
   return (
     <>
       <div className="video-container">
         <video autoPlay muted loop playsInline id="top-bg">
           <source src="/assets/top_bg.mp4" type="video/mp4" />
         </video>
-        
+
         {/* 헤더 영역 */}
         <header>
           <div className="inner">
