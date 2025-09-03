@@ -3,6 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle } from "lucide-react";
 import { useLocation } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 
 interface PlanProps {
   id: string;
@@ -79,8 +81,19 @@ const additionalServices = [
 
 export default function PaymentPlans() {
   const [, setLocation] = useLocation();
+  const { isAuthenticated } = useAuth();
+  const { toast } = useToast();
 
   const handleSelectPlan = (planId: string) => {
+    if (!isAuthenticated) {
+      toast({
+        title: "로그인이 필요합니다.",
+        description: "서비스를 이용하려면 로그인이 필요합니다.",
+        variant: "destructive",
+      });
+      setLocation("/sign-in");
+      return;
+    }
     setLocation(`/subscribe?plan=${planId}`);
   };
 
@@ -125,7 +138,7 @@ export default function PaymentPlans() {
                     </li>
                   ))}
                 </ul>
-                <Button 
+                <Button
                   onClick={() => handleSelectPlan(plan.id)}
                   className="w-full gradient-bg text-white hover:opacity-90"
                   data-testid={`button-select-${plan.id}`}
@@ -146,7 +159,7 @@ export default function PaymentPlans() {
                 <p className="text-gray-600 mb-4">{service.description}</p>
                 <div className="text-3xl font-black text-primary mb-4">{service.price}</div>
                 <p className="text-sm text-gray-500 mb-6">{service.note}</p>
-                <Button 
+                <Button
                   onClick={() => handleSelectPlan(service.id)}
                   className="w-full gradient-bg text-white hover:opacity-90"
                   data-testid={`button-select-${service.id}`}

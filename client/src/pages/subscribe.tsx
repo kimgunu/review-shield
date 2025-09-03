@@ -46,6 +46,19 @@ const TossPaymentWidget = ({ planType, amount }: { planType: string; amount: num
   }, [amount, toast]);
 
   const handlePayment = async () => {
+    // 로그인 상태 확인
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: '로그인 필요',
+        description: '결제를 진행하려면 먼저 로그인해주세요.',
+        variant: 'destructive'
+      });
+      setTimeout(() => {
+        window.location.href = '/api/login';
+      }, 1500);
+      return;
+    }
+
     if (!paymentWidgetRef.current) {
       toast({
         title: '결제 오류',
@@ -88,6 +101,19 @@ const TossPaymentWidget = ({ planType, amount }: { planType: string; amount: num
   if (amount === 0) {
     // 무료 플랜 처리
     const handleFreePlan = async () => {
+      // 로그인 상태 확인
+      if (!isLoading && !isAuthenticated) {
+        toast({
+          title: '로그인 필요',
+          description: '무료 구독을 시작하려면 먼저 로그인해주세요.',
+          variant: 'destructive'
+        });
+        setTimeout(() => {
+          window.location.href = '/api/login';
+        }, 1500);
+        return;
+      }
+
       setIsLoading(true);
       try {
         await apiRequest('POST', '/api/create-payment', {
@@ -181,20 +207,32 @@ export default function Subscribe() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  // 인증되지 않은 사용자는 로그인 페이지로 리다이렉트
-  useEffect(() => {
+  // 로그인 상태 확인 후 적절한 페이지로 리다이렉트하는 함수
+  const handleAuthCheck = () => {
     if (!isLoading && !isAuthenticated) {
       toast({
         title: '로그인 필요',
-        description: '구독하려면 먼저 로그인해주세요.',
+        description: '결제를 진행하려면 먼저 로그인해주세요.',
         variant: 'destructive'
       });
       setTimeout(() => {
         window.location.href = '/api/login';
       }, 1500);
-      return;
+      return false;
     }
-  }, [isAuthenticated, isLoading, toast]);
+    return true;
+  };
+
+  // URL에서 바로 접근한 경우에만 로그인 체크
+  useEffect(() => {
+    // URL 파라미터로 직접 접근한 경우가 아니라면 체크하지 않음
+    const urlParams = new URLSearchParams(window.location.search);
+    const directAccess = urlParams.get('direct');
+    
+    if (directAccess === 'true' && !isLoading && !isAuthenticated) {
+      handleAuthCheck();
+    }
+  }, [isAuthenticated, isLoading]);
 
   // Get plan type from URL params
   const planType = new URLSearchParams(window.location.search).get('plan') || 'basic';
