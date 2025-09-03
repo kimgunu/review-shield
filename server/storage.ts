@@ -127,6 +127,39 @@ export class DatabaseStorage implements IStorage {
     return account;
   }
 
+  // Review reply operations
+  async createReviewReply(reply: InsertReviewReply): Promise<ReviewReply> {
+    const [reviewReply] = await db
+      .insert(reviewReplies)
+      .values(reply)
+      .returning();
+    return reviewReply;
+  }
+
+  async getReviewRepliesByUserId(userId: string): Promise<ReviewReply[]> {
+    return await db
+      .select()
+      .from(reviewReplies)
+      .where(eq(reviewReplies.userId, userId))
+      .orderBy(desc(reviewReplies.createdAt));
+  }
+
+  async getAllReviewReplies(): Promise<ReviewReply[]> {
+    return await db
+      .select()
+      .from(reviewReplies)
+      .orderBy(desc(reviewReplies.createdAt));
+  }
+
+  async updateReviewReplyStatus(id: string, status: string): Promise<ReviewReply> {
+    const [reply] = await db
+      .update(reviewReplies)
+      .set({ status })
+      .where(eq(reviewReplies.id, id))
+      .returning();
+    return reply;
+  }
+
   // Malicious review operations
   async createMaliciousReview(review: InsertMaliciousReview): Promise<MaliciousReview> {
     const [maliciousReview] = await db

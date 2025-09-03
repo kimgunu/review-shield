@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, isAdmin } from "./auth";
 import { insertNaverAccountSchema, insertMaliciousReviewSchema, insertReviewReplySchema } from "@shared/schema";
+import { NaverPlaceAPI } from "./naver-place-api";
 
 if (!process.env.TOSS_SECRET_KEY) {
   throw new Error('Missing required TossPayments secret: TOSS_SECRET_KEY');
@@ -121,6 +122,130 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("Error fetching Naver account:", error);
       res.status(500).json({ message: "Failed to fetch Naver account" });
+    }
+  });
+
+  // 실제 네이버 플레이스 업장 정보 조회
+  app.get('/api/business-info/:businessName', isAuthenticated, async (req: any, res) => {
+    try {
+      const { businessName } = req.params;
+      const naverAPI = NaverPlaceAPI.getInstance();
+      
+      const businessInfo = await naverAPI.searchBusiness(businessName);
+      
+      if (!businessInfo) {
+        return res.status(404).json({ message: "업장을 찾을 수 없습니다." });
+      }
+      
+      res.json(businessInfo);
+    } catch (error: any) {
+      console.error("Error fetching business info:", error);
+      res.status(500).json({ message: "업장 정보 조회에 실패했습니다." });
+    }
+  });
+
+  // 실제 네이버 플레이스 리뷰 조회
+  app.get('/api/business-reviews/:businessName', isAuthenticated, async (req: any, res) => {
+    try {
+      const { businessName } = req.params;
+      const page = parseInt(req.query.page as string) || 1;
+      const naverAPI = NaverPlaceAPI.getInstance();
+      
+      const reviews = await naverAPI.getReviews(businessName, page);
+      
+      // 각 리뷰에 대해 악성 리뷰 탐지 수행
+      const reviewsWithAnalysis = await Promise.all(
+        reviews.map(async (review) => {
+          const analysis = await naverAPI.detectMaliciousReview(review);
+          return {
+            ...review,
+            isMalicious: analysis.isMalicious,
+            maliciousScore: analysis.score,
+            detectionReason: analysis.reason
+          };
+        })
+      );
+
+      res.json(reviewsWithAnalysis);
+    } catch (error: any) {
+      console.error("Error fetching business reviews:", error);
+      res.status(500).json({ message: "리뷰 조회에 실패했습니다." });
+    }
+  });
+
+  // 악성 리뷰 자동 탐지 및 저장
+  app.post('/api/scan-malicious-reviews/:businessName', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { businessName } = req.params;
+      const naverAPI = NaverPlaceAPI.getInstance();
+      
+      const reviews = await naverAPI.getReviews(businessName);
+      const maliciousReviews = [];
+
+      for (const review of reviews) {
+        const analysis = await naverAPI.detectMaliciousReview(review);
+        
+        if (analysis.isMalicious) {
+          // 악성 리뷰를 DB에 저장
+          const maliciousReview = await storage.createMaliciousReview({
+            userId,
+            businessName,
+            reviewContent: review.content,
+            reviewAuthor: review.author,
+            detectionScore: analysis.score,
+            status: 'pending'
+          });
+          
+          maliciousReviews.push(maliciousReview);
+        }
+      }
+
+      res.json({
+        scannedReviews: reviews.length,
+        detectedMalicious: maliciousReviews.length,
+        maliciousReviews
+      });
+    } catch (error: any) {
+      console.error("Error scanning malicious reviews:", error);
+      res.status(500).json({ message: "악성 리뷰 스캔에 실패했습니다." });
+    }
+  });
+
+  // 리뷰 답글 자동 생성
+  app.post('/api/generate-reply', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { reviewId, reviewContent, reviewRating, businessName } = req.body;
+      const naverAPI = NaverPlaceAPI.getInstance();
+      
+      const mockReview = {
+        id: reviewId,
+        author: 'user***',
+        rating: reviewRating,
+        content: reviewContent,
+        date: new Date().toISOString().split('T')[0],
+        isNew: true
+      };
+
+      const generatedReply = await naverAPI.generateReply(mockReview, businessName);
+      
+      // 생성된 답글을 DB에 저장
+      const reviewReply = await storage.createReviewReply({
+        userId,
+        businessName,
+        reviewContent,
+        replyContent: generatedReply,
+        status: 'draft'
+      });
+
+      res.json({
+        reply: generatedReply,
+        replyRecord: reviewReply
+      });
+    } catch (error: any) {
+      console.error("Error generating reply:", error);
+      res.status(500).json({ message: "답글 생성에 실패했습니다." });
     }
   });
 

@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Crown, Eye, TrendingUp, Link, LogOut, Home } from "lucide-react";
+import { Crown, Eye, TrendingUp, Link, LogOut, Home, Star, Clock, AlertTriangle } from "lucide-react";
 import { useLocation } from "wouter";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import type { MaliciousReview, ReviewReply } from "@shared/schema";
@@ -29,6 +29,11 @@ export default function Dashboard() {
       return;
     }
   }, [isAuthenticated, isLoading, toast]);
+
+  // Assume maliciousReviewsData and reviewRepliesData are fetched elsewhere or are mock data for this example
+  // In a real scenario, these would also likely be useQuery calls.
+  const maliciousReviewsData: MaliciousReview[] = []; // Replace with actual data fetching if needed
+  const reviewRepliesData: ReviewReply[] = []; // Replace with actual data fetching if needed
 
   const { data: maliciousReviews = [], isLoading: reviewsLoading } = useQuery<MaliciousReview[]>({
     queryKey: ["/api/malicious-reviews"],
@@ -55,6 +60,32 @@ export default function Dashboard() {
       </div>
     );
   }
+
+  // 실제 네이버 플레이스 업장 정보 조회
+  const { data: businessInfo } = useQuery({
+    queryKey: ["/api/business-info", naverAccount?.businessName],
+    enabled: !!naverAccount?.businessName,
+    retry: false,
+  });
+
+  // 실제 네이버 플레이스 리뷰 조회
+  const { data: businessReviews } = useQuery({
+    queryKey: ["/api/business-reviews", naverAccount?.businessName],
+    enabled: !!naverAccount?.businessName,
+    retry: false,
+  });
+
+  const realStats = {
+    businessInfo: {
+      name: businessInfo?.businessName || naverAccount?.businessName || "등록된 업장 없음",
+      reviews: businessInfo?.totalReviews || 0,
+      rating: businessInfo?.rating || 0,
+      newReviews: businessReviews?.filter((r: any) => r.isNew).length || 0,
+      maliciousCount: businessReviews?.filter((r: any) => r.isMalicious).length || 0
+    },
+    maliciousReviews: maliciousReviewsData?.length || 0,
+    reviewReplies: reviewRepliesData?.length || 0
+  };
 
   const getSubscriptionPlanName = (plan: string) => {
     switch (plan) {
@@ -93,7 +124,7 @@ export default function Dashboard() {
               </p>
             </div>
             <div className="flex items-center space-x-4">
-              <Button 
+              <Button
                 variant="ghost"
                 onClick={() => setLocation('/')}
                 className="text-white hover:bg-white/20 transition-all duration-200"
@@ -103,7 +134,7 @@ export default function Dashboard() {
                 홈
               </Button>
               {!naverAccount && (
-                <Button 
+                <Button
                   onClick={() => setLocation('/naver-setup')}
                   className="bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:from-green-600 hover:to-emerald-700 shadow-lg hover:shadow-xl transition-all duration-200"
                   data-testid="button-naver-connect"
@@ -112,7 +143,7 @@ export default function Dashboard() {
                   네이버 연동
                 </Button>
               )}
-              <Button 
+              <Button
                 variant="ghost"
                 onClick={async () => {
                   try {
@@ -141,10 +172,10 @@ export default function Dashboard() {
           <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-gray-900">구독 상태</h3>
+                <h3 className="text-lg font-bold text-gray-900">{realStats.businessInfo.name}</h3>
                 <Crown className="w-6 h-6 text-primary" />
               </div>
-              <div className="text-sm text-gray-600 mb-2">현재 플랜</div>
+              <div className="text-sm text-gray-600 mb-2">구독 플랜</div>
               <div className="text-xl font-bold text-primary" data-testid="subscription-plan">
                 {getSubscriptionPlanName(user?.subscriptionPlan || '')}
               </div>
@@ -154,7 +185,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card 
+          <Card
             className="bg-white/95 backdrop-blur-sm shadow-2xl border-0 cursor-pointer hover:shadow-3xl transition-shadow"
             onClick={() => setLocation('/monitoring')}
           >
@@ -167,11 +198,11 @@ export default function Dashboard() {
               <div className="text-xl font-bold text-blue-600" data-testid="business-count">
                 {naverAccount ? 1 : 0}개
               </div>
-              <div className="text-sm text-gray-500 mt-2">오늘 확인된 리뷰: 5개</div>
+              <div className="text-sm text-gray-500 mt-2">오늘 확인된 리뷰: {realStats.businessInfo.newReviews}개</div>
             </CardContent>
           </Card>
 
-          <Card 
+          <Card
             className="bg-white/95 backdrop-blur-sm shadow-2xl border-0 cursor-pointer hover:shadow-3xl transition-shadow"
             onClick={() => {
               // 처리 현황 종합 페이지로 이동하거나 모달을 띄울 수 있습니다
@@ -230,7 +261,7 @@ export default function Dashboard() {
                         "{review.reviewContent}"
                       </p>
                       <div className="text-xs text-gray-500">
-                        {review.createdAt && new Date(review.createdAt).toLocaleDateString('ko-KR')} - 
+                        {review.createdAt && new Date(review.createdAt).toLocaleDateString('ko-KR')} -
                         {review.status === 'reported' ? ' 권리침해신고 접수' : ' 감지됨'}
                       </div>
                     </div>
@@ -282,6 +313,56 @@ export default function Dashboard() {
               )}
             </CardContent>
           </Card>
+        </div>
+
+        {/* Detailed Stats */}
+        <div className="grid md:grid-cols-4 gap-6 mt-8">
+          <Card className="bg-gradient-to-tr from-blue-600 to-blue-900 text-white shadow-xl">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.reviews}</h3>
+                  <p className="text-gray-200">총 리뷰 수</p>
+                </div>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-xl">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.rating}</h3>
+                      <p className="text-gray-100">평균 평점</p>
+                    </div>
+                    <Star className="w-10 h-10 text-yellow-200" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-xl">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.newReviews}</h3>
+                      <p className="text-gray-100">신규 리뷰</p>
+                    </div>
+                    <Clock className="w-10 h-10 text-green-200" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-xl">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">{realStats.businessInfo.maliciousCount}</h3>
+                      <p className="text-gray-100">악성 리뷰 (실시간)</p>
+                    </div>
+                    <AlertTriangle className="w-10 h-10 text-red-200" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </div>
       </div>
     </div>
