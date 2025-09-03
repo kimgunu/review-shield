@@ -12,7 +12,6 @@ import { useMutation } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { loginSchema, type LoginData } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import Navbar from "@/components/navbar";
 
 export default function Login() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -70,9 +69,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-secondary">
-      <Navbar />
-      
-      <div className="min-h-screen flex items-center justify-center pt-16 px-4">
+      <div className="min-h-screen flex items-center justify-center px-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
@@ -86,7 +83,7 @@ export default function Login() {
           </CardHeader>
           <CardContent>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
                   control={form.control}
                   name="email"
@@ -123,15 +120,17 @@ export default function Login() {
                     </FormItem>
                   )}
                 />
-                <Button
-                  type="submit"
-                  disabled={loginMutation.isPending}
-                  className="w-full gradient-bg text-white hover:opacity-90"
-                  size="lg"
-                  data-testid="button-login-submit"
-                >
-                  {loginMutation.isPending ? '로그인 중...' : '로그인'}
-                </Button>
+                <div className="pt-2">
+                  <Button
+                    type="submit"
+                    disabled={loginMutation.isPending}
+                    className="w-full gradient-bg text-white hover:opacity-90"
+                    size="lg"
+                    data-testid="button-login-submit"
+                  >
+                    {loginMutation.isPending ? '로그인 중...' : '로그인'}
+                  </Button>
+                </div>
               </form>
             </Form>
             
