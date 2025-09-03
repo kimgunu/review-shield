@@ -294,7 +294,16 @@ export default function Landing() {
               <div className="bedge">
                 <a href="#" onClick={(e) => {
                   e.preventDefault();
-                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                  if (!isAuthenticated) {
+                    toast({
+                      title: "로그인이 필요합니다.",
+                      description: "결제를 진행하려면 먼저 로그인해주세요.",
+                      variant: "destructive",
+                    });
+                    setLocation("/sign-in");
+                    return;
+                  }
+                  setLocation("/subscribe?plan=basic");
                 }}>결제하기</a>
               </div>
             </div>
@@ -327,7 +336,16 @@ export default function Landing() {
               <div className="bedge">
                 <a href="#" onClick={(e) => {
                   e.preventDefault();
-                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                  if (!isAuthenticated) {
+                    toast({
+                      title: "로그인이 필요합니다.",
+                      description: "결제를 진행하려면 먼저 로그인해주세요.",
+                      variant: "destructive",
+                    });
+                    setLocation("/sign-in");
+                    return;
+                  }
+                  setLocation("/subscribe?plan=standard");
                 }}>결제하기</a>
               </div>
             </div>
@@ -360,7 +378,16 @@ export default function Landing() {
               <div className="bedge">
                 <a href="#" onClick={(e) => {
                   e.preventDefault();
-                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                  if (!isAuthenticated) {
+                    toast({
+                      title: "로그인이 필요합니다.",
+                      description: "결제를 진행하려면 먼저 로그인해주세요.",
+                      variant: "destructive",
+                    });
+                    setLocation("/sign-in");
+                    return;
+                  }
+                  setLocation("/subscribe?plan=premium");
                 }}>결제하기</a>
               </div>
             </div>
@@ -401,7 +428,16 @@ export default function Landing() {
               <div className="bedge">
                 <a href="#" onClick={(e) => {
                   e.preventDefault();
-                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                  if (!isAuthenticated) {
+                    toast({
+                      title: "로그인이 필요합니다.",
+                      description: "결제를 진행하려면 먼저 로그인해주세요.",
+                      variant: "destructive",
+                    });
+                    setLocation("/sign-in");
+                    return;
+                  }
+                  setLocation("/subscribe?plan=single");
                 }}>결제하기</a>
               </div>
             </div>
@@ -434,7 +470,16 @@ export default function Landing() {
               <div className="bedge">
                 <a href="#" onClick={(e) => {
                   e.preventDefault();
-                  handleButtonClick("https://smartstore.naver.com/ddokk/products/12106403261");
+                  if (!isAuthenticated) {
+                    toast({
+                      title: "로그인이 필요합니다.",
+                      description: "결제를 진행하려면 먼저 로그인해주세요.",
+                      variant: "destructive",
+                    });
+                    setLocation("/sign-in");
+                    return;
+                  }
+                  setLocation("/subscribe?plan=guide");
                 }}>결제하기</a>
               </div>
             </div>
