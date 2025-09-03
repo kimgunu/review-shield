@@ -21,7 +21,7 @@ export default function Landing() {
         description: "서비스를 시작하려면 먼저 로그인해주세요.",
         variant: "destructive",
       });
-      setLocation("/sign-in");
+      setLocation("/login");
       return;
     }
     // 로그인이 되어 있으면 기본 플랜(무료 이벤트)으로 결제 화면 이동
@@ -300,7 +300,7 @@ export default function Landing() {
                       description: "결제를 진행하려면 먼저 로그인해주세요.",
                       variant: "destructive",
                     });
-                    setLocation("/sign-in");
+                    setLocation("/login");
                     return;
                   }
                   setLocation("/subscribe?plan=basic");
@@ -342,7 +342,7 @@ export default function Landing() {
                       description: "결제를 진행하려면 먼저 로그인해주세요.",
                       variant: "destructive",
                     });
-                    setLocation("/sign-in");
+                    setLocation("/login");
                     return;
                   }
                   setLocation("/subscribe?plan=standard");
@@ -384,7 +384,7 @@ export default function Landing() {
                       description: "결제를 진행하려면 먼저 로그인해주세요.",
                       variant: "destructive",
                     });
-                    setLocation("/sign-in");
+                    setLocation("/login");
                     return;
                   }
                   setLocation("/subscribe?plan=premium");
@@ -434,7 +434,7 @@ export default function Landing() {
                       description: "결제를 진행하려면 먼저 로그인해주세요.",
                       variant: "destructive",
                     });
-                    setLocation("/sign-in");
+                    setLocation("/login");
                     return;
                   }
                   setLocation("/subscribe?plan=single");
@@ -476,7 +476,7 @@ export default function Landing() {
                       description: "결제를 진행하려면 먼저 로그인해주세요.",
                       variant: "destructive",
                     });
-                    setLocation("/sign-in");
+                    setLocation("/login");
                     return;
                   }
                   setLocation("/subscribe?plan=guide");
