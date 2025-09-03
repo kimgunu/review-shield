@@ -14,6 +14,9 @@ import PaymentSuccess from "@/pages/payment-success";
 import PaymentFail from "@/pages/payment-fail";
 import Login from "@/pages/login";
 import Signup from "@/pages/signup";
+import MonitoringPage from "@/pages/monitoring";
+import MaliciousReviewsPage from "@/pages/malicious-reviews";
+import ReviewRepliesPage from "@/pages/review-replies";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -35,13 +38,16 @@ function Router() {
       <Route path="/signup" component={Signup} />
       <Route path="/payment-success" component={PaymentSuccess} />
       <Route path="/payment-fail" component={PaymentFail} />
-      
+
       {/* 모든 사용자가 접근 가능한 페이지 (내부에서 인증 확인) */}
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/naver-setup" component={NaverSetup} />
       <Route path="/subscribe" component={Subscribe} />
       <Route path="/admin" component={AdminDashboard} />
-      
+      <Route path="/monitoring" component={MonitoringPage} />
+      <Route path="/malicious-reviews" component={MaliciousReviewsPage} />
+      <Route path="/review-replies" component={ReviewRepliesPage} />
+
       <Route component={NotFound} />
     </Switch>
   );

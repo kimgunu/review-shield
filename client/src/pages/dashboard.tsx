@@ -154,7 +154,10 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
+          <Card 
+            className="bg-white/95 backdrop-blur-sm shadow-2xl border-0 cursor-pointer hover:shadow-3xl transition-shadow"
+            onClick={() => setLocation('/monitoring')}
+          >
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-gray-900">모니터링 현황</h3>
@@ -168,7 +171,16 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
+          <Card 
+            className="bg-white/95 backdrop-blur-sm shadow-2xl border-0 cursor-pointer hover:shadow-3xl transition-shadow"
+            onClick={() => {
+              // 처리 현황 종합 페이지로 이동하거나 모달을 띄울 수 있습니다
+              toast({
+                title: "처리 현황",
+                description: `총 ${maliciousReviews.length + reviewReplies.length}건이 처리되었습니다.`,
+              });
+            }}
+          >
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-gray-900">처리 현황</h3>
@@ -189,8 +201,11 @@ export default function Dashboard() {
         <div className="grid md:grid-cols-2 gap-8">
           {/* Malicious Reviews */}
           <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
-            <CardHeader>
-              <CardTitle className="text-xl font-bold text-gray-900">악성리뷰 내역</CardTitle>
+            <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors" onClick={() => setLocation('/malicious-reviews')}>
+              <CardTitle className="text-xl font-bold text-gray-900 flex items-center justify-between">
+                악성리뷰 내역
+                <Eye className="w-5 h-5 text-gray-400" />
+              </CardTitle>
             </CardHeader>
             <CardContent>
               {reviewsLoading ? (
@@ -227,8 +242,11 @@ export default function Dashboard() {
 
           {/* Review Replies */}
           <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
-            <CardHeader>
-              <CardTitle className="text-xl font-bold text-gray-900">리뷰답글 내역</CardTitle>
+            <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors" onClick={() => setLocation('/review-replies')}>
+              <CardTitle className="text-xl font-bold text-gray-900 flex items-center justify-between">
+                리뷰답글 내역
+                <Eye className="w-5 h-5 text-gray-400" />
+              </CardTitle>
             </CardHeader>
             <CardContent>
               {repliesLoading ? (
