@@ -120,49 +120,6 @@ export default function MonitoringPage() {
       setBusinessData({ businessName: "업장 정보 로딩 실패" });
       setReviewsLoading(false);
     }
-  });근 정보 없음",
-            status: businessInfo.status || "active"
-          }));
-
-          // Fetch recent reviews
-          const reviewsResponse = await fetch(`/api/naver-place/reviews/${encodeURIComponent(accountData.businessName)}`);
-          const reviewsData = await reviewsResponse.json();
-          setRecentReviews(reviewsData.reviews.map(review => ({
-            id: review.id,
-            author: review.user.name || "익명",
-            rating: review.rating,
-            content: review.comment,
-            date: review.date,
-            isNew: (new Date(review.date) > new Date(businessInfo.lastChecked)) || false, // Simple check, might need refinement
-            isMalicious: review.isMalicious || false,
-            maliciousScore: review.maliciousScore || 0,
-            detectionReason: review.detectionReason || null
-          })));
-          setBusinessData(prev => ({ ...prev, newReviews: reviewsData.newReviewsCount || 0 }));
-
-        } catch (error) {
-          console.error("Error fetching Naver Place data:", error);
-          toast({
-            title: "데이터 로딩 실패",
-            description: "업장 또는 리뷰 정보를 불러오는데 실패했습니다.",
-            variant: "destructive",
-          });
-        } finally {
-          setReviewsLoading(false);
-        }
-      } else {
-        setBusinessData({ businessName: "등록된 업장 없음" });
-      }
-    },
-    onError: (error) => {
-      console.error("Error fetching Naver account:", error);
-      toast({
-        title: "네이버 계정 로딩 실패",
-        description: "네이버 계정 정보를 불러오는데 실패했습니다.",
-        variant: "destructive",
-      });
-      setBusinessData({ businessName: "업장 정보 로딩 실패" });
-    }
   });
 
   if (isLoading || accountLoading) {
