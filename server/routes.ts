@@ -131,16 +131,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { businessName } = req.params;
       const naverAPI = NaverPlaceAPI.getInstance();
       
+      console.log(`Fetching business info for: ${businessName}`);
       const businessInfo = await naverAPI.searchBusiness(businessName);
       
       if (!businessInfo) {
+        console.warn(`Business not found: ${businessName}`);
         return res.status(404).json({ message: "업장을 찾을 수 없습니다." });
       }
       
+      console.log(`Business info found:`, businessInfo);
       res.json(businessInfo);
     } catch (error: any) {
       console.error("Error fetching business info:", error);
-      res.status(500).json({ message: "업장 정보 조회에 실패했습니다." });
+      res.status(500).json({ message: "업장 정보 조회에 실패했습니다.", error: error.message });
     }
   });
 
@@ -151,6 +154,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const page = parseInt(req.query.page as string) || 1;
       const naverAPI = NaverPlaceAPI.getInstance();
       
+      console.log(`Fetching reviews for: ${businessName}, page: ${page}`);
       const reviews = await naverAPI.getReviews(businessName, page);
       
       // 각 리뷰에 대해 악성 리뷰 탐지 수행
@@ -166,10 +170,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
       );
 
+      console.log(`Found ${reviewsWithAnalysis.length} reviews`);
       res.json(reviewsWithAnalysis);
     } catch (error: any) {
       console.error("Error fetching business reviews:", error);
-      res.status(500).json({ message: "리뷰 조회에 실패했습니다." });
+      res.status(500).json({ message: "리뷰 조회에 실패했습니다.", error: error.message });
+    }
+  });
+
+  // 리뷰 통계 정보 조회
+  app.get('/api/business-stats/:businessName', isAuthenticated, async (req: any, res) => {
+    try {
+      const { businessName } = req.params;
+      const naverAPI = NaverPlaceAPI.getInstance();
+      
+      const stats = await naverAPI.getReviewStats(businessName);
+      res.json(stats);
+    } catch (error: any) {
+      console.error("Error fetching business stats:", error);
+      res.status(500).json({ message: "통계 조회에 실패했습니다." });
     }
   });
 

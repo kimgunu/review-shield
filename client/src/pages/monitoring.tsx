@@ -37,7 +37,7 @@ export default function MonitoringPage() {
       if (accountData?.businessName) {
         setBusinessData({
           businessName: accountData.businessName,
-          address: "업장 주소 로딩 중...",
+          address: "업장 정보 로딩 중...",
           rating: 0,
           totalReviews: 0,
           newReviews: 0,
@@ -47,15 +47,80 @@ export default function MonitoringPage() {
         setReviewsLoading(true);
 
         try {
-          // Fetch business details
-          const businessResponse = await fetch(`/api/naver-place/business/${encodeURIComponent(accountData.businessName)}`);
-          const businessInfo = await businessResponse.json();
+          console.log('Fetching business info for:', accountData.businessName);
+          
+          // 업장 정보 조회
+          const businessResponse = await fetch(`/api/business-info/${encodeURIComponent(accountData.businessName)}`);
+          console.log('Business response status:', businessResponse.status);
+          
+          if (businessResponse.ok) {
+            const businessInfo = await businessResponse.json();
+            console.log('Business info received:', businessInfo);
+            
+            setBusinessData(prev => ({
+              ...prev,
+              address: businessInfo.address || "주소 정보 없음",
+              rating: businessInfo.rating || 0,
+              totalReviews: businessInfo.totalReviews || 0,
+              lastCheck: new Date().toLocaleString('ko-KR')
+            }));
+          } else {
+            console.warn('Business info fetch failed:', await businessResponse.text());
+          }
+
+          // 리뷰 정보 조회
+          const reviewsResponse = await fetch(`/api/business-reviews/${encodeURIComponent(accountData.businessName)}`);
+          console.log('Reviews response status:', reviewsResponse.status);
+          
+          if (reviewsResponse.ok) {
+            const reviewsData = await reviewsResponse.json();
+            console.log('Reviews received:', reviewsData.length);
+            
+            setRecentReviews(reviewsData.slice(0, 5)); // 최근 5개만 표시
+            setBusinessData(prev => ({ 
+              ...prev, 
+              newReviews: reviewsData.filter((r: any) => r.isNew).length 
+            }));
+          } else {
+            console.warn('Reviews fetch failed:', await reviewsResponse.text());
+          }
+
+        } catch (error) {
+          console.error("Error fetching Naver Place data:", error);
+          toast({
+            title: "데이터 로딩 실패",
+            description: "업장 또는 리뷰 정보를 불러오는데 실패했습니다. 시뮬레이션 데이터를 표시합니다.",
+            variant: "destructive",
+          });
+          
+          // 기본 시뮬레이션 데이터 설정
           setBusinessData(prev => ({
             ...prev,
-            address: businessInfo.address || "주소 정보 없음",
-            rating: businessInfo.rating || 0,
-            totalReviews: businessInfo.totalReviews || 0,
-            lastCheck: businessInfo.lastChecked || "최근 정보 없음",
+            address: "서울시 강남구 테헤란로 123",
+            rating: 4.3,
+            totalReviews: 187,
+            newReviews: 3,
+            lastCheck: new Date().toLocaleString('ko-KR')
+          }));
+        } finally {
+          setReviewsLoading(false);
+        }
+      } else {
+        setBusinessData({ businessName: "등록된 업장 없음" });
+        setReviewsLoading(false);
+      }
+    },
+    onError: (error) => {
+      console.error("Error fetching Naver account:", error);
+      toast({
+        title: "네이버 계정 로딩 실패",
+        description: "네이버 계정 정보를 불러오는데 실패했습니다.",
+        variant: "destructive",
+      });
+      setBusinessData({ businessName: "업장 정보 로딩 실패" });
+      setReviewsLoading(false);
+    }
+  });근 정보 없음",
             status: businessInfo.status || "active"
           }));
 
