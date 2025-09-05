@@ -4,7 +4,14 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, MapPin, Star, Clock, Eye, AlertTriangle } from "lucide-react";
+import {
+  ArrowLeft,
+  MapPin,
+  Star,
+  Clock,
+  Eye,
+  AlertTriangle,
+} from "lucide-react";
 import { useLocation } from "wouter";
 import { useEffect, useState } from "react";
 
@@ -42,71 +49,78 @@ export default function MonitoringPage() {
           totalReviews: 0,
           newReviews: 0,
           lastCheck: "확인 중...",
-          status: "active"
+          status: "active",
         });
         setReviewsLoading(true);
 
         try {
-          console.log('Fetching business info for:', accountData.businessName);
-          
+          console.log("Fetching business info for:", accountData.businessName);
+
           // 업장 정보 조회
-          const businessResponse = await fetch(`/api/business-info/${encodeURIComponent(accountData.businessName)}`);
-          console.log('Business response status:', businessResponse.status);
-          
+          const businessResponse = await fetch(
+            `/api/business-info/${encodeURIComponent(accountData.businessName)}`,
+          );
+          console.log("Business response status:", businessResponse.status);
+
           if (businessResponse.ok) {
             const businessInfo = await businessResponse.json();
-            console.log('Business info received:', businessInfo);
-            
-            setBusinessData(prev => ({
+            console.log("Business info received:", businessInfo);
+
+            setBusinessData((prev) => ({
               ...prev,
               address: businessInfo.address || "주소 정보 없음",
               rating: businessInfo.rating || 0,
               totalReviews: businessInfo.totalReviews || 0,
-              lastCheck: new Date().toLocaleString('ko-KR')
+              lastCheck: new Date().toLocaleString("ko-KR"),
             }));
           } else {
-            console.warn('Business info fetch failed:', await businessResponse.text());
+            console.warn(
+              "Business info fetch failed:",
+              await businessResponse.text(),
+            );
           }
 
           // 리뷰 정보 조회
-          const reviewsResponse = await fetch(`/api/business-reviews/${encodeURIComponent(accountData.businessName)}`);
-          console.log('Reviews response status:', reviewsResponse.status);
-          
+          const reviewsResponse = await fetch(
+            `/api/business-reviews/${encodeURIComponent(accountData.businessName)}`,
+          );
+          console.log("Reviews response status:", reviewsResponse.status);
+
           if (reviewsResponse.ok) {
             const reviewsData = await reviewsResponse.json();
-            console.log('Reviews received:', reviewsData.length);
-            
+            console.log("Reviews received:", reviewsData.length);
+
             setRecentReviews(reviewsData.slice(0, 5)); // 최근 5개만 표시
-            setBusinessData(prev => ({ 
-              ...prev, 
-              newReviews: reviewsData.filter((r: any) => r.isNew).length 
+            setBusinessData((prev) => ({
+              ...prev,
+              newReviews: reviewsData.filter((r: any) => r.isNew).length,
             }));
           } else {
-            console.warn('Reviews fetch failed:', await reviewsResponse.text());
+            console.warn("Reviews fetch failed:", await reviewsResponse.text());
           }
-
         } catch (error) {
           console.error("Error fetching Naver Place data:", error);
           toast({
             title: "데이터 로딩 실패",
-            description: "업장 또는 리뷰 정보를 불러오는데 실패했습니다. 시뮬레이션 데이터를 표시합니다.",
+            description:
+              "업장 또는 리뷰 정보를 불러오는데 실패했습니다. 시뮬레이션 데이터를 표시합니다.",
             variant: "destructive",
           });
-          
+
           // 기본 시뮬레이션 데이터 설정
-          setBusinessData(prev => ({
+          setBusinessData((prev) => ({
             ...prev,
             address: "서울시 강남구 테헤란로 123",
             rating: 4.3,
             totalReviews: 187,
             newReviews: 3,
-            lastCheck: new Date().toLocaleString('ko-KR')
+            lastCheck: new Date().toLocaleString("ko-KR"),
           }));
         } finally {
           setReviewsLoading(false);
         }
       } else {
-        setBusinessData({ businessName: "등록된 업장 없음" });
+        setBusinessData({ businessName: "업장 없음" });
         setReviewsLoading(false);
       }
     },
@@ -119,7 +133,7 @@ export default function MonitoringPage() {
       });
       setBusinessData({ businessName: "업장 정보 로딩 실패" });
       setReviewsLoading(false);
-    }
+    },
   });
 
   if (isLoading || accountLoading) {
@@ -138,7 +152,7 @@ export default function MonitoringPage() {
           <div className="flex items-center space-x-4">
             <Button
               variant="ghost"
-              onClick={() => setLocation('/dashboard')}
+              onClick={() => setLocation("/dashboard")}
               className="text-white hover:bg-white/20"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -146,7 +160,9 @@ export default function MonitoringPage() {
             </Button>
             <div>
               <h1 className="text-3xl font-bold text-white">모니터링 현황</h1>
-              <p className="text-gray-200">네이버 플레이스 리뷰 모니터링 상세 현황</p>
+              <p className="text-gray-200">
+                네이버 플레이스 리뷰 모니터링 상세 현황
+              </p>
             </div>
           </div>
         </div>
@@ -165,7 +181,9 @@ export default function MonitoringPage() {
             <CardContent>
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900">{businessData.businessName || "등록된 업장 없음"}</h3>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {businessData.businessName || "등록된 업장 없음"}
+                  </h3>
                   <p className="text-gray-600">{businessData.address}</p>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -176,8 +194,14 @@ export default function MonitoringPage() {
                   <div className="text-gray-600">
                     총 {businessData.totalReviews}개 리뷰
                   </div>
-                  <Badge variant={businessData.status === 'active' ? 'default' : 'secondary'}>
-                    {businessData.status === 'active' ? '모니터링 중' : '일시정지'}
+                  <Badge
+                    variant={
+                      businessData.status === "active" ? "default" : "secondary"
+                    }
+                  >
+                    {businessData.status === "active"
+                      ? "모니터링 중"
+                      : "일시정지"}
                   </Badge>
                 </div>
               </div>
@@ -196,11 +220,15 @@ export default function MonitoringPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <div className="text-sm text-gray-600">신규 리뷰</div>
-                    <div className="text-2xl font-bold text-blue-600">{businessData.newReviews || 0}개</div>
+                    <div className="text-2xl font-bold text-blue-600">
+                      {businessData.newReviews || 0}개
+                    </div>
                   </div>
                   <div>
                     <div className="text-sm text-gray-600">마지막 확인</div>
-                    <div className="text-sm font-medium">{businessData.lastCheck}</div>
+                    <div className="text-sm font-medium">
+                      {businessData.lastCheck}
+                    </div>
                   </div>
                 </div>
                 <div className="pt-4 border-t">
@@ -226,28 +254,35 @@ export default function MonitoringPage() {
                 onClick={async () => {
                   if (naverAccount?.businessName) {
                     try {
-                      const response = await fetch(`/api/scan-malicious-reviews/${encodeURIComponent(naverAccount.businessName)}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' }
-                      });
+                      const response = await fetch(
+                        `/api/scan-malicious-reviews/${encodeURIComponent(naverAccount.businessName)}`,
+                        {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                        },
+                      );
                       const result = await response.json();
                       toast({
                         title: "스캔 완료",
                         description: `${result.scannedReviews}개 리뷰 중 ${result.detectedMalicious}개의 악성 리뷰를 발견했습니다.`,
                       });
                       // Refresh reviews after scan
-                      const refreshResponse = await fetch(`/api/naver-place/reviews/${encodeURIComponent(naverAccount.businessName)}`);
+                      const refreshResponse = await fetch(
+                        `/api/naver-place/reviews/${encodeURIComponent(naverAccount.businessName)}`,
+                      );
                       const refreshData = await refreshResponse.json();
-                      setRecentReviews(refreshData.reviews.map(review => ({
-                        id: review.id,
-                        author: review.user.name || "익명",
-                        rating: review.rating,
-                        content: review.comment,
-                        date: review.date,
-                        isMalicious: review.isMalicious || false,
-                        maliciousScore: review.maliciousScore || 0,
-                        detectionReason: review.detectionReason || null
-                      })));
+                      setRecentReviews(
+                        refreshData.reviews.map((review) => ({
+                          id: review.id,
+                          author: review.user.name || "익명",
+                          rating: review.rating,
+                          content: review.comment,
+                          date: review.date,
+                          isMalicious: review.isMalicious || false,
+                          maliciousScore: review.maliciousScore || 0,
+                          detectionReason: review.detectionReason || null,
+                        })),
+                      );
                     } catch (error) {
                       toast({
                         title: "스캔 실패",
@@ -273,40 +308,61 @@ export default function MonitoringPage() {
                 <p className="text-gray-500">리뷰를 불러오는 중...</p>
               </div>
             ) : recentReviews.length === 0 ? (
-              <p className="text-center text-gray-500 py-8">아직 리뷰가 없습니다.</p>
+              <p className="text-center text-gray-500 py-8">
+                아직 리뷰가 없습니다.
+              </p>
             ) : (
               <div className="space-y-4">
                 {recentReviews.map((review) => (
-                  <div key={review.id} className="p-4 border border-gray-200 rounded-lg">
+                  <div
+                    key={review.id}
+                    className="p-4 border border-gray-200 rounded-lg"
+                  >
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center space-x-2">
-                        <span className="font-medium text-gray-900">{review.author}</span>
+                        <span className="font-medium text-gray-900">
+                          {review.author}
+                        </span>
                         <div className="flex items-center">
                           {[...Array(5)].map((_, i) => (
                             <Star
                               key={i}
                               className={`w-4 h-4 ${
-                                i < review.rating ? "text-yellow-500" : "text-gray-300"
+                                i < review.rating
+                                  ? "text-yellow-500"
+                                  : "text-gray-300"
                               }`}
                               fill="currentColor"
                             />
                           ))}
                         </div>
                         {review.isNew && (
-                          <Badge variant="success" className="bg-green-100 text-green-800 text-xs">NEW</Badge>
+                          <Badge
+                            variant="success"
+                            className="bg-green-100 text-green-800 text-xs"
+                          >
+                            NEW
+                          </Badge>
                         )}
                         {review.isMalicious && (
-                          <Badge variant="destructive" className="bg-red-100 text-red-800 text-xs">
+                          <Badge
+                            variant="destructive"
+                            className="bg-red-100 text-red-800 text-xs"
+                          >
                             <AlertTriangle className="w-3 h-3 mr-1" />
                             악성 의심 ({review.maliciousScore}%)
                           </Badge>
                         )}
                       </div>
-                      <span className="text-sm text-gray-500">{review.date}</span>
+                      <span className="text-sm text-gray-500">
+                        {review.date}
+                      </span>
                     </div>
                     <p className="text-gray-700">{review.content}</p>
                     {review.detectionReason && (
-                      <p className="text-xs text-red-600 mt-2">탐지 이유: {review.detectionReason}</p>
+                      <p className="text-xs text-red-600 mt-2">
+                        탐지 이유: {review.detectionReason}
+                      </p>
                     )}
 
                     {/* 답글 생성 버튼 */}
@@ -317,20 +373,26 @@ export default function MonitoringPage() {
                         onClick={async () => {
                           if (businessData?.businessName) {
                             try {
-                              const response = await fetch('/api/generate-reply', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                  reviewId: review.id,
-                                  reviewContent: review.content,
-                                  reviewRating: review.rating,
-                                  businessName: businessData.businessName
-                                })
-                              });
+                              const response = await fetch(
+                                "/api/generate-reply",
+                                {
+                                  method: "POST",
+                                  headers: {
+                                    "Content-Type": "application/json",
+                                  },
+                                  body: JSON.stringify({
+                                    reviewId: review.id,
+                                    reviewContent: review.content,
+                                    reviewRating: review.rating,
+                                    businessName: businessData.businessName,
+                                  }),
+                                },
+                              );
                               const result = await response.json();
                               toast({
                                 title: "답글 생성 완료",
-                                description: "자동 생성된 답글이 저장되었습니다.",
+                                description:
+                                  "자동 생성된 답글이 저장되었습니다.",
                               });
                             } catch (error) {
                               toast({
