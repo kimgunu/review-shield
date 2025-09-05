@@ -331,6 +331,8 @@ export class NaverPlaceAPI {
           detectedKeywords.push(keyword);
         }
       });
+        }
+      });
 
       // 긍정적 키워드 검사 (점수 감소)
       positiveKeywords.forEach(keyword => {

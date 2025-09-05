@@ -30,7 +30,7 @@ export default function MaliciousReviewsPage() {
 
   const { data: maliciousReviews = [], isLoading: reviewsLoading } = useQuery<MaliciousReview[]>({
     queryKey: ["/api/malicious-reviews"],
-    retry: false,
+    retry: false,lse,
     enabled: isAuthenticated,
   });
 
@@ -146,7 +146,7 @@ export default function MaliciousReviewsPage() {
               key={key}
               variant={filterStatus === key ? 'default' : 'outline'}
               onClick={() => setFilterStatus(key)}
-              className="text-sm"
+              className="text-sm"Name="text-sm"
             >
               <Filter className="w-3 h-3 mr-1" />
               {label} ({statusCounts[key as keyof typeof statusCounts]})

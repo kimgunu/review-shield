@@ -6,7 +6,7 @@ import { insertNaverAccountSchema, insertMaliciousReviewSchema, insertReviewRepl
 import { NaverPlaceAPI } from "./naver-place-api";
 
 if (!process.env.TOSS_SECRET_KEY) {
-  throw new Error('Missing required TossPayments secret: TOSS_SECRET_KEY');
+  console.warn('Warning: TOSS_SECRET_KEY not set. Payment features will be disabled.');
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
